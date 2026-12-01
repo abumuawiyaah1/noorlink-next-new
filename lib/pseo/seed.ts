@@ -1556,27 +1556,6 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     },
   },
   {
-    slug: "taiwan",
-    plansPath: "/plans/taiwan",
-    wave: "E",
-    isIndexed: false,
-    primaryCarrier: "Chunghwa Telecom",
-    secondaryCarrier: "Taiwan Mobile",
-    apnName: "internet",
-    apnNotes: "Taiwanese partner eSIMs normally push APN automatically at TPE. Manual fallback: internet with Data Roaming enabled on the eSIM.",
-    supportedFrequencies: "5G / 4G LTE",
-    popularCities: ["Taipei", "Taichung", "Kaohsiung", "Tainan", "Hualien"],
-    locales: {
-      en: {
-        countryName: "Taiwan",
-        intro:
-          "From Taipei’s MRT and night markets to high-speed rail down to Tainan and Kaohsiung, a travel eSIM keeps translation and transit apps online from Taoyuan (TPE).",
-        roamingTip:
-          "Install before departure and save your hotel address in Traditional Chinese offline for taxis.",
-      },
-    },
-  },
-  {
     slug: "sri-lanka",
     plansPath: "/plans/sri-lanka",
     wave: "E",

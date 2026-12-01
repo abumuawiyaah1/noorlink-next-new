@@ -545,14 +545,6 @@ export const PSEO_HUB_NOTES: Record<string, PseoHubNote> = {
     planning:
       "Hong Kong's MTR and ferry routes are easy to use with a transit app, but platform signal can drop underground. Save your ferry times to Lantau and your hotel address offline before heading out for the day.",
   },
-  taiwan: {
-    arrival:
-      "Taiwan Taoyuan International Airport (TPE) is the main arrival, with rail and bus links to Taipei. Install the eSIM before boarding so the MRT, high-speed rail booking, and translation apps work straight after you land.",
-    coverage:
-      "Plans for Taiwan use partner networks such as Chunghwa Telecom and Taiwan Mobile. Taipei, Taichung, Kaohsiung, Tainan, and Hualien have strong 4G and 5G. Mountain roads in Taroko and remote east-coast areas can have weaker signal.",
-    planning:
-      "Taiwan's high-speed rail and MRT are best used with a booking app and live timetable. Save your rail tickets, hotel address in Traditional Chinese, and night-market map offline before you leave for the day.",
-  },
   "sri-lanka": {
     arrival:
       "Bandaranaike International Airport (CMB) near Colombo is the main arrival for Sri Lanka. Install the eSIM before you fly so your driver, PickMe ride, and first hotel check-in messages are reachable straight away.",

@@ -41,7 +41,7 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - **B (indexed):** jamaica, bahamas, barbados, spain, italy, france, brazil, canada, saudi-arabia
 - **C (indexed):** usa, japan, uk, germany, south-korea, australia, portugal, greece, netherlands, switzerland, ireland, singapore, vietnam, india, philippines, malaysia, ghana, kenya, nigeria, south-africa, argentina, peru, chile, panama, qatar, jordan
 - **D (indexed):** kuwait, bahrain, oman, trinidad-and-tobago, aruba, puerto-rico, austria, belgium, poland, sweden, maldives, china
-- **E (staged — write `hub-notes.ts` before flipping):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, taiwan, sri-lanka, pakistan, ecuador
+- **E (staged — write `hub-notes.ts` before flipping):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, sri-lanka, pakistan, ecuador
 
 ## Growth playbook (do this, not 10×20 thin waves)
 1. Finish catalog-aligned countries (~90–95 sellable) in waves of ~12.

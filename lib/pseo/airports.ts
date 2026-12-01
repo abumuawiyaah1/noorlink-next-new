@@ -212,7 +212,6 @@ const AIRPORTS: Record<string, PseoAirport[]> = {
     { code: "CHC", label: "Christchurch" },
   ],
   "hong-kong": [{ code: "HKG", label: "Hong Kong" }],
-  taiwan: [{ code: "TPE", label: "Taipei Taoyuan" }],
   "sri-lanka": [{ code: "CMB", label: "Colombo Bandaranaike" }],
   pakistan: [
     { code: "KHI", label: "Karachi" },
