@@ -56,5 +56,21 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, related hubs prefer Wave A (limit 8), sitemap priority A > B > C, index lists sort A→C.
 - Manual: GSC URL Inspection on priority EN Wave A hubs + `/esim` / `/hajj-umrah` (sparingly).
 
+## Quality gate (anti thin / scaled content)
+Google penalizes templated pages with little unique text (scaled content abuse, thin content). A hub is indexable only when **both** hold:
+1. `isIndexed: true` in `lib/pseo/seed.ts`
+2. It passes `isPseoIndexable` in `lib/pseo/quality.ts`: at least 150 unique English words, plus three hub-specific notes (`arrival`, `coverage`, `planning`) in `lib/pseo/hub-notes.ts`, each at least 25 words.
+
+Rules:
+- Hub notes use only facts from `seed.ts` (carrier, cities, frequencies) and `airports.ts`. No prices, speeds, or guarantees.
+- No two hubs may share more than 20% of 5-word shingles (checked by the script).
+- Non-English hub pages are `noindex` until they have their own translated notes. This avoids thin translated copies of the same template.
+
+Before any Wave flip or deploy:
+```
+node scripts/pseo-quality-check.mjs
+```
+It exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Wave D cannot be indexed until its notes are written and the check passes.
+
 ## Safety layers
 A Variable-rich fields · B `is_indexed` · C canonical + hreflang · D 30-day ISR · E FAQ/Offer JSON-LD

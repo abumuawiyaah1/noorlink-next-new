@@ -10,6 +10,7 @@ import { TRUSTPILOT_PROFILE_URL } from "@/lib/review-links";
 import {
   formatPseoAirportList,
   getPseoAirports,
+  getHubNote,
   getPseoClusterLinks,
   getPseoFaqs,
   getRelatedIndexedPseo,
@@ -58,6 +59,7 @@ export function EsimDestinationHub({
       ),
     [destination, copy.countryName, copy.faqDataHint, p],
   );
+  const hubNote = getHubNote(destination.slug);
   const clusters = getPseoClusterLinks(destination);
   const related = getRelatedIndexedPseo(destination.slug);
 
@@ -138,6 +140,20 @@ export function EsimDestinationHub({
         <h2>{p.roamingTitle}</h2>
         <p>{copy.roamingTip}</p>
       </section>
+
+      {hubNote && locale === "en" ? (
+        <section className="pseo-hub__panel" aria-labelledby="pseo-notes-title">
+          <h2 id="pseo-notes-title">
+            Before you land in {copy.countryName}
+          </h2>
+          <h3>Where you land</h3>
+          <p>{hubNote.arrival}</p>
+          <h3>Coverage on the ground</h3>
+          <p>{hubNote.coverage}</p>
+          <h3>One planning tip</h3>
+          <p>{hubNote.planning}</p>
+        </section>
+      ) : null}
 
       <section className="pseo-hub__tools">
         <div className="pseo-hub__tool">

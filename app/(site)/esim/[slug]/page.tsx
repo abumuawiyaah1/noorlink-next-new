@@ -18,6 +18,7 @@ import {
   getPseoDestination,
   getPseoFaqs,
   getPseoLocaleCopy,
+  isPseoIndexable,
   pseoFaqCopyFromDict,
 } from "@/lib/pseo";
 import { buildPageMetadata } from "@/lib/seo";
@@ -60,7 +61,10 @@ export async function generateMetadata({
     image: getCountryImage(destination.slug),
     locale,
     availableLocales: available,
-    noIndex: !destination.isIndexed,
+    // Hub-specific notes are English only. Non-English hub pages stay
+    // noindex until they have their own translated notes (avoids thin
+    // translated duplicates of the same template).
+    noIndex: !isPseoIndexable(destination) || locale !== "en",
   });
 }
 

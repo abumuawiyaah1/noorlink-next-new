@@ -1,5 +1,6 @@
 import { getPseoRegion } from "@/lib/pseo/content";
 import { PSEO_DESTINATIONS } from "@/lib/pseo/seed";
+import { isPseoIndexable } from "@/lib/pseo/quality";
 import type { PseoDestination, PseoWave } from "@/lib/pseo/types";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -21,6 +22,13 @@ export {
   pseoFaqCopyFromDict,
 } from "@/lib/pseo/content";
 export {
+  checkPseoHubQuality,
+  getHubNote,
+  getHubUniqueWordCount,
+  isPseoIndexable,
+  PSEO_QUALITY,
+} from "@/lib/pseo/quality";
+export {
   buildPseoBreadcrumbJsonLd,
   buildPseoFaqJsonLd,
   buildPseoOfferJsonLd,
@@ -40,7 +48,7 @@ export function getAllPseoDestinations(): PseoDestination[] {
 
 /** Indexed hubs, Wave A → B → C first so crawl hits priority corridors first. */
 export function getIndexedPseoDestinations(): PseoDestination[] {
-  return PSEO_DESTINATIONS.filter((d) => d.isIndexed).sort(compareByWaveThenSlug);
+  return PSEO_DESTINATIONS.filter(isPseoIndexable).sort(compareByWaveThenSlug);
 }
 
 /** Wave A indexed hubs — homepage / crawl-priority link lists. */
@@ -72,7 +80,7 @@ export function getIndexedPseoForCountry(
   };
   const slug = aliases[normalized] ?? normalized;
   const dest = getPseoDestination(slug);
-  return dest?.isIndexed ? dest : null;
+  return dest && isPseoIndexable(dest) ? dest : null;
 }
 
 export function pseoHubPath(slug: string): string {
