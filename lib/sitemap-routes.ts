@@ -153,7 +153,9 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
   // Wave A slightly higher priority so Google prefers those in the queue.
   for (const dest of getIndexedPseoDestinations()) {
     const bare = `/esim/${dest.slug}`;
-    const locales = getPseoAvailableLocales(dest);
+    // Only English hub pages are indexable (non-English stay noindex until
+    // translated notes exist), so hreflang must not point at noindex URLs.
+    const locales = getPseoAvailableLocales(dest).filter((l) => l === "en");
     const languages: Record<string, string> = {};
     for (const locale of locales) {
       languages[LOCALE_HREFLANG[locale]] = absoluteUrl(

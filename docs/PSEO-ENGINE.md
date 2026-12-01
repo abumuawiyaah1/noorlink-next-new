@@ -40,7 +40,7 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - **A (indexed):** turkey, thailand, mexico, colombia, dominican-republic, egypt, uae, morocco, indonesia, costa-rica
 - **B (indexed):** jamaica, bahamas, barbados, spain, italy, france, brazil, canada, saudi-arabia
 - **C (indexed):** usa, japan, uk, germany, south-korea, australia, portugal, greece, netherlands, switzerland, ireland, singapore, vietnam, india, philippines, malaysia, ghana, kenya, nigeria, south-africa, argentina, peru, chile, panama, qatar, jordan
-- **D (staged — deploy next week):** kuwait, bahrain, oman, trinidad-and-tobago, aruba, puerto-rico, austria, belgium, poland, sweden, maldives, china
+- **D (indexed):** kuwait, bahrain, oman, trinidad-and-tobago, aruba, puerto-rico, austria, belgium, poland, sweden, maldives, china
 
 ## Growth playbook (do this, not 10×20 thin waves)
 1. Finish catalog-aligned countries (~90–95 sellable) in waves of ~12.

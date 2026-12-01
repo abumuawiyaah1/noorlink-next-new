@@ -96,6 +96,7 @@ export default async function EsimDestinationPage({ params }: PageProps) {
     copy.countryName,
     pseoFaqCopyFromDict(dict.pseo),
     copy.faqDataHint,
+    locale,
   );
 
   const hubPath = localizedPath(`/esim/${destination.slug}`, locale);

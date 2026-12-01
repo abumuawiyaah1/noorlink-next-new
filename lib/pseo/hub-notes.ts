@@ -383,4 +383,101 @@ export const PSEO_HUB_NOTES: Record<string, PseoHubNote> = {
     planning:
       "Motorbike and ride-hailing apps are the main data uses in the cities. Save your hotel address offline in Vietnamese and English, and download offline maps before you leave for the mountains or the bay.",
   },
+  // ——— Wave D ———
+  kuwait: {
+    arrival:
+      "Kuwait International Airport (KWI) is the single main gateway for the country, sitting south of Kuwait City. Install the eSIM on Wi‑Fi before you fly so airport transfers, hotel check-in messages, and ride apps work as soon as you clear customs.",
+    coverage:
+      "Plans for Kuwait use partner networks such as Zain and Ooredoo KW. Kuwait City, Salmiya, Hawalli, Jahra, and Fahaheel have strong 5G and 4G across urban areas and along the main coastal highways.",
+    planning:
+      "Most trips center on Kuwait City, Salmiya, and business or family visits around the gulf coast. Ride-hailing, maps, and messaging are the main data uses; save your hotel address and meeting points offline before heading out.",
+  },
+  bahrain: {
+    arrival:
+      "Bahrain International Airport (BAH) in Muharraq is a short drive from Manama and Seef. Install the eSIM before boarding so taxi apps, hotel directions, and bank verification codes work right after you step out of the terminal.",
+    coverage:
+      "Plans for Bahrain use partner networks such as Batelco and Zain BH. Manama, Muharraq, Riffa, Seef, and Amwaj Islands have consistent 5G and 4G coverage across the island.",
+    planning:
+      "Bahrain is compact, so most travelers use mobile data for navigation, ride-hailing, and restaurant bookings rather than long-distance travel. Keep your causeway or onward flight details saved offline if you are crossing into Saudi Arabia.",
+  },
+  oman: {
+    arrival:
+      "Muscat International Airport (MCT) is the main arrival for northern Oman and the mountains, with connecting flights south to Salalah. Install the eSIM at home so your car rental pickup and first hotel directions work on arrival.",
+    coverage:
+      "Plans for Oman use partner networks such as Omantel and Ooredoo OM. Muscat, Salalah, Nizwa, Sur, and Sohar have reliable 4G and 5G in town. Mountain passes, wadis, and desert camps can drop to weak or no signal.",
+    planning:
+      "Road trips to Nizwa, Jebel Akhdar, or Wahiba Sands require offline maps. Download your route, camp coordinates, and fuel-stop locations before leaving Muscat, and keep your rental agency's number saved offline.",
+  },
+  "trinidad-and-tobago": {
+    arrival:
+      "Piarco International (POS) serves Port of Spain on Trinidad, while A.N.R. Robinson (TAB) serves Crown Point on Tobago. Install the eSIM before you fly so your driver contact and inter-island flight or ferry updates are ready when you land.",
+    coverage:
+      "Plans for Trinidad and Tobago use partner networks such as Digicel and bmobile. Port of Spain, San Fernando, Chaguanas, Scarborough, and Crown Point have good 4G. Rainforest roads and quieter bays on Tobago can have weaker signal.",
+    planning:
+      "If you are splitting your trip between Trinidad and Tobago, save your ferry or domestic flight confirmation offline. Ride apps and WhatsApp are the main ways to coordinate drivers and tours across both islands.",
+  },
+  aruba: {
+    arrival:
+      "Queen Beatrix International Airport (AUA) in Oranjestad is minutes from Eagle Beach and Palm Beach. Install the eSIM before boarding so your rental car pickup, resort check-in, and restaurant bookings are reachable right away.",
+    coverage:
+      "Plans for Aruba use partner networks such as Digicel and Setar. Oranjestad, Palm Beach, Eagle Beach, Noord, and San Nicolas have solid 4G coverage. Arikok National Park and the rugged north coast can have patchy signal.",
+    planning:
+      "Aruba is easy to explore by rental car, and offline maps help when driving out to San Nicolas or the national park. Keep your snorkel tour and dinner reservations saved offline so you do not rely on beach Wi‑Fi.",
+  },
+  "puerto-rico": {
+    arrival:
+      "Luis Muñoz Marín International Airport (SJU) in San Juan is the main arrival for the island. Install the eSIM before you fly so rideshare pickups to Condado or Old San Juan work as soon as you leave baggage claim.",
+    coverage:
+      "Plans for Puerto Rico use partner networks such as T-Mobile and Claro PR. San Juan, Condado, Old San Juan, Ponce, and Rincón have strong 5G and 4G. El Yunque rainforest and central mountain roads can drop to weaker signal.",
+    planning:
+      "If you are driving to Rincón, Ponce, or the ferry terminal for Vieques and Culebra, download offline maps in advance. Save ferry tickets and rainforest entry confirmations offline before leaving the San Juan metro area.",
+  },
+  austria: {
+    arrival:
+      "Vienna International (VIE) handles most long-haul flights, and Salzburg (SZG) serves the western Alps. Install the eSIM before boarding so the airport rail ticket and transit apps work from the arrivals hall.",
+    coverage:
+      "Plans for Austria use partner networks such as A1 and Magenta. Vienna, Salzburg, Innsbruck, and Graz have strong 5G and 4G. Hallstatt and high alpine valleys or rail tunnels can drop to weaker signal.",
+    planning:
+      "Austrian rail (ÖBB) tickets and city transit passes are easiest on mobile data. Save your train reservations, hotel addresses, and mountain cable-car timetables offline, because signal can dip in alpine tunnels and deep valleys.",
+  },
+  belgium: {
+    arrival:
+      "Brussels Airport (BRU) is the main international gateway, with direct trains into Brussels, Antwerp, Ghent, and Bruges. Install the eSIM before you fly so train tickets and city maps work right after landing.",
+    coverage:
+      "Plans for Belgium use partner networks such as Proximus and Orange BE. Brussels, Antwerp, Bruges, Ghent, and Leuven have reliable 5G and 4G across city centers and along the main rail corridors.",
+    planning:
+      "Most visitors move between cities by train. Keep your SNCB rail tickets, hotel addresses, and museum time slots saved offline, and confirm the eSIM line is active for mobile data before boarding so you can check platform changes and local trams.",
+  },
+  poland: {
+    arrival:
+      "Warsaw Chopin (WAW) is the main international hub, and Kraków (KRK) receives many European flights. Install the eSIM before landing so airport train tickets, ride-hailing apps, and hotel directions work immediately.",
+    coverage:
+      "Plans for Poland use partner networks such as Orange PL and Play. Warsaw, Kraków, Gdańsk, Wrocław, and Poznań have strong 5G and 4G. Rural rail stretches and Tatra Mountain trails can have weaker coverage.",
+    planning:
+      "Intercity trains between Warsaw, Kraków, and Gdańsk are the main reason to have steady mobile data. Save your PKP train tickets and hotel addresses offline, and download trail maps if you head south toward the mountains.",
+  },
+  sweden: {
+    arrival:
+      "Stockholm Arlanda (ARN) is the main international arrival, linked to the city by the Arlanda Express and commuter rail. Install the eSIM before boarding so transit apps and cashless payment verifications work on arrival.",
+    coverage:
+      "Plans for Sweden use partner networks such as Telia and Tele2. Stockholm, Gothenburg, Malmö, and Uppsala have strong 5G and 4G. Kiruna and remote northern Lapland roads can have weaker signal outside town.",
+    planning:
+      "Sweden is largely cashless and relies on mobile apps for transit, parking, and tickets. Keep your SJ train reservations, hotel check-in codes, and northern-lights tour contacts saved offline, especially if you are traveling north to Kiruna.",
+  },
+  maldives: {
+    arrival:
+      "Velana International Airport (MLE) near Malé is the arrival point for the entire country, where travelers transfer by speedboat or seaplane to their island. Install the eSIM before you fly so resort transfer updates arrive on time.",
+    coverage:
+      "Plans for the Maldives use partner networks such as Dhiraagu and Ooredoo MV. Malé, Hulhumalé, Maafushi, Addu, and main resort islands in Ari Atoll have good 4G. Open-water boat crossings can drop to weak or no signal.",
+    planning:
+      "Speedboat and seaplane schedules depend on weather and flight times. Save your resort's WhatsApp contact and transfer confirmation offline before boarding, so you can coordinate at the airport pier without relying on terminal Wi‑Fi.",
+  },
+  china: {
+    arrival:
+      "Shanghai Pudong (PVG) and Beijing Capital (PEK) are the main international gateways, with Guangzhou, Shenzhen, and Chengdu as major hubs. Install the eSIM before you depart, because activating new profiles after landing can be difficult.",
+    coverage:
+      "Plans for China use partner networks such as China Mobile and China Unicom. Shanghai, Beijing, Guangzhou, Shenzhen, and Chengdu have strong 5G and 4G in urban areas and along high-speed rail lines.",
+    planning:
+      "Set up payment apps, offline maps, and translation tools before your flight, and save your hotel address in Chinese characters offline. Confirm your eSIM line is active for cellular data before leaving the airport terminal.",
+  },
 };

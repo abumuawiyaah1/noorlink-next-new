@@ -56,8 +56,9 @@ export function EsimDestinationHub({
         copy.countryName,
         pseoFaqCopyFromDict(p),
         copy.faqDataHint,
+        locale,
       ),
-    [destination, copy.countryName, copy.faqDataHint, p],
+    [destination, copy.countryName, copy.faqDataHint, p, locale],
   );
   const hubNote = getHubNote(destination.slug);
   const clusters = getPseoClusterLinks(destination);
