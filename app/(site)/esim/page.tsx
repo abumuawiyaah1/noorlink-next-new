@@ -73,6 +73,13 @@ export default async function EsimGuidesIndexPage() {
           >
             {dict.pseo.browseDestinations}
           </Link>
+          {" · "}
+          <Link
+            href={localizedPath("/compare", locale)}
+            className="pseo-hub__text-link"
+          >
+            Compare eSIM providers
+          </Link>
         </p>
       </main>
       <SiteFooter />

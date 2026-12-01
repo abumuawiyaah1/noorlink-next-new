@@ -174,5 +174,13 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
     });
   }
 
+  // eSIM provider comparison page (English).
+  entries.push({
+    url: absoluteUrl("/compare"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+    lastModified: now,
+  });
+
   return entries;
 }

@@ -22,6 +22,7 @@ export function SiteFooter() {
             {dict.footer.destinations}
           </Link>
           <Link href={localizedPath("/esim", locale)}>{dict.footer.esimGuides}</Link>
+          <Link href={localizedPath("/compare", locale)}>Compare eSIMs</Link>
           <Link href={localizedPath("/learn", locale)}>{dict.footer.learn}</Link>
           <Link href={localizedPath("/faq", locale)}>{dict.footer.faq}</Link>
           <Link href={localizedPath("/support", locale)}>{dict.footer.support}</Link>
