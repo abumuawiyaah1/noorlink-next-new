@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 
-export type PseoWave = "A" | "B" | "C" | "D";
+export type PseoWave = "A" | "B" | "C" | "D" | "E";
 
 export type PseoFaqItem = {
   question: string;

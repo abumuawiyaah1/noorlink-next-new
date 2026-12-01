@@ -3,6 +3,7 @@ import { LEARN_POSTS } from "@/lib/learn-posts";
 import { COUNTRY_TEMPLATE_HINTS } from "@/lib/country-templates";
 import { INSIDER_ISSUES } from "@/lib/insider-issues";
 import { localizedPath } from "@/lib/i18n/path";
+import { COMPARE_PAGES } from "@/lib/compare/data";
 import {
   getIndexedPseoDestinations,
   getPseoAvailableLocales,
@@ -174,13 +175,21 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
     });
   }
 
-  // eSIM provider comparison page (English).
+  // eSIM provider comparison page + 5 head-to-head deep-dives (English).
   entries.push({
     url: absoluteUrl("/compare"),
     changeFrequency: "monthly",
     priority: 0.8,
     lastModified: now,
   });
+  for (const page of COMPARE_PAGES) {
+    entries.push({
+      url: absoluteUrl(`/compare/${page.slug}`),
+      changeFrequency: "monthly",
+      priority: 0.85,
+      lastModified: now,
+    });
+  }
 
   return entries;
 }

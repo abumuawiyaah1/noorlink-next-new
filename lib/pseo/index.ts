@@ -34,7 +34,7 @@ export {
   buildPseoOfferJsonLd,
 } from "@/lib/pseo/jsonld";
 
-const WAVE_ORDER: Record<PseoWave, number> = { A: 0, B: 1, C: 2, D: 3 };
+const WAVE_ORDER: Record<PseoWave, number> = { A: 0, B: 1, C: 2, D: 3, E: 4 };
 
 function compareByWaveThenSlug(a: PseoDestination, b: PseoDestination): number {
   const waveDiff = WAVE_ORDER[a.wave] - WAVE_ORDER[b.wave];

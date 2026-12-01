@@ -193,6 +193,36 @@ const AIRPORTS: Record<string, PseoAirport[]> = {
     { code: "PVG", label: "Shanghai Pudong" },
     { code: "PEK", label: "Beijing Capital" },
   ],
+  // Wave E
+  norway: [
+    { code: "OSL", label: "Oslo Gardermoen" },
+    { code: "BGO", label: "Bergen" },
+  ],
+  denmark: [{ code: "CPH", label: "Copenhagen" }],
+  iceland: [{ code: "KEF", label: "Keflavík" }],
+  croatia: [
+    { code: "ZAG", label: "Zagreb" },
+    { code: "DBV", label: "Dubrovnik" },
+    { code: "SPU", label: "Split" },
+  ],
+  czechia: [{ code: "PRG", label: "Prague" }],
+  hungary: [{ code: "BUD", label: "Budapest" }],
+  "new-zealand": [
+    { code: "AKL", label: "Auckland" },
+    { code: "CHC", label: "Christchurch" },
+  ],
+  "hong-kong": [{ code: "HKG", label: "Hong Kong" }],
+  taiwan: [{ code: "TPE", label: "Taipei Taoyuan" }],
+  "sri-lanka": [{ code: "CMB", label: "Colombo Bandaranaike" }],
+  pakistan: [
+    { code: "KHI", label: "Karachi" },
+    { code: "LHE", label: "Lahore" },
+    { code: "ISB", label: "Islamabad" },
+  ],
+  ecuador: [
+    { code: "UIO", label: "Quito" },
+    { code: "GYE", label: "Guayaquil" },
+  ],
 };
 
 export function getPseoAirports(slug: string): PseoAirport[] {

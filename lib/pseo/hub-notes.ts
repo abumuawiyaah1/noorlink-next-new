@@ -480,4 +480,101 @@ export const PSEO_HUB_NOTES: Record<string, PseoHubNote> = {
     planning:
       "Set up payment apps, offline maps, and translation tools before your flight, and save your hotel address in Chinese characters offline. Confirm your eSIM line is active for cellular data before leaving the airport terminal.",
   },
+  // ——— Wave E ———
+  norway: {
+    arrival:
+      "Oslo Gardermoen (OSL) is the main arrival for Oslo and the east, and Bergen (BGO) serves the fjord route. Install the eSIM before boarding so the Flytoget or airport bus ticket and your first ride app work as soon as you land.",
+    coverage:
+      "Plans for Norway use partner networks such as Telenor and Telia. Oslo, Bergen, Tromsø, Stavanger, and Trondheim have strong 5G and 4G in town. Mountain tunnels and remote fjord villages can drop to weaker signal.",
+    planning:
+      "Fjord ferries and scenic rail timetables change with the season and weather. Save the operator timetable and your booking confirmations offline, and download route maps before you leave the cities for the mountains.",
+  },
+  denmark: {
+    arrival:
+      "Copenhagen Airport (CPH) is the main arrival for Denmark, with direct metro and rail links into the city. Install the eSIM before you fly so the metro card, bike-share app, and hotel check-in messages work straight away.",
+    coverage:
+      "Plans for Denmark use partner networks such as TDC and 3. Copenhagen, Aarhus, Odense, Aalborg, and Roskilde have strong 5G and 4G. Rural coastal roads on Jutland and some island ferry routes can be weaker.",
+    planning:
+      "Copenhagen is compact and easy to navigate by bike, but the metro and bike-share apps need mobile data. Save your train tickets to Aarhus or Odense offline, since the signal can drop on long rail stretches.",
+  },
+  iceland: {
+    arrival:
+      "Keflavík International Airport (KEF) is the only main arrival point for most visitors, about a drive from Reykjavík. Install the eSIM before boarding so your transfer, car rental pickup, and weather alerts are available right after you land.",
+    coverage:
+      "Plans for Iceland use partner networks such as Síminn and Nova. Reykjavík, Akureyri, Selfoss, and the main Ring Road towns have good 4G. The highlands and remote fjords have sparse coverage and can be out of range for long stretches.",
+    planning:
+      "Ring Road driving and aurora trips depend on weather and road conditions. Download offline maps and save the Vegagerðin road-status and tour pickup details offline before you leave Reykjavík, since signal is limited beyond the main towns.",
+  },
+  croatia: {
+    arrival:
+      "Dubrovnik (DBV), Split (SPU), and Zagreb (ZAG) are the main arrival airports. Install the eSIM before you fly so your airport transfer, ferry tickets, and apartment check-in messages are reachable as soon as you land.",
+    coverage:
+      "Plans for Croatia use partner networks such as Tele2. Zagreb, Split, and Dubrovnik have strong 4G and 5G. Smaller Adriatic islands and the inland national-park roads can have weaker coverage.",
+    planning:
+      "Island ferries leave from specific ports and schedules change in shoulder season. Save your ferry tickets, port locations, and apartment check-in details offline before you travel between islands.",
+  },
+  czechia: {
+    arrival:
+      "Prague Airport (PRG) is the main arrival for Czechia, with airport bus and train links into the city. Install the eSIM before boarding so the public transit app and your first ride booking work as soon as you clear arrivals.",
+    coverage:
+      "Plans for Czechia use partner networks such as O2 and Vodafone. Prague, Brno, Olomouc, Karlovy Vary, and Český Krumlov have strong 4G and 5G in town. Rural castle routes and forest roads can be patchier.",
+    planning:
+      "Prague trams and metro are easiest with the transit app on mobile data. Save your day-trip train times to Český Krumlov or Brno offline, and download the old-town map before you leave the hotel.",
+  },
+  hungary: {
+    arrival:
+      "Budapest Ferenc Liszt International Airport (BUD) is the main arrival for Hungary, with airport transfers into the city centre. Install the eSIM before boarding so your ride app, metro ticket, and hotel check-in messages are ready after landing.",
+    coverage:
+      "Plans for Hungary use partner networks such as Telenor Hungary and Vodafone. Budapest, Debrecen, Szeged, Pécs, and Eger have strong 4G and 5G. Lake Balaton and rural hill towns can have weaker signal.",
+    planning:
+      "Budapest's river crossings and metro lines are easy to navigate on maps, but signal can dip under the Danube bridges and inside older stations. Save your hotel address and ride-app details offline before heading out.",
+  },
+  "new-zealand": {
+    arrival:
+      "Auckland Airport (AKL) and Christchurch Airport (CHC) are the main arrivals for New Zealand. Install the eSIM before boarding so your rental campervan pickup, airport transfer, and hotel messages are reachable right after you land.",
+    coverage:
+      "Plans for New Zealand use partner networks such as One NZ. Auckland, Wellington, Christchurch, Queenstown, and Rotorua have good 4G. Fiordland, alpine passes, and remote bays can have no signal for long stretches.",
+    planning:
+      "Road trips between the North and South Island depend on ferry timetables and weather. Download offline maps for Fiordland and the mountain passes, and save campsite bookings and ferry confirmations offline before you drive.",
+  },
+  "hong-kong": {
+    arrival:
+      "Hong Kong International Airport (HKG) is the main arrival, with the Airport Express providing fast rail links to central districts. Install the eSIM before boarding so your Octopus top-up and first map search are ready as soon as you clear customs.",
+    coverage:
+      "Plans for Hong Kong use partner networks such as CSL and SmarTone. Central, Tsim Sha Tsui, Causeway Bay, and Mong Kok have strong 5G and 4G. Some underground MTR stretches and the Lantau trails can have weaker signal.",
+    planning:
+      "Hong Kong's MTR and ferry routes are easy to use with a transit app, but platform signal can drop underground. Save your ferry times to Lantau and your hotel address offline before heading out for the day.",
+  },
+  taiwan: {
+    arrival:
+      "Taiwan Taoyuan International Airport (TPE) is the main arrival, with rail and bus links to Taipei. Install the eSIM before boarding so the MRT, high-speed rail booking, and translation apps work straight after you land.",
+    coverage:
+      "Plans for Taiwan use partner networks such as Chunghwa Telecom and Taiwan Mobile. Taipei, Taichung, Kaohsiung, Tainan, and Hualien have strong 4G and 5G. Mountain roads in Taroko and remote east-coast areas can have weaker signal.",
+    planning:
+      "Taiwan's high-speed rail and MRT are best used with a booking app and live timetable. Save your rail tickets, hotel address in Traditional Chinese, and night-market map offline before you leave for the day.",
+  },
+  "sri-lanka": {
+    arrival:
+      "Bandaranaike International Airport (CMB) near Colombo is the main arrival for Sri Lanka. Install the eSIM before you fly so your driver, PickMe ride, and first hotel check-in messages are reachable straight away.",
+    coverage:
+      "Plans for Sri Lanka use partner networks such as Hutch. Colombo, Kandy, Galle, Ella, and Sigiriya have good 4G. Hill-country roads and tea-estate areas can have weaker signal between towns.",
+    planning:
+      "Train journeys between Kandy and Ella are scenic but often crowded, and timetables can shift. Save your train times, driver contact, and hotel details offline, and download hill-country maps before you leave Colombo.",
+  },
+  pakistan: {
+    arrival:
+      "Karachi (KHI), Lahore (LHE), and Islamabad (ISB) are the main international arrival points. Install the eSIM before boarding so your airport pickup, ride-hailing app, and family messages are reachable right after you land.",
+    coverage:
+      "Plans for Pakistan use partner networks such as Jazz. Karachi, Lahore, Islamabad, Rawalpindi, and Peshawar have good 4G. Northern valleys and mountain roads can be patchy, so save key contacts and bookings offline.",
+    planning:
+      "Traffic in Karachi and Lahore can be heavy, so build time into transfers. Save your driver's contact, pickup point, and hotel address offline, and check that the eSIM line is selected for data before you leave the airport.",
+  },
+  ecuador: {
+    arrival:
+      "Quito Mariscal Sucre International (UIO) and Guayaquil José Joaquín de Olmedo (GYE) are the main arrivals. Install the eSIM before boarding so your airport transfer and hotel messages work straight away, especially for Galápagos connections.",
+    coverage:
+      "Plans for Ecuador use partner networks such as Claro EC and Movistar EC. Quito, Guayaquil, Cuenca, and Baños have good 4G. The Andes, rural roads, and Galápagos islands can be slower or intermittent.",
+    planning:
+      "Galápagos flights and boat transfers depend on schedules and weather. Save your flight, boat, and lodging confirmations offline before you travel, and download Andes route maps if you are driving between cities.",
+  },
 };

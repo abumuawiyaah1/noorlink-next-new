@@ -1386,4 +1386,257 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       },
     },
   },
+  // ——— Wave E (staged — write hub-notes.ts before flipping isIndexed) ———
+  {
+    slug: "norway",
+    plansPath: "/plans/norway",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Telenor",
+    secondaryCarrier: "Telia",
+    apnName: "telenor.smart",
+    apnNotes: "Norwegian partner eSIMs auto-configure APN on arrival. If data pauses, check APN telenor.smart and toggle airplane mode once.",
+    supportedFrequencies: "5G / 4G LTE (strong in Oslo, Bergen, and main fjord towns)",
+    popularCities: ["Oslo", "Bergen", "Tromsø", "Stavanger", "Trondheim"],
+    locales: {
+      en: {
+        countryName: "Norway",
+        intro:
+          "Norway runs on cashless transit apps, fjord ferry timetables, and scenic rail. A travel eSIM keeps maps and tickets ready from Oslo Gardermoen to Bergen and Tromsø.",
+        roamingTip:
+          "Install on Wi‑Fi before you fly. Save fjord ferry schedules offline, because mountain tunnels can briefly drop signal.",
+      },
+    },
+  },
+  {
+    slug: "denmark",
+    plansPath: "/plans/denmark",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "TDC",
+    secondaryCarrier: "3",
+    apnName: "internet",
+    apnNotes: "Danish networks typically push APN automatically. If data stalls after landing at CPH, set APN internet and keep Data Roaming on for the travel line.",
+    supportedFrequencies: "5G / 4G LTE",
+    popularCities: ["Copenhagen", "Aarhus", "Odense", "Aalborg", "Roskilde"],
+    locales: {
+      en: {
+        countryName: "Denmark",
+        intro:
+          "Copenhagen’s metro, bike-share apps, and regional trains to Aarhus work best with mobile data ready the moment you step off the plane at CPH.",
+        roamingTip:
+          "Activate the travel line after landing and keep your home SIM’s data off so you avoid daily roaming charges.",
+      },
+    },
+  },
+  {
+    slug: "iceland",
+    plansPath: "/plans/iceland",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Síminn",
+    secondaryCarrier: "Nova",
+    apnName: "internet",
+    apnNotes: "Icelandic eSIMs usually configure APN automatically at KEF. Manual fallback: internet with Data Roaming enabled on the eSIM line.",
+    supportedFrequencies: "5G / 4G LTE (Reykjavík and Ring Road towns covered; highlands sparse)",
+    popularCities: ["Reykjavík", "Akureyri", "Vík", "Selfoss", "Húsavík"],
+    locales: {
+      en: {
+        countryName: "Iceland",
+        intro:
+          "Ring Road drives, weather alerts, and aurora forecasts make reliable mobile data essential in Iceland from Keflavík Airport onward.",
+        roamingTip:
+          "Download offline maps for the Ring Road and highland stretches before leaving Reykjavík, and check road conditions while in town.",
+      },
+    },
+  },
+  {
+    slug: "croatia",
+    plansPath: "/plans/croatia",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Tele2",
+    secondaryCarrier: "",
+    apnName: "internet.ht.hr",
+    apnNotes: "Croatian partner eSIMs normally auto-set APN. If data does not start after landing, check APN internet.ht.hr and toggle airplane mode.",
+    supportedFrequencies: "5G / 4G LTE (Zagreb, Split, and Dubrovnik strong; smaller Adriatic islands 4G)",
+    popularCities: ["Dubrovnik", "Split", "Zagreb", "Zadar", "Hvar"],
+    locales: {
+      en: {
+        countryName: "Croatia",
+        intro:
+          "From Dubrovnik’s old town to Split ferries and Zagreb trams, a travel eSIM keeps island schedules and navigation online without airport SIM queues.",
+        roamingTip:
+          "Keep ferry tickets and port locations saved offline, and switch your travel eSIM on for data before boarding coastal transfers.",
+      },
+    },
+  },
+  {
+    slug: "czechia",
+    plansPath: "/plans/czechia",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "O2",
+    secondaryCarrier: "Vodafone",
+    apnName: "internet.t-mobile.cz",
+    apnNotes: "Czech networks usually configure APN automatically. Fallback: internet.t-mobile.cz with Data Roaming enabled on the travel line only.",
+    supportedFrequencies: "5G / 4G LTE",
+    popularCities: ["Prague", "Brno", "Český Krumlov", "Karlovy Vary", "Olomouc"],
+    locales: {
+      en: {
+        countryName: "Czechia",
+        intro:
+          "Prague’s tram tickets, airport bus transfers, and day trips to Český Krumlov or Brno are much easier with prepaid mobile data ready on arrival.",
+        roamingTip:
+          "Install before you fly so the PID Lítačka transit app and maps work as soon as you exit Prague Airport (PRG).",
+      },
+    },
+  },
+  {
+    slug: "hungary",
+    plansPath: "/plans/hungary",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Telenor Hungary",
+    secondaryCarrier: "Vodafone",
+    apnName: "internet",
+    apnNotes: "Hungarian partner eSIMs usually auto-configure APN. If data stalls at BUD, confirm APN internet and enable Data Roaming on the eSIM.",
+    supportedFrequencies: "5G / 4G LTE",
+    popularCities: ["Budapest", "Debrecen", "Szeged", "Pécs", "Eger"],
+    locales: {
+      en: {
+        countryName: "Hungary",
+        intro:
+          "Budapest’s metro, river crossings, and Bolt rides depend on steady mobile data from the moment you land at Ferenc Liszt Airport (BUD).",
+        roamingTip:
+          "Install on Wi‑Fi before departure; keep your home SIM off for cellular data and let the eSIM handle maps and transit apps.",
+      },
+    },
+  },
+  {
+    slug: "new-zealand",
+    plansPath: "/plans/new-zealand",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "One NZ",
+    secondaryCarrier: "",
+    apnName: "internet",
+    apnNotes: "New Zealand eSIMs typically set APN automatically at AKL or CHC. Fallback: internet with Data Roaming on for the travel line.",
+    supportedFrequencies: "5G / 4G LTE (cities strong; alpine passes and remote bays can drop)",
+    popularCities: ["Auckland", "Queenstown", "Wellington", "Christchurch", "Rotorua"],
+    locales: {
+      en: {
+        countryName: "New Zealand",
+        intro:
+          "North and South Island road trips rely on navigation, ferry updates, and campervan bookings. A travel eSIM gets you connected right after landing at Auckland or Christchurch.",
+        roamingTip:
+          "Download offline maps before driving into Fiordland or mountain passes, where rural coverage can thin out.",
+      },
+    },
+  },
+  {
+    slug: "hong-kong",
+    plansPath: "/plans/hong-kong",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "CSL",
+    secondaryCarrier: "SmarTone",
+    apnName: "mobile",
+    apnNotes: "Hong Kong travel eSIMs auto-configure APN on arrival at HKG. If needed, check APN mobile and toggle airplane mode once.",
+    supportedFrequencies: "5G / 4G LTE (dense city and MTR coverage)",
+    popularCities: ["Central", "Tsim Sha Tsui", "Causeway Bay", "Mong Kok", "Lantau"],
+    locales: {
+      en: {
+        countryName: "Hong Kong",
+        intro:
+          "Hong Kong’s Airport Express, MTR transfers, and dense street maps work smoothly when your travel eSIM is installed before landing at HKG.",
+        roamingTip:
+          "Install before you fly so Octopus transit top-ups and maps are ready as soon as you clear arrivals.",
+      },
+    },
+  },
+  {
+    slug: "taiwan",
+    plansPath: "/plans/taiwan",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Chunghwa Telecom",
+    secondaryCarrier: "Taiwan Mobile",
+    apnName: "internet",
+    apnNotes: "Taiwanese partner eSIMs normally push APN automatically at TPE. Manual fallback: internet with Data Roaming enabled on the eSIM.",
+    supportedFrequencies: "5G / 4G LTE",
+    popularCities: ["Taipei", "Taichung", "Kaohsiung", "Tainan", "Hualien"],
+    locales: {
+      en: {
+        countryName: "Taiwan",
+        intro:
+          "From Taipei’s MRT and night markets to high-speed rail down to Tainan and Kaohsiung, a travel eSIM keeps translation and transit apps online from Taoyuan (TPE).",
+        roamingTip:
+          "Install before departure and save your hotel address in Traditional Chinese offline for taxis.",
+      },
+    },
+  },
+  {
+    slug: "sri-lanka",
+    plansPath: "/plans/sri-lanka",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Hutch",
+    secondaryCarrier: "",
+    apnName: "dialogbb",
+    apnNotes: "Sri Lankan eSIMs usually auto-configure APN at CMB. If data pauses, check APN dialogbb and enable Data Roaming on the travel line.",
+    supportedFrequencies: "4G LTE (Colombo, Kandy, and south coast covered; hill country can vary)",
+    popularCities: ["Colombo", "Kandy", "Galle", "Ella", "Sigiriya"],
+    locales: {
+      en: {
+        countryName: "Sri Lanka",
+        intro:
+          "Traveling between Colombo, Kandy, Ella, and the south coast is easier when your driver contacts, PickMe rides, and train times work straight from CMB.",
+        roamingTip:
+          "Download offline maps for the hill country and tea-estate roads, where signal can dip between towns.",
+      },
+    },
+  },
+  {
+    slug: "pakistan",
+    plansPath: "/plans/pakistan",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Jazz",
+    secondaryCarrier: "",
+    apnName: "jazzconnect.mobilinkworld.com",
+    apnNotes: "Partner eSIMs usually auto-configure APN on arrival. Fallback: jazzconnect.mobilinkworld.com with Data Roaming enabled on the travel line.",
+    supportedFrequencies: "4G LTE (Karachi, Lahore, and Islamabad strong; northern valleys patchy)",
+    popularCities: ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Peshawar"],
+    locales: {
+      en: {
+        countryName: "Pakistan",
+        intro:
+          "Visiting family or traveling for business across Karachi, Lahore, and Islamabad is smoother when WhatsApp and ride apps work the moment you land.",
+        roamingTip:
+          "Install on Wi‑Fi before you fly so airport pickups and ride-hailing apps work without hunting for a local SIM counter.",
+      },
+    },
+  },
+  {
+    slug: "ecuador",
+    plansPath: "/plans/ecuador",
+    wave: "E",
+    isIndexed: false,
+    primaryCarrier: "Claro EC",
+    secondaryCarrier: "Movistar EC",
+    apnName: "internet.claro.com.ec",
+    apnNotes: "Ecuadorian partner eSIMs typically auto-configure APN. Fallback: internet.claro.com.ec with Data Roaming on for the eSIM line.",
+    supportedFrequencies: "4G LTE (Quito, Guayaquil, and Cuenca covered; Galápagos and Andes vary)",
+    popularCities: ["Quito", "Guayaquil", "Cuenca", "Baños", "Galápagos"],
+    locales: {
+      en: {
+        countryName: "Ecuador",
+        intro:
+          "From Quito’s historic center and Guayaquil transfers to Cuenca and Galápagos flights, a travel eSIM keeps maps and driver messages online on arrival.",
+        roamingTip:
+          "Download offline maps before heading into the Andes or Galápagos islands, where signal can be slower or intermittent.",
+      },
+    },
+  },
 ];

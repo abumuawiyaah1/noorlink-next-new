@@ -14,6 +14,7 @@ import { CompareTrustpilotProof } from "@/components/content/CompareTrustpilotPr
 import { CompareStickyCta } from "@/components/content/CompareStickyCta";
 import { CompareLiveDestinations } from "@/components/content/CompareLiveDestinations";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { COMPARE_PAGES } from "@/lib/compare/data";
 import { localizedPath } from "@/lib/i18n/path";
 import { useLocaleState } from "@/lib/i18n/use-locale";
 import "@/styles/esim-compare.css";
@@ -334,6 +335,39 @@ export function EsimComparisonPage() {
                         </Link>
                       </li>
                     ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section
+            className="esim-compare-guides"
+            aria-labelledby="esim-compare-deep-dives-heading"
+          >
+            <div className="content-section-head">
+              <span className="content-kicker">Head-to-head</span>
+              <h2 id="esim-compare-deep-dives-heading">
+                Provider deep-dive comparisons
+              </h2>
+              <p>
+                Deciding between two specific travel eSIM providers? Read our
+                side-by-side breakdowns.
+              </p>
+            </div>
+            <div className="esim-compare-guides__list">
+              {COMPARE_PAGES.map((page) => (
+                <article key={page.slug} className="esim-compare-guide">
+                  <h3>{page.title}</h3>
+                  <p>{page.verdict}</p>
+                  <ul className="esim-compare-guide__links">
+                    <li>
+                      <Link
+                        href={localizedPath(`/compare/${page.slug}`, locale)}
+                      >
+                        Read {page.title} →
+                      </Link>
+                    </li>
                   </ul>
                 </article>
               ))}
