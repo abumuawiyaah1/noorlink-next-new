@@ -333,13 +333,18 @@
     "storyLead": "Dos cosas para disfrutar en {country} esta temporada:"
   },
   "umrahPromo": {
-    "title": "Mantente conectado en Meca y Medina",
-    "body": "Planes de peregrinación con hotspot incluido. Instálala antes de viajar para que los mapas, mensajes y coordinación del grupo al llegar te funcionen.",
+    "seasonKicker": "Temporada de Umrah · invierno–primavera",
+    "title": "Conectividad para la temporada de Umrah — lista antes de volar",
+    "body": "Planes dedicados para Meca y Medina con hotspot incluido. Instálala en casa para que mapas, mensajes familiares y coordinación del grupo funcionen al llegar — no en el mostrador del aeropuerto.",
     "ctaPlans": "Ver planes de Hajj y Umrah",
-    "specialsNote": "Ediciones especiales para quienes compran o buscan paquetes de Umrah y Hajj — recordatorios de Corán y Hadiz, un mes antes de la temporada.",
+    "promoCodeLabel": "Código de temporada",
+    "promoCode": "INSIDER-UMRAH27",
+    "promoDetail": "10% de descuento en planes de peregrinación hasta el 31 de marzo de 2027. Aplica el código al pagar.",
+    "specialsNote": "Especiales Insider para viajeros de Umrah y Hajj — recordatorios serenos del Corán y el Hadiz, más guía de instalación antes de volar.",
+    "umrahPrep": "Insider de preparación Umrah",
     "ramadanSpecial": "Especial Insider de Ramadán",
     "hajjSpecial": "Especial Insider de Hajj",
-    "sectionAria": "Planes Hajj y Umrah",
+    "sectionAria": "Planes y promociones de temporada Umrah",
     "imageAria": "Viaje de peregrinación"
   },
   "regional": {

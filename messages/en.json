@@ -332,13 +332,18 @@
     "storyLead": "Two things to enjoy in {country} this season:"
   },
   "umrahPromo": {
-    "title": "Stay connected in Makkah and Madinah",
-    "body": "Dedicated pilgrimage plans with hotspot included. Install before you fly so maps, messages, and group coordination work on arrival.",
+    "seasonKicker": "Umrah season · Winter–spring",
+    "title": "Umrah season connectivity — ready before you fly",
+    "body": "Dedicated Makkah and Madinah plans with hotspot included. Install at home so maps, family messages, and group coordination work on arrival — not at the airport kiosk.",
     "ctaPlans": "View Hajj & Umrah plans",
-    "specialsNote": "Special editions go to customers buying or searching Umrah & Hajj packages — Qur’an & Hadith reminders, one month before the season.",
+    "promoCodeLabel": "Season code",
+    "promoCode": "INSIDER-UMRAH27",
+    "promoDetail": "10% off pilgrimage plans through 31 Mar 2027. Apply the code at checkout.",
+    "specialsNote": "Insider specials for Umrah & Hajj travelers — calm Qur’an & Hadith reminders, plus install-before-you-fly guidance.",
+    "umrahPrep": "Umrah prep Insider",
     "ramadanSpecial": "Ramadan Insider special",
     "hajjSpecial": "Hajj Insider special",
-    "sectionAria": "Hajj and Umrah plans",
+    "sectionAria": "Umrah season plans and promotions",
     "imageAria": "Pilgrimage travel"
   },
   "regional": {

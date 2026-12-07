@@ -222,6 +222,25 @@ const AIRPORTS: Record<string, PseoAirport[]> = {
     { code: "UIO", label: "Quito" },
     { code: "GYE", label: "Guayaquil" },
   ],
+  // Wave F
+  finland: [{ code: "HEL", label: "Helsinki" }],
+  malta: [{ code: "MLA", label: "Malta International" }],
+  romania: [{ code: "OTP", label: "Bucharest Henri Coandă" }],
+  cyprus: [
+    { code: "LCA", label: "Larnaca" },
+    { code: "PFO", label: "Paphos" },
+  ],
+  fiji: [{ code: "NAN", label: "Nadi" }],
+  taiwan: [{ code: "TPE", label: "Taiwan Taoyuan" }],
+  lebanon: [{ code: "BEY", label: "Beirut Rafic Hariri" }],
+  tanzania: [
+    { code: "DAR", label: "Dar es Salaam" },
+    { code: "JRO", label: "Kilimanjaro" },
+  ],
+  uganda: [{ code: "EBB", label: "Entebbe" }],
+  rwanda: [{ code: "KGL", label: "Kigali" }],
+  senegal: [{ code: "DSS", label: "Blaise Diagne (Dakar)" }],
+  tunisia: [{ code: "TUN", label: "Tunis-Carthage" }],
 };
 
 export function getPseoAirports(slug: string): PseoAirport[] {

@@ -14,7 +14,7 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 | Locales | EN all hubs; ES/AR only where demand | Not a blind ×3 URL multiply |
 | Release | `is_indexed` gate in sitemap + `generateStaticParams` | Crawl-budget safe |
 | ISR | Hubs `revalidate = 2592000` (30d); plans stay `300` | Fast hubs; fresh prices on PDP |
-| Seed set | 57 countries (see `lib/pseo/seed.ts`) | Catalog-aligned |
+| Seed set | 80 countries (see `lib/pseo/seed.ts`) | Catalog-aligned |
 | Growth cadence | ~12 hubs / week, quality-gated | Flip `isIndexed` only when copy is unique |
 
 ## Hub strength layers (shipped)
@@ -34,14 +34,15 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - Hub HTML from CDN/ISR (aim TTFB ≪ origin DB)
 - No Supabase on the critical path for v1 page render
 - Unique Layer-A fields required before `is_indexed = true`
-- Wave A + B + C indexed; Wave D staged for next deploy
+- Waves A–F indexed (80 hubs); next wave = G (not seeded yet)
 
 ## Waves
 - **A (indexed):** turkey, thailand, mexico, colombia, dominican-republic, egypt, uae, morocco, indonesia, costa-rica
 - **B (indexed):** jamaica, bahamas, barbados, spain, italy, france, brazil, canada, saudi-arabia
 - **C (indexed):** usa, japan, uk, germany, south-korea, australia, portugal, greece, netherlands, switzerland, ireland, singapore, vietnam, india, philippines, malaysia, ghana, kenya, nigeria, south-africa, argentina, peru, chile, panama, qatar, jordan
 - **D (indexed):** kuwait, bahrain, oman, trinidad-and-tobago, aruba, puerto-rico, austria, belgium, poland, sweden, maldives, china
-- **E (staged — write `hub-notes.ts` before flipping):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, sri-lanka, pakistan, ecuador
+- **E (indexed):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, sri-lanka, pakistan, ecuador
+- **F (indexed):** finland, malta, romania, cyprus, fiji, taiwan, lebanon, tanzania, uganda, rwanda, senegal, tunisia
 
 ## Growth playbook (do this, not 10×20 thin waves)
 1. Finish catalog-aligned countries (~90–95 sellable) in waves of ~12.
@@ -50,12 +51,10 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 4. Prefer intent clusters (`/learn`, `/help`) linking into hubs over doorway pages.
 5. Cap expansion when catalog is covered; invest in refresh + internal links.
 
-## Indexing status (GSC, mid‑Nov 2026)
-- ~8 indexed / ~170 **Discovered – currently not indexed** (0 crawled-not-indexed).
-- Indexed sample: home, `/es`, turkey (+ es/ar), mexico (+ es), `/kyc`.
-- **Do not** flip Wave D until more A–C hubs leave “Discovered.”
-- On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, related hubs prefer Wave A (limit 8), sitemap priority A > B > C, index lists sort A→C.
-- Manual: GSC URL Inspection on priority EN Wave A hubs + `/esim` / `/hajj-umrah` (sparingly).
+## Indexing status (GSC)
+- Mid‑Nov 2026 baseline: many hubs still **Discovered – currently not indexed**. Prefer GSC CTR/title refreshes on weak A–C URLs before minting Wave F.
+- On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, related hubs, sitemap priority by wave, index lists sort A→F.
+- Manual: GSC URL Inspection on priority EN Wave A hubs + new Wave E/F URLs + `/esim` (sparingly).
 
 ## Quality gate (anti thin / scaled content)
 Google penalizes templated pages with little unique text (scaled content abuse, thin content). A hub is indexable only when **both** hold:
@@ -71,7 +70,7 @@ Before any Wave flip or deploy:
 ```
 node scripts/pseo-quality-check.mjs
 ```
-It exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Wave D cannot be indexed until its notes are written and the check passes.
+It exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Do not seed Wave G until ~12 catalog countries are ready with hub notes + airports.
 
 ## Safety layers
 A Variable-rich fields · B `is_indexed` · C canonical + hreflang · D 30-day ISR · E FAQ/Offer JSON-LD

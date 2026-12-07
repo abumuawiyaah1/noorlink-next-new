@@ -10,6 +10,103 @@ const IMG = "/images/insider";
 
 export const INSIDER_SPECIALS: InsiderIssue[] = [
   {
+    slug: "2026-12-umrah-season",
+    issueNumber: 100,
+    kind: "special",
+    audience: "pilgrimage",
+    monthLabel: "Umrah Season · Winter 2026–27",
+    subject: "Umrah season — sincere intention, calm connection",
+    preview:
+      "Winter and early-spring Umrah: Qur’an & Hadith reminders, plus install-before-you-fly habits for Makkah and Madinah.",
+    heroImage: `${IMG}/insider-2027-02-umrah.jpg`,
+    heroAlt: "Soft night illumination near the Haram",
+    destinationFocus: "Saudi · Umrah season",
+    promoCode: "INSIDER-UMRAH27",
+    promoPercent: 10,
+    promoEndsLabel: "31 Mar 2027",
+    ctaPrimary: { label: "Hajj & Umrah Connect", href: "/hajj-umrah" },
+    ctaSecondary: {
+      label: "Install before you fly",
+      href: "/help/umrah-esim-before-you-fly",
+    },
+    emailBrief: {
+      highlight:
+        "And complete the Hajj and Umrah for Allah…",
+      highlightReference: "Qur’an 2:196",
+      note: "A short season reminder for winter Umrah travelers — sincerity first, then clear connectivity habits. Full version on the site.",
+    },
+    islamicReminders: {
+      quran: [
+        {
+          reference: "Qur’an 2:196",
+          text: "And complete the Hajj and Umrah for Allah. But if you are prevented, then [offer] what can be obtained with ease of sacrificial animals…",
+        },
+        {
+          reference: "Qur’an 22:27",
+          text: "And proclaim to the people the Hajj; they will come to you on foot and on every lean camel; they will come from every distant pass.",
+        },
+      ],
+      hadith: [
+        {
+          reference: "Bukhari & Muslim — on intention",
+          text: "Actions are but by intentions, and every person will have only what they intended.",
+        },
+        {
+          reference: "Tirmidhi — on travel du‘ā’",
+          text: "When the Prophet ﷺ would travel, he would say: ‘O Allah, we ask You for righteousness and piety in this journey…’",
+        },
+        {
+          reference: "Bukhari 1782 · Muslim 1256 — Ibn ‘Abbās",
+          text: "When a woman of the Ansar could not join the Hajj, the Prophet ﷺ said: “When Ramadan comes, go for Umrah, for Umrah in Ramadan is equivalent to Hajj.”",
+        },
+      ],
+      duas: [
+        {
+          occasion: "Entering the Sacred Mosque (Makkah or Madinah)",
+          arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          text: "O Allah, open for me the gates of Your mercy.",
+          reference: "Muslim — when entering a mosque",
+        },
+        {
+          occasion: "During ṭawāf (between the Yemeni Corner and the Black Stone)",
+          arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          text: "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+          reference: "Qur’an 2:201 · practiced in ṭawāf",
+        },
+        {
+          occasion: "Sending salām upon the Prophet ﷺ in Madinah",
+          arabic: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ",
+          text: "Peace be upon you, O Messenger of Allah.",
+          reference: "Etiquette of visiting the Prophet’s Mosque",
+        },
+      ],
+    },
+    sections: {
+      opener:
+        "Winter into early spring is a busy Umrah window for many families. This special Insider is a calm pause before travel: sincerity from the Qur’an and Sunnah, then practical connectivity so maps and group messages stay in the background of worship.",
+      destinationTitle: "Umrah season — stay present",
+      destinationBody: [
+        "Treat connectivity like packing your ihram: decided early, not improvised at Jeddah or Madinah airport. Hotel transfers, family coordination, and maps matter — but they should never crowd out your intention.",
+        "Choose a pilgrimage plan with hotspot if companions share one line. Install at home on Wi‑Fi. On arrival, enable the travel eSIM data line and keep your focus where it belongs.",
+      ],
+      tips: [
+        "Confirm eSIM compatibility before you buy flights.",
+        "Install NoorLink before departure; name the line clearly in Settings.",
+        "Download an offline Qur’an app and key maps as backup.",
+        "Agree a simple family check-in plan so the phone serves safety, not distraction.",
+      ],
+      connectivityTitle: "Connectivity tip — Install before you fly",
+      connectivityBody:
+        "Do the quiet work at home: install, label the line, and screenshot plan details. When you land, enable data roaming for the eSIM only, keep your home number for calls if needed, and let WhatsApp support help if anything looks odd — without deleting the profile.",
+      hajjTitle: "",
+      hajjBody: "",
+      dealBody:
+        "INSIDER-UMRAH27 · 10% off through 31 Mar 2027 on Hajj & Umrah Connect and related pilgrimage plans.",
+      closing:
+        "May Allah accept your Umrah, ease your travel, and keep your heart sincere. Stay connected only as much as you need.",
+    },
+  },
+  {
     slug: "2027-01-ramadan-special",
     issueNumber: 101,
     kind: "special",

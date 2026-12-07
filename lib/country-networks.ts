@@ -46,6 +46,8 @@ const COUNTRY_NETWORKS: Record<string, readonly string[]> = {
   finland: ["Elisa", "Telia", "DNA"],
   iceland: ["Síminn", "Vodafone", "Nova"],
   malta: ["GO", "Melita", "Epic"],
+  romania: ["Orange RO", "Vodafone", "Digi"],
+  cyprus: ["Cyta", "Epic", "PrimeTel"],
   russia: ["MTS", "Beeline", "MegaFon"],
   europe: ["Vodafone", "Orange", "Deutsche Telekom"],
   japan: ["SoftBank", "NTT Docomo", "KDDI"],
@@ -60,6 +62,7 @@ const COUNTRY_NETWORKS: Record<string, readonly string[]> = {
   philippines: ["Globe", "Smart", "DITO"],
   vietnam: ["Viettel", "Vinaphone", "Mobifone"],
   fiji: ["Vodafone Fiji", "Digicel"],
+  taiwan: ["Chunghwa Telecom", "FarEasTone", "Taiwan Mobile"],
   maldives: ["Dhiraagu", "Ooredoo"],
   "saudi-arabia": ["stc", "Mobily", "Zain"],
   uae: ["Etisalat", "du"],
@@ -85,6 +88,7 @@ const COUNTRY_NETWORKS: Record<string, readonly string[]> = {
   uganda: ["MTN", "Airtel", "Uganda Telecom"],
   rwanda: ["MTN", "Airtel"],
   senegal: ["Orange", "Free", "Expresso"],
+  tunisia: ["Tunisie Telecom", "Ooredoo", "Orange TN"],
 };
 
 const REGIONAL_NETWORKS: Record<TemplateRegionKey, readonly string[]> = {

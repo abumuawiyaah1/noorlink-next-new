@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { localizedBrandLine } from "@/lib/i18n/pilgrimage";
 import { useLocaleState } from "@/lib/i18n/use-locale";
+
+const UMRAH_SEASON_PROMO = "INSIDER-UMRAH27";
 
 export function UmrahPromo() {
   const [locale] = useLocaleState();
   const dict = getDictionary(locale);
+  const plansHref = `/hajj-umrah?promo=${encodeURIComponent(UMRAH_SEASON_PROMO)}`;
 
   return (
     <section className="umrah-promo-section" aria-label={dict.umrahPromo.sectionAria}>
@@ -15,11 +17,16 @@ export function UmrahPromo() {
         <div className="ramadan-promo">
           <div className="promo-content">
             <div className="promo-text">
-              <div className="promo-kicker">{localizedBrandLine(locale)}</div>
+              <div className="promo-kicker">{dict.umrahPromo.seasonKicker}</div>
               <h2 className="promo-title">{dict.umrahPromo.title}</h2>
               <p className="promo-copy">{dict.umrahPromo.body}</p>
+              <div className="promo-code-row" aria-label={dict.umrahPromo.promoCodeLabel}>
+                <span className="promo-code-label">{dict.umrahPromo.promoCodeLabel}</span>
+                <code className="promo-code-value">{dict.umrahPromo.promoCode}</code>
+                <span className="promo-code-detail">{dict.umrahPromo.promoDetail}</span>
+              </div>
               <div className="promo-cta-row">
-                <Link href="/hajj-umrah" className="btn-nav promo-cta">
+                <Link href={plansHref} className="btn-nav promo-cta">
                   {dict.umrahPromo.ctaPlans}
                 </Link>
                 <Link
@@ -35,6 +42,12 @@ export function UmrahPromo() {
                   {dict.home.ctaPhoneCheck}
                 </Link>
                 <Link
+                  href="/newsletter/2026-12-umrah-season"
+                  className="promo-cta-secondary"
+                >
+                  {dict.umrahPromo.umrahPrep}
+                </Link>
+                <Link
                   href="/newsletter/2027-01-ramadan-special"
                   className="promo-cta-secondary"
                 >
@@ -47,9 +60,7 @@ export function UmrahPromo() {
                   {dict.umrahPromo.hajjSpecial}
                 </Link>
               </div>
-              <p className="promo-insider-note">
-                {dict.umrahPromo.specialsNote}
-              </p>
+              <p className="promo-insider-note">{dict.umrahPromo.specialsNote}</p>
             </div>
             <div className="promo-feature-img" role="img" aria-label={dict.umrahPromo.imageAria} />
           </div>

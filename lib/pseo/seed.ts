@@ -1386,12 +1386,12 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       },
     },
   },
-  // ——— Wave E (staged — write hub-notes.ts before flipping isIndexed) ———
+  // ——— Wave E (indexed Dec 6 2026) ———
   {
     slug: "norway",
     plansPath: "/plans/norway",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Telenor",
     secondaryCarrier: "Telia",
     apnName: "telenor.smart",
@@ -1412,7 +1412,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "denmark",
     plansPath: "/plans/denmark",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "TDC",
     secondaryCarrier: "3",
     apnName: "internet",
@@ -1433,7 +1433,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "iceland",
     plansPath: "/plans/iceland",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Síminn",
     secondaryCarrier: "Nova",
     apnName: "internet",
@@ -1454,7 +1454,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "croatia",
     plansPath: "/plans/croatia",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Tele2",
     secondaryCarrier: "",
     apnName: "internet.ht.hr",
@@ -1475,7 +1475,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "czechia",
     plansPath: "/plans/czechia",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "O2",
     secondaryCarrier: "Vodafone",
     apnName: "internet.t-mobile.cz",
@@ -1496,7 +1496,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "hungary",
     plansPath: "/plans/hungary",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Telenor Hungary",
     secondaryCarrier: "Vodafone",
     apnName: "internet",
@@ -1517,7 +1517,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "new-zealand",
     plansPath: "/plans/new-zealand",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "One NZ",
     secondaryCarrier: "",
     apnName: "internet",
@@ -1538,7 +1538,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "hong-kong",
     plansPath: "/plans/hong-kong",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "CSL",
     secondaryCarrier: "SmarTone",
     apnName: "mobile",
@@ -1559,7 +1559,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "sri-lanka",
     plansPath: "/plans/sri-lanka",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Hutch",
     secondaryCarrier: "",
     apnName: "dialogbb",
@@ -1580,7 +1580,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "pakistan",
     plansPath: "/plans/pakistan",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Jazz",
     secondaryCarrier: "",
     apnName: "jazzconnect.mobilinkworld.com",
@@ -1601,7 +1601,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "ecuador",
     plansPath: "/plans/ecuador",
     wave: "E",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Claro EC",
     secondaryCarrier: "Movistar EC",
     apnName: "internet.claro.com.ec",
@@ -1615,6 +1615,259 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "From Quito’s historic center and Guayaquil transfers to Cuenca and Galápagos flights, a travel eSIM keeps maps and driver messages online on arrival.",
         roamingTip:
           "Download offline maps before heading into the Andes or Galápagos islands, where signal can be slower or intermittent.",
+      },
+    },
+  },
+  // ——— Wave F (indexed Dec 6 2026) ———
+  {
+    slug: "finland",
+    plansPath: "/plans/finland",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Elisa",
+    secondaryCarrier: "Telia",
+    apnName: "internet",
+    apnNotes: "Finnish partner eSIMs usually auto-configure APN at HEL. Fallback: internet with Data Roaming enabled on the travel line.",
+    supportedFrequencies: "5G / 4G LTE (Helsinki, Tampere, and Turku strong; Lapland roads thinner)",
+    popularCities: ["Helsinki", "Tampere", "Turku", "Rovaniemi", "Oulu"],
+    locales: {
+      en: {
+        countryName: "Finland",
+        intro:
+          "Helsinki trams, lake-region trains, and Lapland transfers all run on apps. A travel eSIM keeps tickets and maps ready from Helsinki Airport onward.",
+        roamingTip:
+          "Install before you fly. Download offline maps for Lapland road trips where coverage thins between towns.",
+      },
+    },
+  },
+  {
+    slug: "malta",
+    plansPath: "/plans/malta",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "GO",
+    secondaryCarrier: "Melita",
+    apnName: "internet",
+    apnNotes: "Maltese networks typically push APN automatically at MLA. If data stalls, set APN internet and keep Data Roaming on for the eSIM.",
+    supportedFrequencies: "5G / 4G LTE (Valletta, Sliema, and Mdina covered; Gozo ferry approaches 4G)",
+    popularCities: ["Valletta", "Sliema", "St. Julian's", "Mdina", "Gozo"],
+    locales: {
+      en: {
+        countryName: "Malta",
+        intro:
+          "Harbor ferries, bus tickets, and Gozo day trips are easier when your travel eSIM is active the moment you leave Malta International Airport.",
+        roamingTip:
+          "Save ferry times to Gozo offline and switch the travel line on for maps around Valletta’s steep streets.",
+      },
+    },
+  },
+  {
+    slug: "romania",
+    plansPath: "/plans/romania",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Orange RO",
+    secondaryCarrier: "Vodafone",
+    apnName: "internet",
+    apnNotes: "Romanian partner eSIMs usually auto-set APN at OTP. Fallback: internet with Data Roaming on for the travel line only.",
+    supportedFrequencies: "5G / 4G LTE (Bucharest and Cluj strong; Carpathian mountain roads patchier)",
+    popularCities: ["Bucharest", "Cluj-Napoca", "Brașov", "Timișoara", "Sibiu"],
+    locales: {
+      en: {
+        countryName: "Romania",
+        intro:
+          "Bucharest metro tickets, Transylvania road trips, and Brașov day trains work smoothly when prepaid mobile data is ready after landing at OTP.",
+        roamingTip:
+          "Install on Wi‑Fi before departure so ride apps and train bookings work as soon as you clear arrivals.",
+      },
+    },
+  },
+  {
+    slug: "cyprus",
+    plansPath: "/plans/cyprus",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Cyta",
+    secondaryCarrier: "Epic",
+    apnName: "internet",
+    apnNotes: "Cypriot eSIMs typically configure APN automatically at Larnaca or Paphos. Fallback: internet with Data Roaming enabled.",
+    supportedFrequencies: "5G / 4G LTE (Nicosia, Limassol, and Larnaca strong; Troodos mountain roads thinner)",
+    popularCities: ["Nicosia", "Limassol", "Larnaca", "Paphos", "Ayia Napa"],
+    locales: {
+      en: {
+        countryName: "Cyprus",
+        intro:
+          "Coastal drives from Larnaca to Limassol and Paphos need reliable maps and ride apps. A travel eSIM connects you right after landing.",
+        roamingTip:
+          "Download offline maps before heading into the Troodos mountains, where signal can dip between villages.",
+      },
+    },
+  },
+  {
+    slug: "fiji",
+    plansPath: "/plans/fiji",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Vodafone Fiji",
+    secondaryCarrier: "Digicel",
+    apnName: "live",
+    apnNotes: "Fijian partner eSIMs usually auto-configure APN at Nadi. If data pauses, check APN live and enable Data Roaming on the travel line.",
+    supportedFrequencies: "4G LTE (Nadi, Suva, and Denarau covered; outer islands intermittent)",
+    popularCities: ["Nadi", "Suva", "Denarau", "Lautoka", "Savusavu"],
+    locales: {
+      en: {
+        countryName: "Fiji",
+        intro:
+          "Island transfers, hotel shuttles, and Suva day trips are calmer when WhatsApp and maps work from Nadi Airport without hunting for a local SIM.",
+        roamingTip:
+          "Save resort pickup details offline and expect thinner signal on boat legs to outer islands.",
+      },
+    },
+  },
+  {
+    slug: "taiwan",
+    plansPath: "/plans/taiwan",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Chunghwa Telecom",
+    secondaryCarrier: "FarEasTone",
+    apnName: "internet",
+    apnNotes: "Taiwanese travel eSIMs typically auto-set APN at TPE. Fallback: internet with Data Roaming on for the eSIM line.",
+    supportedFrequencies: "5G / 4G LTE (Taipei, Taichung, and Kaohsiung dense; high mountain trails patchy)",
+    popularCities: ["Taipei", "Taichung", "Kaohsiung", "Tainan", "Hualien"],
+    locales: {
+      en: {
+        countryName: "Taiwan",
+        intro:
+          "Taipei MRT, high-speed rail tickets, and night-market navigation work best when your travel eSIM is installed before landing at Taoyuan Airport.",
+        roamingTip:
+          "Install before you fly so EasyCard top-ups and translation apps are ready as soon as you clear customs.",
+      },
+    },
+  },
+  {
+    slug: "lebanon",
+    plansPath: "/plans/lebanon",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Alfa",
+    secondaryCarrier: "touch",
+    apnName: "internet.alfacell.com",
+    apnNotes: "Lebanese partner eSIMs usually auto-configure APN at BEY. Fallback: internet.alfacell.com with Data Roaming enabled on the travel line.",
+    supportedFrequencies: "4G LTE (Beirut and coastal cities covered; mountain villages vary)",
+    popularCities: ["Beirut", "Byblos", "Tripoli", "Sidon", "Zahlé"],
+    locales: {
+      en: {
+        countryName: "Lebanon",
+        intro:
+          "Beirut arrivals, coastal drives to Byblos, and family visits inland are smoother when ride apps and WhatsApp work straight from Rafic Hariri Airport.",
+        roamingTip:
+          "Install on Wi‑Fi before travel so airport pickups and hotel messages land without a kiosk stop.",
+      },
+    },
+  },
+  {
+    slug: "tanzania",
+    plansPath: "/plans/tanzania",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Vodacom",
+    secondaryCarrier: "Airtel",
+    apnName: "internet",
+    apnNotes: "Tanzanian eSIMs typically configure APN automatically at DAR or JRO. Fallback: internet with Data Roaming on for the travel line.",
+    supportedFrequencies: "4G LTE (Dar es Salaam and Arusha covered; safari parks and remote coasts thinner)",
+    popularCities: ["Dar es Salaam", "Arusha", "Zanzibar", "Moshi", "Stone Town"],
+    locales: {
+      en: {
+        countryName: "Tanzania",
+        intro:
+          "Safari pickups from Arusha, Zanzibar ferries, and Dar city transfers need steady mobile data from the moment you land.",
+        roamingTip:
+          "Download offline maps before park drives and save lodge contacts offline where coverage drops.",
+      },
+    },
+  },
+  {
+    slug: "uganda",
+    plansPath: "/plans/uganda",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "MTN",
+    secondaryCarrier: "Airtel",
+    apnName: "internet",
+    apnNotes: "Ugandan partner eSIMs usually auto-set APN at Entebbe. If data stalls, confirm APN internet and enable Data Roaming on the eSIM.",
+    supportedFrequencies: "4G LTE (Kampala and Entebbe strong; western parks and rural roads patchier)",
+    popularCities: ["Kampala", "Entebbe", "Jinja", "Fort Portal", "Mbarara"],
+    locales: {
+      en: {
+        countryName: "Uganda",
+        intro:
+          "Entebbe arrivals, Kampala traffic apps, and Jinja day trips are easier when your travel eSIM is ready before you leave the airport.",
+        roamingTip:
+          "Keep lodge and driver contacts saved offline for western park routes where signal thins.",
+      },
+    },
+  },
+  {
+    slug: "rwanda",
+    plansPath: "/plans/rwanda",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "MTN",
+    secondaryCarrier: "Airtel",
+    apnName: "internet",
+    apnNotes: "Rwandan eSIMs typically auto-configure APN at Kigali International. Fallback: internet with Data Roaming enabled on the travel line.",
+    supportedFrequencies: "4G LTE (Kigali strong; Volcanoes and lake districts can thin between towns)",
+    popularCities: ["Kigali", "Musanze", "Gisenyi", "Huye", "Nyungwe"],
+    locales: {
+      en: {
+        countryName: "Rwanda",
+        intro:
+          "Kigali transfers, gorilla-trek logistics, and lake-district travel run on messaging and maps. A travel eSIM connects you right after landing at Kigali International.",
+        roamingTip:
+          "Install before you fly and download offline maps before leaving Kigali for the volcano or forest parks.",
+      },
+    },
+  },
+  {
+    slug: "senegal",
+    plansPath: "/plans/senegal",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Orange",
+    secondaryCarrier: "Free",
+    apnName: "internet",
+    apnNotes: "Senegalese partner eSIMs usually push APN automatically at DSS. If data pauses, set APN internet and keep Data Roaming on for the eSIM.",
+    supportedFrequencies: "4G LTE (Dakar and Thiès covered; Petite Côte and rural roads thinner)",
+    popularCities: ["Dakar", "Thiès", "Saint-Louis", "Saly", "Gorée"],
+    locales: {
+      en: {
+        countryName: "Senegal",
+        intro:
+          "Dakar taxis, Gorée ferry times, and Petite Côte hotel check-ins work better when mobile data is live from Blaise Diagne Airport.",
+        roamingTip:
+          "Install on Wi‑Fi before departure so ride apps and hotel WhatsApp work as soon as you land.",
+      },
+    },
+  },
+  {
+    slug: "tunisia",
+    plansPath: "/plans/tunisia",
+    wave: "F",
+    isIndexed: true,
+    primaryCarrier: "Tunisie Telecom",
+    secondaryCarrier: "Ooredoo",
+    apnName: "internet.tn",
+    apnNotes: "Tunisian eSIMs typically auto-configure APN at Tunis-Carthage. Fallback: internet.tn with Data Roaming enabled on the travel line.",
+    supportedFrequencies: "4G LTE (Tunis, Sousse, and Sfax covered; Sahara approaches patchier)",
+    popularCities: ["Tunis", "Sousse", "Sfax", "Hammamet", "Tozeur"],
+    locales: {
+      en: {
+        countryName: "Tunisia",
+        intro:
+          "Medina walks in Tunis, coastal trains to Sousse, and desert day trips are calmer when maps and driver messages work from the airport onward.",
+        roamingTip:
+          "Save desert tour contacts offline and enable the travel eSIM for data before leaving Tunis.",
       },
     },
   },

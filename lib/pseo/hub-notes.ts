@@ -569,4 +569,101 @@ export const PSEO_HUB_NOTES: Record<string, PseoHubNote> = {
     planning:
       "Galápagos flights and boat transfers depend on schedules and weather. Save your flight, boat, and lodging confirmations offline before you travel, and download Andes route maps if you are driving between cities.",
   },
+  // ——— Wave F ———
+  finland: {
+    arrival:
+      "Helsinki Airport (HEL) is the main gateway, with train and bus links into the city. Install the eSIM before boarding so your VR ticket, tram app, and hotel check-in messages are ready as soon as you land.",
+    coverage:
+      "Plans for Finland use partner networks such as Elisa and Telia. Helsinki, Tampere, Turku, and Oulu have strong 5G and 4G. Lapland highways and remote lake roads can thin out between towns.",
+    planning:
+      "Winter aurora trips and summer lake itineraries both depend on weather windows. Download offline maps for Lapland before you leave Helsinki, and save train bookings to Tampere or Rovaniemi offline.",
+  },
+  malta: {
+    arrival:
+      "Malta International Airport (MLA) is the only main arrival for the islands, a short ride from Valletta and Sliema. Install the eSIM before you fly so bus tickets, taxi apps, and hotel messages work right after landing.",
+    coverage:
+      "Plans for Malta use partner networks such as GO and Melita. Valletta, Sliema, St. Julian's, and Mdina have solid 4G and 5G. The Gozo ferry approach and some cliff paths can have weaker signal.",
+    planning:
+      "Gozo day trips turn on ferry schedules that shift with wind and season. Save ferry times and your Gozo lodging details offline before you leave the main island.",
+  },
+  romania: {
+    arrival:
+      "Bucharest Henri Coandă Airport (OTP) is the main international arrival, with transfers into the city centre. Install the eSIM before boarding so ride apps and metro tickets work as soon as you clear arrivals.",
+    coverage:
+      "Plans for Romania use partner networks such as Orange RO and Vodafone. Bucharest, Cluj-Napoca, Brașov, Timișoara, and Sibiu have strong 4G and 5G. Carpathian mountain roads can be patchier.",
+    planning:
+      "Transylvania road trips and castle day trains need tickets and maps ready before you leave Bucharest. Save Brașov and Sibiu bookings offline, and download mountain route maps for rural stretches.",
+  },
+  cyprus: {
+    arrival:
+      "Larnaca (LCA) and Paphos (PFO) are the main arrivals for Cyprus. Install the eSIM before boarding so your rental car pickup, airport transfer, and hotel messages are reachable right after landing without waiting on airport Wi‑Fi.",
+    coverage:
+      "Plans for Cyprus use partner networks such as Cyta and Epic. Nicosia, Limassol, Larnaca, Paphos, and Ayia Napa have good 4G and 5G along the coast. Troodos mountain villages and some inland vineyard roads can have thinner coverage.",
+    planning:
+      "Coastal drives between Larnaca, Limassol, and Paphos are straightforward with mobile maps. Download offline maps before climbing into the Troodos range, save villa check-in codes offline, and keep a paper note of your rental desk meeting point.",
+  },
+  fiji: {
+    arrival:
+      "Nadi International Airport (NAN) is the main arrival for most visitors, with transfers to Denarau and domestic legs to Suva or the islands. Install the eSIM before boarding so shuttle and resort WhatsApp messages land on time.",
+    coverage:
+      "Plans for Fiji use partner networks such as Vodafone Fiji and Digicel. Nadi, Denarau, Suva, and Lautoka have usable 4G. Outer islands and boat crossings can be intermittent or out of range.",
+    planning:
+      "Resort pickups and inter-island boats run on confirmation messages. Save pickup times and boat tickets offline, and do not rely on live signal once you leave the main towns.",
+  },
+  taiwan: {
+    arrival:
+      "Taiwan Taoyuan International Airport (TPE) is the main arrival for Taipei, with Airport MRT links into the city. Install the eSIM before boarding so EasyCard top-ups, translation apps, and first map searches work after customs.",
+    coverage:
+      "Plans for Taiwan use partner networks such as Chunghwa Telecom and FarEasTone. Taipei, Taichung, Kaohsiung, and Tainan have dense 5G and 4G. High mountain trails and some east-coast tunnels toward Hualien can drop signal for stretches.",
+    planning:
+      "High-speed rail tickets and night-market evenings are easier with mobile data. Save HSR bookings offline, screenshot your hotel address in Chinese characters, and download trail maps before heading to Hualien or Taroko day trips.",
+  },
+  lebanon: {
+    arrival:
+      "Beirut Rafic Hariri International Airport (BEY) is the main gateway. Install the eSIM before you fly so airport pickups, ride apps, and family messages work as soon as you leave the terminal.",
+    coverage:
+      "Plans for Lebanon use partner networks such as Alfa and touch. Beirut, Byblos, Tripoli, and Sidon have usable 4G along the coast. Mountain villages inland can vary hour to hour.",
+    planning:
+      "Coastal drives and family visits inland both benefit from contacts saved offline. Confirm your eSIM line is set for data before you leave BEY, and keep hotel WhatsApp details available without signal.",
+  },
+  tanzania: {
+    arrival:
+      "Julius Nyerere International in Dar es Salaam (DAR) and Kilimanjaro International near Arusha (JRO) are the main safari and city arrivals. Install the eSIM before boarding so lodge drivers and transfer messages arrive on time without relying on terminal Wi‑Fi.",
+    coverage:
+      "Plans for Tanzania use partner networks such as Vodacom and Airtel. Dar es Salaam, Arusha, Moshi, and Stone Town have usable 4G. Safari parks, crater rims, and remote coastal stretches can thin out quickly once you leave the main towns.",
+    planning:
+      "Safari days and Zanzibar ferry legs depend on pickup windows. Save lodge contacts, park gate instructions, and ferry times offline before you leave town coverage, and keep a power bank charged for long game drives.",
+  },
+  uganda: {
+    arrival:
+      "Entebbe International Airport (EBB) is the main arrival, about an hour from Kampala depending on traffic. Install the eSIM before boarding so your driver, ride app, and hotel messages work right after landing.",
+    coverage:
+      "Plans for Uganda use partner networks such as MTN and Airtel. Kampala, Entebbe, and Jinja have solid 4G in town. Western parks and rural roads toward Fort Portal and the crater lakes can be patchier between hills.",
+    planning:
+      "Kampala traffic makes timing unpredictable, so keep driver contacts offline. Download maps before park routes west of the city, confirm the travel line is selected for data at EBB, and screenshot lodge gate instructions.",
+  },
+  rwanda: {
+    arrival:
+      "Kigali International Airport (KGL) is the main arrival for Rwanda. Install the eSIM before you fly so airport transfers, trek confirmations, and hotel messages are reachable straight away after customs.",
+    coverage:
+      "Plans for Rwanda use partner networks such as MTN and Airtel. Kigali has strong 4G across most of the city. Musanze, the lake towns, and Nyungwe forest approaches can thin between hills and canopy cover.",
+    planning:
+      "Gorilla-trek permits and lodge pickups are time-sensitive. Save confirmation codes and driver contacts offline before leaving Kigali, download park approach maps in advance, and keep a paper backup of your permit number.",
+  },
+  senegal: {
+    arrival:
+      "Blaise Diagne International Airport (DSS) serves Dakar and the Petite Côte. Install the eSIM before boarding so taxi apps, hotel WhatsApp, and ferry times to Gorée work after landing without hunting for a local SIM counter.",
+    coverage:
+      "Plans for Senegal use partner networks such as Orange and Free. Dakar, Thiès, and Saly have usable 4G. Rural roads toward Saint-Louis and some Petite Côte stretches can be thinner between towns.",
+    planning:
+      "Gorée ferry schedules and Petite Côte check-ins are easier with messages ready. Save ferry times and hotel pins offline before you leave central Dakar coverage, and download maps for the coast road before night arrivals.",
+  },
+  tunisia: {
+    arrival:
+      "Tunis-Carthage International Airport (TUN) is the main arrival for the capital and coastal resorts. Install the eSIM before boarding so your transfer, ride app, and hotel messages work as soon as you land.",
+    coverage:
+      "Plans for Tunisia use partner networks such as Tunisie Telecom and Ooredoo. Tunis, Sousse, Sfax, and Hammamet have good 4G. Approaches toward Tozeur, oasis towns, and desert roads can be patchier once you leave the coast.",
+    planning:
+      "Medina navigation and desert day trips both benefit from offline backups. Save tour contacts and train times to Sousse offline, download desert route maps before leaving Tunis, and keep your guide’s number reachable without signal.",
+  },
 };
