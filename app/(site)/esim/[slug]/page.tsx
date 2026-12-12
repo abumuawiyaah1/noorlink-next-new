@@ -12,7 +12,6 @@ import { getRequestLocale } from "@/lib/i18n/request-locale";
 import {
   buildPseoBreadcrumbJsonLd,
   buildPseoFaqJsonLd,
-  buildPseoOfferJsonLd,
   getIndexedPseoDestinations,
   getPseoAvailableLocales,
   getPseoDestination,
@@ -110,14 +109,6 @@ export default async function EsimDestinationPage({ params }: PageProps) {
     { name: copy.countryName, path: hubPath },
   ]);
   const faqLd = buildPseoFaqJsonLd(faqs);
-  const offerLd = buildPseoOfferJsonLd({
-    destination,
-    countryName: copy.countryName,
-    description: copy.intro,
-    plansPath: localizedPath(destination.plansPath, locale),
-    imageUrl: getCountryImage(destination.slug),
-    fromPriceUsd: starting?.amount ?? null,
-  });
 
   return (
     <>
@@ -139,10 +130,6 @@ export default async function EsimDestinationPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(offerLd) }}
       />
       <main>
         <EsimDestinationHub
