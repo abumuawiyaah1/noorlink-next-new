@@ -241,6 +241,37 @@ const AIRPORTS: Record<string, PseoAirport[]> = {
   rwanda: [{ code: "KGL", label: "Kigali" }],
   senegal: [{ code: "DSS", label: "Blaise Diagne (Dakar)" }],
   tunisia: [{ code: "TUN", label: "Tunis-Carthage" }],
+  // Wave G (staged)
+  guatemala: [{ code: "GUA", label: "Guatemala City La Aurora" }],
+  honduras: [
+    { code: "TGU", label: "Tegucigalpa Toncontín" },
+    { code: "XPL", label: "Palmerola" },
+    { code: "SAP", label: "San Pedro Sula" },
+    { code: "RTB", label: "Roatán" },
+  ],
+  belize: [{ code: "BZE", label: "Belize City Philip Goldson" }],
+  "cayman-islands": [{ code: "GCM", label: "Grand Cayman Owen Roberts" }],
+  uruguay: [{ code: "MVD", label: "Montevideo Carrasco" }],
+  bolivia: [
+    { code: "LPB", label: "La Paz El Alto" },
+    { code: "VVI", label: "Santa Cruz Viru Viru" },
+  ],
+  cambodia: [
+    { code: "PNH", label: "Phnom Penh" },
+    { code: "REP", label: "Siem Reap" },
+  ],
+  bulgaria: [
+    { code: "SOF", label: "Sofia" },
+    { code: "VAR", label: "Varna" },
+    { code: "BOJ", label: "Burgas" },
+  ],
+  algeria: [{ code: "ALG", label: "Algiers Houari Boumediene" }],
+  bangladesh: [{ code: "DAC", label: "Dhaka Hazrat Shahjalal" }],
+  ethiopia: [{ code: "ADD", label: "Addis Ababa Bole" }],
+  zambia: [
+    { code: "LUN", label: "Lusaka Kenneth Kaunda" },
+    { code: "LVI", label: "Livingstone" },
+  ],
 };
 
 export function getPseoAirports(slug: string): PseoAirport[] {

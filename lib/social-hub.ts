@@ -151,6 +151,7 @@ We sell under our own brand. Support is on WhatsApp and email when something goe
 Shop plans: https://noorlink.co/destinations
 Hajj & Umrah: https://noorlink.co/hajj-umrah
 Support: support@noorlink.co · WhatsApp 718-472-9390`,
+  linkedinAbout: `NoorLink is a travel eSIM for people who need data that works when they land. Install before you fly. 190+ destinations, including Hajj and Umrah coverage for Makkah and Madinah. Practical support when something goes wrong.`,
   websiteLine: "noorlink.co",
   category: "Telecommunication company",
 } as const;

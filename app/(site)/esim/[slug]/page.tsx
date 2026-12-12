@@ -17,9 +17,11 @@ import {
   getPseoAvailableLocales,
   getPseoDestination,
   getPseoFaqs,
+  getPseoIndexableLocales,
   getPseoLocaleCopy,
   isPseoIndexable,
   pseoFaqCopyFromDict,
+  pseoHubDocumentTitle,
 } from "@/lib/pseo";
 import { buildPageMetadata } from "@/lib/seo";
 import "@/styles/pseo-hub.css";
@@ -50,17 +52,18 @@ export async function generateMetadata({
   }
 
   const locale = await getRequestLocale();
-  const available = getPseoAvailableLocales(destination);
+  // Hreflang must match indexable locales only (EN today) — same rule as sitemap.
+  const indexableLocales = getPseoIndexableLocales(destination);
   const copy = getPseoLocaleCopy(destination, locale);
   const path = `/esim/${destination.slug}`;
 
   return buildPageMetadata({
-    title: `${copy.countryName} Travel eSIM | NoorLink`,
+    title: pseoHubDocumentTitle(copy.countryName),
     description: copy.intro.slice(0, 160),
     path,
     image: getCountryImage(destination.slug),
     locale,
-    availableLocales: available,
+    availableLocales: indexableLocales,
     // Hub-specific notes are English only. Non-English hub pages stay
     // noindex until they have their own translated notes (avoids thin
     // translated duplicates of the same template).
@@ -78,7 +81,8 @@ export default async function EsimDestinationPage({ params }: PageProps) {
   const copy = getPseoLocaleCopy(destination, locale);
   const available = getPseoAvailableLocales(destination);
   if (!available.includes(locale) && locale !== "en") {
-    // Fall back to EN copy on hub; metadata already has EN in alternates.
+    // Fall back to EN copy on hub; hreflang advertises EN-only until
+    // translated hub notes exist (see getPseoIndexableLocales).
   }
 
   const priceCountryId =

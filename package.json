@@ -14,6 +14,7 @@
     "sync-country-images": "node scripts/sync-country-images.mjs",
     "fetch-country-images": "node scripts/fetch-country-images.mjs",
     "lint": "eslint",
+    "pseo:quality": "node scripts/pseo-quality-check.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",

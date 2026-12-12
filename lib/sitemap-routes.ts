@@ -6,7 +6,7 @@ import { localizedPath } from "@/lib/i18n/path";
 import { COMPARE_PAGES } from "@/lib/compare/data";
 import {
   getIndexedPseoDestinations,
-  getPseoAvailableLocales,
+  getPseoIndexableLocales,
 } from "@/lib/pseo";
 import {
   REGIONAL_PRODUCTS,
@@ -79,6 +79,11 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
     { url: absoluteUrl("/learn"), changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/faq"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/support"), changeFrequency: "monthly", priority: 0.5 },
+    {
+      url: absoluteUrl("/guides/nyc"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: absoluteUrl("/help/before-you-fly"),
       changeFrequency: "monthly",
@@ -154,9 +159,8 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
   // Wave A slightly higher priority so Google prefers those in the queue.
   for (const dest of getIndexedPseoDestinations()) {
     const bare = `/esim/${dest.slug}`;
-    // Only English hub pages are indexable (non-English stay noindex until
-    // translated notes exist), so hreflang must not point at noindex URLs.
-    const locales = getPseoAvailableLocales(dest).filter((l) => l === "en");
+    // Only indexable locales in hreflang (EN until translated hub notes exist).
+    const locales = getPseoIndexableLocales(dest);
     const languages: Record<string, string> = {};
     for (const locale of locales) {
       languages[LOCALE_HREFLANG[locale]] = absoluteUrl(

@@ -26,6 +26,8 @@ export {
   getHubNote,
   getHubUniqueWordCount,
   isPseoIndexable,
+  noteFieldSelfDuplicationRatio,
+  PSEO_BANNED_NOTE_PATTERNS,
   PSEO_QUALITY,
 } from "@/lib/pseo/quality";
 export {
@@ -34,7 +36,15 @@ export {
   buildPseoOfferJsonLd,
 } from "@/lib/pseo/jsonld";
 
-const WAVE_ORDER: Record<PseoWave, number> = { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5 };
+const WAVE_ORDER: Record<PseoWave, number> = {
+  A: 0,
+  B: 1,
+  C: 2,
+  D: 3,
+  E: 4,
+  F: 5,
+  G: 6,
+};
 
 function compareByWaveThenSlug(a: PseoDestination, b: PseoDestination): number {
   const waveDiff = WAVE_ORDER[a.wave] - WAVE_ORDER[b.wave];
@@ -54,6 +64,26 @@ export function getIndexedPseoDestinations(): PseoDestination[] {
 /** Wave A indexed hubs — homepage / crawl-priority link lists. */
 export function getWaveAIndexedPseoDestinations(): PseoDestination[] {
   return getIndexedPseoDestinations().filter((d) => d.wave === "A");
+}
+
+/**
+ * Homepage organic crawl set: all Wave A plus high-intent Wave B converters.
+ * Keeps the homepage list focused so crawl equity hits money corridors first.
+ */
+export const HOMEPAGE_PSEO_EXTRA_SLUGS = [
+  "saudi-arabia",
+  "spain",
+  "france",
+  "italy",
+  "brazil",
+  "canada",
+] as const;
+
+export function getHomepagePseoDestinations(): PseoDestination[] {
+  const extras = new Set<string>(HOMEPAGE_PSEO_EXTRA_SLUGS);
+  return getIndexedPseoDestinations().filter(
+    (d) => d.wave === "A" || extras.has(d.slug),
+  );
 }
 
 export function getPseoDestination(slug: string): PseoDestination | null {
@@ -91,6 +121,24 @@ export function getPseoAvailableLocales(dest: PseoDestination): Locale[] {
   return (Object.keys(dest.locales) as Locale[]).filter(
     (locale) => !!dest.locales[locale],
   );
+}
+
+/**
+ * Locales safe to advertise in hreflang / sitemap for a hub.
+ * Hub-specific notes are English-only today, so non-EN hub URLs stay
+ * noindex — never point hreflang at those thin/noindex pages.
+ * When translated hub notes ship, expand this beyond EN.
+ */
+export function getPseoIndexableLocales(dest: PseoDestination): Locale[] {
+  // Reserved: when translated hub notes exist for a locale in dest.locales,
+  // include that locale here so hreflang can advertise it.
+  void dest;
+  return ["en"];
+}
+
+/** Document title tuned for “{country} eSIM” query CTR. */
+export function pseoHubDocumentTitle(countryName: string): string {
+  return `${countryName} eSIM for travel | NoorLink`;
 }
 
 export function getPseoLocaleCopy(dest: PseoDestination, locale: Locale) {

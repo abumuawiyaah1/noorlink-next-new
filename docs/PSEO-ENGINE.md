@@ -43,6 +43,15 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - **D (indexed):** kuwait, bahrain, oman, trinidad-and-tobago, aruba, puerto-rico, austria, belgium, poland, sweden, maldives, china
 - **E (indexed):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, sri-lanka, pakistan, ecuador
 - **F (indexed):** finland, malta, romania, cyprus, fiji, taiwan, lebanon, tanzania, uganda, rwanda, senegal, tunisia
+- **G.1 (indexed):** guatemala, honduras, belize, cayman-islands, uruguay, bolivia *(Destinations browse orphans)*
+- **G.2 (staged):** cambodia, bulgaria, algeria, bangladesh, ethiopia, zambia
+
+## Wave G — CFO policy
+See `docs/PSEO-WAVE-G.md` and `docs/ORGANIC-TRAFFIC-SPRINT.md`.
+
+- **G.1 indexed now** — closes Destinations browse → guide gap for countries already on the site.  
+- **G.2 stays staged** until GSC Indexed share on A–C improves.  
+- Skipped for G: israel, paraguay, venezuela, russia, ukraine.
 
 ## Growth playbook (do this, not 10×20 thin waves)
 1. Finish catalog-aligned countries (~90–95 sellable) in waves of ~12.
@@ -52,25 +61,36 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 5. Cap expansion when catalog is covered; invest in refresh + internal links.
 
 ## Indexing status (GSC)
-- Mid‑Nov 2026 baseline: many hubs still **Discovered – currently not indexed**. Prefer GSC CTR/title refreshes on weak A–C URLs before minting Wave F.
-- On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, related hubs, sitemap priority by wave, index lists sort A→F.
-- Manual: GSC URL Inspection on priority EN Wave A hubs + new Wave E/F URLs + `/esim` (sparingly).
+- Mid‑Nov 2026 baseline: many hubs still **Discovered – currently not indexed**. Prefer GSC CTR/title refreshes on weak A–C URLs before minting Wave G.
+- Waves E–F are already indexed in seed; next growth lever is **yield on the existing 80**, not more thin URLs.
+- On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, Learn → hub links, related hubs, sitemap priority by wave, index lists sort A→F.
+- Hub document titles use `{Country} eSIM for travel | NoorLink` (`pseoHubDocumentTitle`) so “country + eSIM” appears early in SERP.
+- Hreflang / sitemap use `getPseoIndexableLocales` (**EN only** until translated hub notes exist) — never advertise noindex `/es` or `/ar` hub URLs.
+- Manual: GSC URL Inspection on priority EN Wave A–C hubs + `/esim` (sparingly). Re-request indexing after title/intro refreshes.
 
 ## Quality gate (anti thin / scaled content)
 Google penalizes templated pages with little unique text (scaled content abuse, thin content). A hub is indexable only when **both** hold:
 1. `isIndexed: true` in `lib/pseo/seed.ts`
-2. It passes `isPseoIndexable` in `lib/pseo/quality.ts`: at least 150 unique English words, plus three hub-specific notes (`arrival`, `coverage`, `planning`) in `lib/pseo/hub-notes.ts`, each at least 25 words.
+2. It passes `isPseoIndexable` in `lib/pseo/quality.ts`
+
+Current thresholds (`lib/pseo/quality.ts`):
+- ≥ **150** English words across intro + roaming tip + APN notes + three hub notes
+- Each hub-note field ≥ **25** words
+- **Banned scaffolds** (e.g. “Plans for X use partner networks such as…”, “Install the eSIM before boarding…”)
+- No heavy **self-duplication** / padding inside a single note field
+- Intro+notes 5-gram overlap between hubs ≤ **15%** (`scripts/pseo-quality-check.mjs`)
 
 Rules:
 - Hub notes use only facts from `seed.ts` (carrier, cities, frequencies) and `airports.ts`. No prices, speeds, or guarantees.
-- No two hubs may share more than 20% of 5-word shingles (checked by the script).
+- Do not reuse openings or install clauses across hubs.
 - Non-English hub pages are `noindex` until they have their own translated notes. This avoids thin translated copies of the same template.
+- Full audit: `docs/PSEO-AUDIT.md`
 
 Before any Wave flip or deploy:
 ```
-node scripts/pseo-quality-check.mjs
+npm run pseo:quality
 ```
-It exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Do not seed Wave G until ~12 catalog countries are ready with hub notes + airports.
+Wired into Cloudflare deploy CI (`.github/workflows/deploy-cloudflare.yml`). Exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Do not seed Wave G until ~12 catalog countries are ready with hub notes + airports — and GSC yield on A–C is improving.
 
 ## Safety layers
 A Variable-rich fields · B `is_indexed` · C canonical + hreflang · D 30-day ISR · E FAQ/Offer JSON-LD

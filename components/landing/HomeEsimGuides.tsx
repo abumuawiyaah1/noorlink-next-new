@@ -3,19 +3,19 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/path";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
 import {
+  getHomepagePseoDestinations,
   getPseoLocaleCopy,
-  getWaveAIndexedPseoDestinations,
   pseoHubPath,
 } from "@/lib/pseo";
 
 /**
- * Calm crawl path from the indexed homepage into Wave A eSIM hubs + /esim index.
- * No cards — text links only (matches destinations guides pattern).
+ * Calm crawl path from the indexed homepage into priority eSIM hubs + /esim.
+ * Wave A + high-intent Wave B converters. No cards — text links only.
  */
 export async function HomeEsimGuides() {
   const locale = await getRequestLocale();
   const dict = getDictionary(locale);
-  const hubs = getWaveAIndexedPseoDestinations();
+  const hubs = getHomepagePseoDestinations();
 
   return (
     <section

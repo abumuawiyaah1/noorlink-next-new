@@ -1,0 +1,134 @@
+.guide-hero__meta {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.guide-shell {
+  padding: 40px 24px 72px;
+  max-width: 760px;
+}
+
+.guide-disclaimer {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent, #ff9500);
+  background: #f3f7f7;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.guide-section {
+  margin-bottom: 40px;
+}
+
+.guide-section h2 {
+  margin: 0 0 14px;
+  color: var(--primary, #0f3d3e);
+  font-size: 1.45rem;
+}
+
+.guide-section h3 {
+  margin: 22px 0 10px;
+  color: var(--primary, #0f3d3e);
+  font-size: 1.05rem;
+}
+
+.guide-section p,
+.guide-section li {
+  color: #334155;
+  line-height: 1.65;
+}
+
+.guide-section ul,
+.guide-section ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.guide-section li + li {
+  margin-top: 6px;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 18px;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+.guide-table th {
+  color: var(--primary, #0f3d3e);
+  font-weight: 700;
+  background: #f3f7f7;
+}
+
+.guide-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guide-highlights li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.guide-highlights strong {
+  color: var(--primary, #0f3d3e);
+}
+
+.guide-pivot {
+  margin-top: 16px;
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+
+.guide-pivot h2 {
+  margin: 8px 0 12px;
+  color: var(--primary, #0f3d3e);
+}
+
+.guide-pivot p,
+.guide-pivot li {
+  color: #334155;
+  line-height: 1.65;
+}
+
+.guide-pivot__links {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-pivot__links a {
+  color: var(--primary, #0f3d3e);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-pivot__links a:hover {
+  color: var(--accent, #ff9500);
+}

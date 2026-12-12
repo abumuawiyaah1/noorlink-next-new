@@ -2176,7 +2176,7 @@
   },
   "pseo": {
     "kicker": "Travel eSIM guide",
-    "titlePrefix": "Best travel eSIM for",
+    "titlePrefix": "Travel eSIM guide for",
     "viewPlans": "See plans & prices",
     "beforeYouFly": "Install before you fly",
     "networkFacts": "Network facts",
@@ -2226,7 +2226,8 @@
       "beforeYouFly": "Before-you-fly checklist",
       "umrahPrep": "Umrah eSIM prep guide",
       "destinations": "Browse all destinations",
-      "deviceCheck": "Free phone compatibility check"
+      "deviceCheck": "Free phone compatibility check",
+      "nycArrival": "NYC arrival guide (first 2 hours)"
     },
     "fromPriceCta": "{price} — see plans"
   }
