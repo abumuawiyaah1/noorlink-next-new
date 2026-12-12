@@ -85,6 +85,12 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
       priority: 0.8,
     },
     {
+      url: absoluteUrl("/guides/istanbul"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+
+    {
       url: absoluteUrl("/help/before-you-fly"),
       changeFrequency: "monthly",
       priority: 0.7,

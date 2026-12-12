@@ -2226,10 +2226,12 @@
     "clusters": {
       "beforeYouFly": "قائمة ما قبل السفر",
       "umrahPrep": "دليل eSIM للعمرة",
-      "destinations": "تصفح كل الوجهات",
+      "destinations": "تصفّح أدلة eSIM حسب الوجهة",
       "deviceCheck": "فحص توافق الهاتف مجاناً",
-      "nycArrival": "دليل وصول نيويورك (أول ساعتين)"
+      "nycArrival": "دليل وصول نيويورك (أول ساعتين)",
+      "istanbulArrival": "دليل وصول إسطنبول (أول ساعتين)"
     },
     "fromPriceCta": "{price} — اختر باقتك"
   }
 }
+

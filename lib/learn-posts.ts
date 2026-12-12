@@ -64,6 +64,77 @@ const readyForUmrahEn: LearnPostCopy = {
 
 export const LEARN_POSTS: LearnPost[] = [
   {
+    slug: "istanbul-first-two-hours",
+    published: "2026-12-12",
+    topicKey: "On the ground",
+    en: {
+      title: "Your first two hours in Istanbul",
+      description:
+        "e-Visa, payments, IST/SAW transit, and Turkey travel eSIM setup for inbound visitors from the Gulf, Europe, the UK, and the US.",
+      topic: "On the ground",
+      excerpt:
+        "Istanbul arrival stress is front-loaded. Decide entry, money, airport exit, and phone data before you fly — then the city gets quieter.",
+      paragraphs: [
+        "Most arrival friction in Istanbul happens in the first two hours: immigration, how you pay, how you leave IST or SAW, and whether maps and rideshare actually work.",
+        "Visitors from the Gulf, Europe, the UK, and the US usually clear visa-free entry or an e-Visa before departure, keep a contactless card plus a little TRY, and choose an airport exit method in advance. That checklist beats improvising at the bag belt.",
+        "Phone data belongs in the same prep. Confirm the handset shows an EID (*#06#), install a Turkey travel eSIM on home Wi‑Fi, and set the travel line for cellular data so BiTaksi pickup zones are not a Wi‑Fi scavenger hunt.",
+      ],
+      pivotTitle: "Full arrival guide + Turkey eSIM",
+      pivot:
+        "Use the full Istanbul arrival guide for entry, money, and transit detail, then open the Turkey eSIM hub for networks and plans. Install before you fly.",
+      links: [
+        { href: "/guides/istanbul", label: "Istanbul arrival guide" },
+        { href: "/esim/turkey", label: "Turkey eSIM guide" },
+        { href: "/plans/turkey", label: "Turkey plans" },
+        { href: "/help/before-you-fly", label: "Install before you fly" },
+      ],
+    },
+    es: {
+      title: "Tus primeras dos horas en Estambul",
+      description:
+        "e-Visa, pagos, tránsito IST/SAW y eSIM de Turquía para visitantes del Golfo, Europa, Reino Unido y EE. UU.",
+      topic: "En destino",
+      excerpt:
+        "El estrés de llegada a Estambul está al inicio. Decide entrada, dinero, salida del aeropuerto y datos del teléfono antes de volar.",
+      paragraphs: [
+        "La mayor fricción al llegar a Estambul ocurre en las primeras dos horas: inmigración, cómo pagas, cómo sales de IST o SAW, y si mapas y rideshare funcionan de verdad.",
+        "Quienes vienen del Golfo, Europa, Reino Unido y EE. UU. suelen resolver entrada sin visa o e-Visa antes de salir, llevar tarjeta contactless y algo de TRY, y elegir de antemano cómo salir del aeropuerto.",
+        "Los datos del teléfono van en la misma preparación. Confirma que el móvil muestra un EID (*#06#), instala una eSIM de Turquía en el Wi‑Fi de casa y usa esa línea para datos celulares.",
+      ],
+      pivotTitle: "Guía completa + eSIM de Turquía",
+      pivot:
+        "Usa la guía completa de llegada a Estambul para entrada, dinero y tránsito; luego abre el hub eSIM de Turquía para redes y planes. Instala antes de volar.",
+      links: [
+        { href: "/guides/istanbul", label: "Guía de llegada a Estambul" },
+        { href: "/esim/turkey", label: "Guía eSIM Turquía" },
+        { href: "/plans/turkey", label: "Planes Turquía" },
+        { href: "/help/before-you-fly", label: "Instálala antes de volar" },
+      ],
+    },
+    ar: {
+      title: "ساعتاك الأوليان في إسطنبول",
+      description:
+        "التأشيرة الإلكترونية والمدفوعات والنقل من IST/SAW وeSIM تركيا للقادمين من الخليج وأوروبا والمملكة المتحدة وأمريكا.",
+      topic: "على الأرض",
+      excerpt:
+        "ضغط الوصول إلى إسطنبول في المقدمة. قرّر الدخول والمال والخروج من المطار وبيانات الهاتف قبل الإقلاع.",
+      paragraphs: [
+        "معظم احتكاك الوصول إلى إسطنبول يحدث في أول ساعتين: الهجرة، وكيف تدفع، وكيف تغادر IST أو SAW، وهل تعمل الخرائط وتطبيقات الركوب فعلًا.",
+        "الزائرون من الخليج وأوروبا والمملكة المتحدة وأمريكا يفضّلون إنهاء الدخول بدون تأشيرة أو e-Visa قبل المغادرة، وحمل بطاقة لا تلامسية مع قليل من الليرة، واختيار طريقة الخروج من المطار مسبقًا.",
+        "بيانات الهاتف جزء من التحضير نفسه. تأكد أن الجهاز يُظهر EID (*#06#)، وثبّت eSIM لتركيا على Wi‑Fi المنزل، واجعل خط السفر للبيانات الخلوية.",
+      ],
+      pivotTitle: "دليل الوصول الكامل وeSIM تركيا",
+      pivot:
+        "استخدم دليل وصول إسطنبول الكامل للدخول والمال والنقل، ثم افتح دليل eSIM تركيا للشبكات والخطط. ثبّت قبل الإقلاع.",
+      links: [
+        { href: "/guides/istanbul", label: "دليل وصول إسطنبول" },
+        { href: "/esim/turkey", label: "دليل eSIM تركيا" },
+        { href: "/plans/turkey", label: "خطط تركيا" },
+        { href: "/help/before-you-fly", label: "ثبّت قبل الإقلاع" },
+      ],
+    },
+  },
+  {
     slug: "nyc-first-two-hours",
     published: "2026-12-12",
     topicKey: "On the ground",
