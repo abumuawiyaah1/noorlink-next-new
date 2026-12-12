@@ -97,10 +97,10 @@ export default async function CompareDetailPage({ params }: PageProps) {
             </p>
             <div className="compare-page__cta-row">
               <Link
-                href={localizedPath("/destinations", locale)}
+                href={localizedPath("/esim", locale)}
                 className="compare-page__cta"
               >
-                Explore NoorLink plans
+                See plans & prices
               </Link>
               <Link
                 href={localizedPath("/#device-checker", locale)}
@@ -227,10 +227,10 @@ export default async function CompareDetailPage({ params }: PageProps) {
 
           <footer className="compare-page__cta-row">
             <Link
-              href={localizedPath("/destinations", locale)}
+              href={localizedPath("/esim", locale)}
               className="compare-page__cta"
             >
-              Browse NoorLink destinations
+              See destination plans
             </Link>
             <Link
               href={localizedPath("/help/before-you-fly", locale)}

@@ -15,7 +15,7 @@ export function CompareStickyCta() {
         <p className="esim-compare-sticky__copy">{c.stickyCopy}</p>
         <div className="esim-compare-sticky__actions">
           <Link
-            href={localizedPath("/destinations", locale)}
+            href={localizedPath("/esim", locale)}
             className="esim-compare-sticky__btn esim-compare-sticky__btn--primary"
           >
             {c.browseDestinations}

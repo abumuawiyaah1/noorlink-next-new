@@ -24,6 +24,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Turkey eSIM for travel keeps data ready from Istanbul’s metro to Aegean coasts and Cappadocia day trips—without home-carrier roaming. Install before you fly so maps and rides work when you leave IST or SAW.",
         roamingTip:
           "Turn off your home SIM’s data; keep it for WhatsApp calls if needed. Enable data roaming only on the NoorLink eSIM. Metro Wi‑Fi is common in Istanbul, but ferries and intercity buses are where prepaid data pays off.",
+        faqDataHint:
+          "For Istanbul plus a coast or Cappadocia loop, most travelers are fine on 5–10 GB for a week of maps, BiTaksi/Uber, and messaging. Pick a larger pack if you hotspot a laptop on long bus rides between cities.",
       },
       ar: {
         countryName: "تركيا",
@@ -59,6 +61,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Thailand eSIM for travel means maps, Grab, and boarding passes work from BTS rides in Bangkok to southern island hops—without a tourist SIM desk after landing at BKK or DMK.",
         roamingTip:
           "Install on Wi‑Fi before you fly. After landing at BKK or DMK, select the eSIM as your mobile data line. Grab and Google Maps work best on 4G/5G — café Wi‑Fi alone is not enough between neighborhoods.",
+        faqDataHint:
+          "Bangkok-to-islands trips burn Grab and maps data; 5–10 GB covers most one- to two-week visits. Step up if you upload photos daily or share hotspot with a companion on island ferries.",
       },
     },
   },
@@ -80,6 +84,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Mexico eSIM for travel covers dense city 5G and beach-town 4G on Telcel-class networks—from CDMX metros to Cancún transfers—without US or Canada roaming rates.",
         roamingTip:
           "At MEX or CUN, enable the eSIM data line before you leave the terminal. Uber and airport Wi‑Fi help, but highway and cenote days need your own data.",
+        faqDataHint:
+          "CDMX or Cancún weeks with Uber and WhatsApp usually fit 3–5 GB. Road trips toward Tulum or the Yucatán need offline maps plus 10 GB+ when cellular drops between towns.",
       },
       es: {
         countryName: "México",
@@ -164,6 +170,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Egypt eSIM for travel is simpler than airport SIM queues after CAI immigration—data ready from Cairo traffic to Nile corridors and Red Sea resorts like Hurghada.",
         roamingTip:
           "Keep offline maps for Giza and Luxor temple days. Use eSIM data for Uber/Careem in Cairo and for hotel confirmations in Hurghada.",
+        faqDataHint:
+          "Cairo plus Giza days lean on Careem and maps—3–5 GB suits a short city stay. Nile or Red Sea add-ons are safer at 10 GB when hotel Wi‑Fi is slow and you still need transfers.",
       },
       ar: {
         countryName: "مصر",
@@ -192,6 +200,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "UAE eSIM for travel avoids bill shock in Dubai and Abu Dhabi—navigation, Careem, and hotel apps stay online from the moment you leave DXB or AUH Wi‑Fi.",
         roamingTip:
           "Land at DXB or AUH with the eSIM already installed. Use it as mobile data from the moment you leave free airport Wi‑Fi.",
+        faqDataHint:
+          "Dubai city breaks with Careem and mall days often fit 3–5 GB. Desert edges and Abu Dhabi day trips need cellular when metro Wi‑Fi drops—10 GB is the safer pick for a full week.",
       },
       ar: {
         countryName: "الإمارات العربية المتحدة",
@@ -362,6 +372,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Spain eSIM for travel keeps AVE tickets, metro maps, and city days online from Madrid to Barcelona and the coast—install before you fly, not at the airport kiosk.",
         roamingTip:
           "Keep eSIM data on between metro stops; station Wi‑Fi drops quickly underground in Madrid and Barcelona.",
+        faqDataHint:
+          "Madrid–Barcelona AVE trips lean on Renfe and metro apps; 3–5 GB covers a week of city hopping. Add capacity if you work on trains or stream between Sevilla and the coast.",
       },
       es: {
         countryName: "España",
@@ -411,6 +423,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "France eSIM for travel covers Paris metros, TGV connections, and city breaks—install before CDG or ORY so RATP and ride apps work when airport Wi‑Fi ends.",
         roamingTip:
           "Install before CDG/ORY queues; enable eSIM data for airport transit.",
+        faqDataHint:
+          "Paris metros and RATP days usually fit 3–5 GB for a short stay. TGV legs to Lyon or Nice need data when train Wi‑Fi stalls—10 GB is safer for a two-city week.",
       },
       es: {
         countryName: "Francia",
@@ -488,6 +502,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Saudi Arabia eSIM for Umrah and Hajj means reliable data around Makkah and Madinah—use dedicated pilgrimage plans rather than generic roaming, and install before you fly.",
         roamingTip:
           "Install before you fly. Keep your home number for OTP if required; use eSIM for maps and group coordination.",
+        faqDataHint:
+          "Umrah and Hajj days around the Haramain burn maps and group chats—choose a pilgrimage plan with hotspot if you share data with family. Install before Jeddah or Madinah so you are online before hotel Wi‑Fi.",
       },
       ar: {
         countryName: "المملكة العربية السعودية",
@@ -518,6 +534,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "USA eSIM for travel covers coast-to-coast trips the moment you leave the gate—rideshares, terminals, and park days without home-carrier roaming bills in New York, LA, or Miami.",
         roamingTip:
           "Install before you fly. Select the eSIM for cellular data at the gate, not after you need maps in arrivals.",
+        faqDataHint:
+          "NYC or LA city weeks with Uber and maps often fit 3–5 GB. Cross-country road trips need 10 GB+ when navigation stays open for hours between cities.",
       },
     },
   },
@@ -539,6 +557,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "Japan eSIM for travel keeps Google Maps and translation working between Tokyo, Osaka, and Kyoto stations—install before NRT or HND, not after free airport Wi‑Fi ends.",
         roamingTip:
           "Install before landing at NRT/HND. Enable eSIM data before leaving free airport Wi‑Fi.",
+        faqDataHint:
+          "Tokyo–Osaka–Kyoto rail hops lean on translation and IC-card apps; 5–10 GB covers most two-week visits. Choose more if you upload heavily or hotspot between station Wi‑Fi gaps.",
       },
     },
   },
@@ -560,6 +580,8 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
           "UK eSIM for travel keeps trains, TfL, and maps online the moment you leave Heathrow or Manchester—switch data on before you go underground.",
         roamingTip:
           "Switch to eSIM data after landing — do not wait until you are underground.",
+        faqDataHint:
+          "London TfL weeks with maps and messaging usually fit 3–5 GB. Add Scotland or Manchester rail days and pick 10 GB when station Wi‑Fi is unreliable underground.",
       },
     },
   },

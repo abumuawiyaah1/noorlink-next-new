@@ -75,7 +75,7 @@ export function CompareLiveDestinations() {
       </div>
 
       <p className="esim-compare-plans__more">
-        <Link href={localizedPath("/destinations", locale)}>
+        <Link href={localizedPath("/esim", locale)}>
           {c.browseAllDestinations}
         </Link>
       </p>
