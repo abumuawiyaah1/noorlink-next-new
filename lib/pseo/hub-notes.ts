@@ -666,4 +666,101 @@ export const PSEO_HUB_NOTES: Record<string, PseoHubNote> = {
     planning:
       "Medina navigation and desert day trips both benefit from offline backups. Save tour contacts and train times to Sousse offline, download desert route maps before leaving Tunis, and keep your guide’s number reachable without signal.",
   },
+  // ——— Wave G (staged) ———
+  guatemala: {
+    arrival:
+      "La Aurora International Airport (GUA) serves Guatemala City and most Antigua transfers. Get the travel profile onto the phone before you leave home Wi‑Fi so the first shuttle booking is not stuck on terminal Wi‑Fi.",
+    coverage:
+      "Expect Tigo and Claro for day-to-day mobile data around Guatemala City and Antigua. Lake Atitlán towns and highland roads toward Quetzaltenango can thin between ridges, so save pins before you leave the capital.",
+    planning:
+      "Antigua cobblestones and lake boat schedules change with weather. Keep shuttle and hotel WhatsApp threads offline-ready, and confirm the travel line is selected for data before leaving GUA.",
+  },
+  honduras: {
+    arrival:
+      "Toncontín (TGU) and Palmerola (XPL) handle Tegucigalpa traffic; San Pedro Sula (SAP) and Roatán (RTB) cover the north and Bay Islands. Wrap up eSIM install before you head to the airport so island ferry messages work after immigration.",
+    coverage:
+      "Local data typically rides Tigo and Claro in Tegucigalpa and San Pedro Sula. Roatán and Copán have usable town coverage, while rural mountain stretches drop off between villages.",
+    planning:
+      "Bay Islands hops depend on ferry and flight timing. Screenshot tickets and lodge pins before leaving SAP or RTB coverage, and keep a driver contact reachable without café Wi‑Fi. Keep a paper or screenshot backup of Roatán lodging and ferry references before phone battery dips on the boat.",
+  },
+  belize: {
+    arrival:
+      "Philip S. W. Goldson International Airport (BZE) is the main gateway for Belize City and the cayes. Do the eSIM install at home — terminal Wi‑Fi is slower and more stressful when you need a water taxi.",
+    coverage:
+      "Digi and Smart carry most traveler traffic around Belize City and San Pedro. Caye Caulker and Placencia are fine in town; boat crossings and inland roads toward San Ignacio can pause mid-route.",
+    planning:
+      "Water taxi schedules shift with weather. Save the operator timetable and your San Pedro meeting point offline before leaving Belize City, and download maps for the Western Highway.",
+  },
+  "cayman-islands": {
+    arrival:
+      "Owen Roberts International Airport (GCM) serves Grand Cayman. Land with the travel line already on the phone so the first Seven Mile Beach transfer is not blocked by home-carrier roaming rates.",
+    coverage:
+      "Partner access is commonly via Digicel and Flow across George Town and Seven Mile Beach. West Bay is usually solid; East End and quieter coastal stretches can be thinner outside resort zones.",
+    planning:
+      "Dive shops and hotel desks expect WhatsApp replies. Confirm the eSIM is your data line before leaving GCM, and keep booking references offline for boat pickups. Screenshot dive-boat meeting times the night before so a weak East End signal cannot strand the morning pickup.",
+  },
+  uruguay: {
+    arrival:
+      "Carrasco International Airport (MVD) is Montevideo’s main arrival. Finish eSIM setup at home, then point mobile data at that line after landing for buses into Centro and Ciudad Vieja.",
+    coverage:
+      "Signal on the ground usually comes from Antel and Movistar in Montevideo and Punta del Este. Colonia and the coast road are usable in town; interior stretches toward Salto can thin between stops.",
+    planning:
+      "Bus terminals and ferry desks to Colonia move faster with tickets already on the phone. Save Buquebus or bus QR codes offline before you leave hotel Wi‑Fi in Montevideo. If you day-trip to Colonia, keep return ferry windows offline and the eSIM selected before leaving Montevideo Wi‑Fi.",
+  },
+  bolivia: {
+    arrival:
+      "El Alto (LPB) serves La Paz; Viru Viru (VVI) serves Santa Cruz. Leave home with the eSIM already installed so altitude-day transfers can still message a driver from arrivals.",
+    coverage:
+      "Entel and Tigo carry most traveler traffic in La Paz, Santa Cruz, and Cochabamba. Uyuni approaches and Altiplano roads drop coverage quickly once you leave the last town.",
+    planning:
+      "Salt-flat tours start early and leave signal behind. Download Uyuni maps and save guide contacts offline the night before in La Paz or Sucre, and keep lodging pins reachable without data. Carry a low-bandwidth copy of your Uyuni tour voucher; guides often confirm pickup only by message.",
+  },
+  cambodia: {
+    arrival:
+      "Phnom Penh (PNH) and Siem Reap (REP) are the usual international gateways. Install ahead of the flight so tuk-tuk and hotel chats work as soon as you clear immigration.",
+    coverage:
+      "Expect Smart and Cellcard for day-to-day mobile data in Phnom Penh and Siem Reap. Kampot and coastal roads are thinner between towns; temple approaches outside Siem Reap can pause uploads.",
+    planning:
+      "Angkor ticket timing and sunrise plans fail without maps. Download the park area offline, keep your hotel pin saved, and select the travel line for data before leaving REP or PNH. Buy or screenshot Angkor tickets while you still have solid Siem Reap coverage the evening before.",
+  },
+  bulgaria: {
+    arrival:
+      "Sofia Airport (SOF) is the main hub; Varna (VAR) and Burgas (BOJ) serve the Black Sea. Complete the eSIM download on home Wi‑Fi so arrivals is not a settings lesson before the metro into Sofia.",
+    coverage:
+      "A1 and Vivacom carry most traveler traffic in Sofia, Plovdiv, and Varna. Mountain passes and smaller towns toward Veliko Tarnovo can thin between valleys. Between Sofia and Plovdiv, rail corridors stay usable; expect thinner pockets once you climb toward ski or monastery roads.",
+    planning:
+      "Rail and bus apps need a live data line for platform changes. Keep SOF metro instructions offline as backup, and download Plovdiv old-town maps before day trips from Sofia. Save museum time slots offline for Plovdiv or Sofia so a metro dead zone cannot block entry QR codes.",
+  },
+  algeria: {
+    arrival:
+      "Houari Boumediene Airport (ALG) serves Algiers. Ready the travel line before takeoff so maps work after immigration when arranging the city transfer. Keep ALG transfer details and your first Algiers address offline in case mobile data is slow past immigration.",
+    coverage:
+      "Djezzy and Mobilis handle most traveler traffic in Algiers, Oran, and Constantine. Sahara-facing roads and some mountain stretches are patchier once you leave the coastal cities.",
+    planning:
+      "Casbah lanes confuse GPS. Pin your hotel before entering the medina, keep a driver number offline, and use the eSIM for ride apps only after you are clear of the densest alleys. Confirm cash-vs-card norms with your hotel by message before you leave airport coverage.",
+  },
+  bangladesh: {
+    arrival:
+      "Hazrat Shahjalal International Airport (DAC) is Dhaka’s main arrival. Wrap up eSIM install before you head to the airport so ride apps can run through heavy city traffic after landing.",
+    coverage:
+      "Local data typically rides Grameenphone and Robi across Dhaka and Chittagong. Sylhet and ferry-linked routes can thin between towns; expect denser service in central Dhaka.",
+    planning:
+      "Dhaka transfers take longer than maps suggest. Save hotel and driver contacts offline, confirm the travel line owns mobile data before leaving DAC, and avoid depending on café Wi‑Fi for the first hop. Build buffer into DAC-to-hotel rides at rush hour and keep an offline pin for the exact gate or landmark.",
+  },
+  ethiopia: {
+    arrival:
+      "Addis Ababa Bole International Airport (ADD) is the main gateway. Do not wait for airport Wi‑Fi to finish the eSIM — install before you fly so lodge and driver messages work from Bole.",
+    coverage:
+      "Ethio Telecom and Safaricom Ethiopia carry most traveler traffic in Addis Ababa. Lalibela, Gondar, and Bahir Dar have town coverage; highland roads between historic sites drop signal for long stretches.",
+    planning:
+      "Historic-route days leave coverage behind. Download Lalibela and Bahir Dar maps offline in Addis, save guide numbers, and keep permit or ticket screenshots available without data. Domestic flight changes to Lalibela publish late — keep the airline chat or SMS thread reachable on the travel line.",
+  },
+  zambia: {
+    arrival:
+      "Kenneth Kaunda International Airport (LUN) serves Lusaka; Harry Mwanga Nkumbula (LVI) serves Livingstone and Victoria Falls. Pre-install so the airport-to-hotel hop is not stuck on café Wi‑Fi.",
+    coverage:
+      "Partner access is commonly via MTN and Airtel in Lusaka and Livingstone. Park roads and rural stretches toward Chipata thin out between towns once you leave the main highways.",
+    planning:
+      "Falls and safari transfers run on tight lodge schedules. Save pickup pins and guide contacts offline before leaving Livingstone coverage, and keep the eSIM set for data on the drive. Victoria Falls viewpoints and border days need offline maps; save LVI lodge WhatsApp before you leave town data.",
+  },
 };

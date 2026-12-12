@@ -58,9 +58,10 @@ Ensure hubs can earn organic indexing without being treated as thin/scaled doorw
 
 | Do | Don’t |
 | --- | --- |
-| Refresh weak A–C titles/intros; inspect in GSC | Mint Wave G while many hubs are unindexed |
-| Add hub-specific FAQ hints on converters | Flip ES/AR indexable without translated notes |
-| Run `npm run pseo:quality` before every wave flip | Reintroduce “Plans for X use partner networks…” |
+| Refresh weak A–C titles/intros; inspect in GSC | Flip Wave G `isIndexed` while A–C are still mostly unindexed |
+| Keep Wave G **staged** until CFO flip criteria in `PSEO-ENGINE.md` | Advertise ES/AR hub hreflang without translated notes |
+| Add hub-specific FAQ hints on converters | Reintroduce “Plans for X use partner networks…” |
+| Run `npm run pseo:quality` before every wave flip | Seed hubs without live `/api/v1/plans` inventory |
 
 ## Pass criteria for “engine not flagged”
 

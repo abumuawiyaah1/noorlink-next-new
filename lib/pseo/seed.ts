@@ -1871,4 +1871,302 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       },
     },
   },
+
+  // ——— Wave G (STAGED — isIndexed false until GSC yield on A–C improves) ———
+  // CFO pick: Destinations-filter orphans first, then diversified sellable corridors.
+  // All 12 verified with live /api/v1/plans inventory (5 plans, from $9.99) on 2026-12-12.
+  {
+    slug: "guatemala",
+    plansPath: "/plans/guatemala",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Tigo",
+    secondaryCarrier: "Claro",
+    apnName: "internet.tigo.gt",
+    apnNotes: "Guatemalan partner eSIMs usually auto-set APN at Guatemala City. Fallback: internet.tigo.gt with Data Roaming on for the travel line.",
+    supportedFrequencies: "4G LTE (Guatemala City and Antigua strong; lake and highland roads thinner)",
+    popularCities: ["Guatemala City", "Antigua", "Lake Atitlán", "Flores", "Quetzaltenango"],
+    locales: {
+      en: {
+        countryName: "Guatemala",
+        intro:
+          "Antigua streets, Lake Atitlán shuttles, and Flores connections are calmer when ride apps and WhatsApp work from Guatemala City Airport without a plastic SIM stop.",
+        roamingTip:
+          "Download offline maps before highland transfers — signal thins between Antigua and the lake towns.",
+      },
+      es: {
+        countryName: "Guatemala",
+        intro:
+          "Antigua, el lago Atitlán y las conexiones a Flores son más sencillas cuando WhatsApp y mapas funcionan desde el aeropuerto de la Ciudad de Guatemala.",
+        roamingTip:
+          "Descarga mapas offline antes de los traslados en el altiplano; la señal baja entre Antigua y los pueblos del lago.",
+      },
+    },
+  },
+  {
+    slug: "honduras",
+    plansPath: "/plans/honduras",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Tigo",
+    secondaryCarrier: "Claro",
+    apnName: "internet.tigo.hn",
+    apnNotes: "Honduran travel eSIMs typically configure APN at Toncontín or Palmerola. Fallback: internet.tigo.hn with Data Roaming enabled.",
+    supportedFrequencies: "4G LTE (Tegucigalpa and San Pedro Sula covered; Bay Islands and rural roads vary)",
+    popularCities: ["Tegucigalpa", "San Pedro Sula", "Roatán", "Copán", "La Ceiba"],
+    locales: {
+      en: {
+        countryName: "Honduras",
+        intro:
+          "Roatán ferries, Copán day trips, and San Pedro Sula transfers need data ready after landing — a travel eSIM beats hunting a kiosk with luggage.",
+        roamingTip:
+          "Save ferry and shuttle confirmations offline before island hops where coverage dips.",
+      },
+      es: {
+        countryName: "Honduras",
+        intro:
+          "Ferris a Roatán, viajes a Copán y traslados en San Pedro Sula necesitan datos al aterrizar. Una eSIM evita buscar un kiosco con el equipaje.",
+        roamingTip:
+          "Guarda confirmaciones de ferry y shuttle offline antes de saltos a islas con señal irregular.",
+      },
+    },
+  },
+  {
+    slug: "belize",
+    plansPath: "/plans/belize",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Digi",
+    secondaryCarrier: "Smart",
+    apnName: "internet",
+    apnNotes: "Belize partner eSIMs usually auto-configure APN at Philip Goldson. If data stalls, set APN internet and enable Data Roaming on the eSIM.",
+    supportedFrequencies: "4G LTE (Belize City and San Pedro covered; cayes and inland roads intermittent)",
+    popularCities: ["Belize City", "San Pedro", "Caye Caulker", "Placencia", "San Ignacio"],
+    locales: {
+      en: {
+        countryName: "Belize",
+        intro:
+          "Water taxi times to San Pedro, reef tour pickups, and San Ignacio buses are easier when maps and messages work from Philip Goldson Airport onward.",
+        roamingTip:
+          "Expect thinner signal on boat legs between cayes — keep tickets and meeting points offline.",
+      },
+      es: {
+        countryName: "Belice",
+        intro:
+          "Taxis acuáticos a San Pedro, tours al arrecife y buses a San Ignacio funcionan mejor con datos desde el aeropuerto Philip Goldson.",
+        roamingTip:
+          "En tramos en barco entre cayos la señal baja; guarda boletos y puntos de encuentro offline.",
+      },
+    },
+  },
+  {
+    slug: "cayman-islands",
+    plansPath: "/plans/cayman-islands",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Digicel",
+    secondaryCarrier: "Flow",
+    apnName: "internet",
+    apnNotes: "Cayman partner eSIMs typically auto-set APN at Owen Roberts. Fallback: internet with Data Roaming on for the travel line.",
+    supportedFrequencies: "4G LTE / 5G (George Town and Seven Mile Beach strong; East End thinner)",
+    popularCities: ["George Town", "Seven Mile Beach", "West Bay", "Bodden Town", "East End"],
+    locales: {
+      en: {
+        countryName: "Cayman Islands",
+        intro:
+          "George Town arrivals, Seven Mile Beach transfers, and dive-shop check-ins work smoothly when rideshare and WhatsApp are live from Owen Roberts Airport.",
+        roamingTip:
+          "Install before you fly — airport queues are short, but home-carrier roaming on Cayman rates is not.",
+      },
+    },
+  },
+  {
+    slug: "uruguay",
+    plansPath: "/plans/uruguay",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Antel",
+    secondaryCarrier: "Movistar",
+    apnName: "antdata",
+    apnNotes: "Uruguayan eSIMs usually configure APN at Carrasco. Fallback: antdata with Data Roaming enabled on the eSIM line.",
+    supportedFrequencies: "4G LTE / 5G (Montevideo dense; Punta del Este strong in season; interior roads thinner)",
+    popularCities: ["Montevideo", "Punta del Este", "Colonia", "Salto", "Piriápolis"],
+    locales: {
+      en: {
+        countryName: "Uruguay",
+        intro:
+          "Montevideo buses, Colonia day trips, and Punta del Este weekends need maps and messaging from Carrasco Airport without EU-style roaming assumptions.",
+        roamingTip:
+          "Keep the eSIM as mobile data for bus apps in Montevideo; save Colonia ferry times offline.",
+      },
+      es: {
+        countryName: "Uruguay",
+        intro:
+          "Buses en Montevideo, viajes a Colonia y fines de semana en Punta del Este necesitan mapas y mensajes desde Carrasco sin asumir roaming europeo.",
+        roamingTip:
+          "Deja la eSIM como datos para apps de bus en Montevideo y guarda horarios de ferry a Colonia offline.",
+      },
+    },
+  },
+  {
+    slug: "bolivia",
+    plansPath: "/plans/bolivia",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Entel",
+    secondaryCarrier: "Tigo",
+    apnName: "internet.entel.bo",
+    apnNotes: "Bolivian partner eSIMs typically auto-configure at El Alto or Viru Viru. Fallback: internet.entel.bo with Data Roaming on.",
+    supportedFrequencies: "4G LTE (La Paz, Santa Cruz, and Cochabamba covered; Altiplano and salt-flat approaches patchy)",
+    popularCities: ["La Paz", "Santa Cruz", "Cochabamba", "Sucre", "Uyuni"],
+    locales: {
+      en: {
+        countryName: "Bolivia",
+        intro:
+          "El Alto transfers into La Paz, Santa Cruz connections, and Uyuni tour pickups are safer when driver WhatsApp works as soon as you land.",
+        roamingTip:
+          "Altitude days are slow — download Uyuni and Altiplano maps before you leave city coverage.",
+      },
+      es: {
+        countryName: "Bolivia",
+        intro:
+          "Traslados desde El Alto a La Paz, conexiones en Santa Cruz y pickups a Uyuni son más seguros si WhatsApp del conductor funciona al aterrizar.",
+        roamingTip:
+          "Los días en altura son lentos: descarga mapas de Uyuni y el altiplano antes de salir de cobertura urbana.",
+      },
+    },
+  },
+  {
+    slug: "cambodia",
+    plansPath: "/plans/cambodia",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Smart",
+    secondaryCarrier: "Cellcard",
+    apnName: "smart",
+    apnNotes: "Cambodian travel eSIMs usually auto-set APN at Phnom Penh or Siem Reap. Fallback: smart with Data Roaming enabled.",
+    supportedFrequencies: "4G LTE (Phnom Penh and Siem Reap strong; island and rural roads thinner)",
+    popularCities: ["Phnom Penh", "Siem Reap", "Sihanoukville", "Battambang", "Kampot"],
+    locales: {
+      en: {
+        countryName: "Cambodia",
+        intro:
+          "Tuk-tuk apps in Phnom Penh, Angkor sunrise timing, and coastal buses to Kampot work better when a travel eSIM is installed before Siem Reap or PNH.",
+        roamingTip:
+          "Download Angkor area maps offline — temple zones and countryside roads drop signal between stops.",
+      },
+    },
+  },
+  {
+    slug: "bulgaria",
+    plansPath: "/plans/bulgaria",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "A1",
+    secondaryCarrier: "Vivacom",
+    apnName: "internet.a1.bg",
+    apnNotes: "Bulgarian eSIMs typically configure APN at Sofia. Fallback: internet.a1.bg with Data Roaming on for the travel line.",
+    supportedFrequencies: "5G / 4G LTE (Sofia, Plovdiv, and Varna strong; mountain passes thinner)",
+    popularCities: ["Sofia", "Plovdiv", "Varna", "Burgas", "Veliko Tarnovo"],
+    locales: {
+      en: {
+        countryName: "Bulgaria",
+        intro:
+          "Sofia metro tickets, Plovdiv old-town walks, and Black Sea trains are smoother when maps and banking OTPs stay reachable after landing.",
+        roamingTip:
+          "Install before SOF so airport metro and ride apps work without a tourist SIM desk.",
+      },
+    },
+  },
+  {
+    slug: "algeria",
+    plansPath: "/plans/algeria",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Djezzy",
+    secondaryCarrier: "Mobilis",
+    apnName: "djezzy.internet",
+    apnNotes: "Algerian partner eSIMs usually auto-configure at Algiers. Fallback: djezzy.internet with Data Roaming enabled on the eSIM.",
+    supportedFrequencies: "4G LTE (Algiers, Oran, and Constantine covered; Sahara approaches patchier)",
+    popularCities: ["Algiers", "Oran", "Constantine", "Annaba", "Tlemcen"],
+    locales: {
+      en: {
+        countryName: "Algeria",
+        intro:
+          "Algiers casbah navigation, Oran arrivals, and intercity transfers are calmer when ride apps and family WhatsApp work from Houari Boumediene Airport.",
+        roamingTip:
+          "Save hotel pins offline before medina walks where GPS and signal both get noisy.",
+      },
+      ar: {
+        countryName: "الجزائر",
+        intro:
+          "التنقّل في قصبة الجزائر والوصول إلى وهران أسهل عندما تعمل تطبيقات النقل وواتساب من مطار هواري بومدين.",
+        roamingTip:
+          "احفظ موقع الفندق دون اتصال قبل المشي في القصبة حيث تضعف الإشارة أحياناً.",
+      },
+    },
+  },
+  {
+    slug: "bangladesh",
+    plansPath: "/plans/bangladesh",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Grameenphone",
+    secondaryCarrier: "Robi",
+    apnName: "gpinternet",
+    apnNotes: "Bangladeshi travel eSIMs typically auto-set APN at Dhaka. Fallback: gpinternet with Data Roaming on for the travel line.",
+    supportedFrequencies: "4G LTE (Dhaka and Chittagong dense; rural ferry routes thinner)",
+    popularCities: ["Dhaka", "Chittagong", "Sylhet", "Khulna", "Rajshahi"],
+    locales: {
+      en: {
+        countryName: "Bangladesh",
+        intro:
+          "Dhaka traffic, family visits, and Chittagong connections need working maps and ride apps the moment you clear Hazrat Shahjalal Airport.",
+        roamingTip:
+          "Build extra time into airport transfers and keep the eSIM as your data line through the city.",
+      },
+    },
+  },
+  {
+    slug: "ethiopia",
+    plansPath: "/plans/ethiopia",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "Ethio Telecom",
+    secondaryCarrier: "Safaricom Ethiopia",
+    apnName: "etc.com",
+    apnNotes: "Ethiopian partner eSIMs usually configure APN at Addis Ababa Bole. Fallback: etc.com with Data Roaming enabled.",
+    supportedFrequencies: "4G LTE (Addis Ababa strongest; highland and historic-route towns vary)",
+    popularCities: ["Addis Ababa", "Lalibela", "Bahir Dar", "Gondar", "Hawassa"],
+    locales: {
+      en: {
+        countryName: "Ethiopia",
+        intro:
+          "Bole Airport pickups, Lalibela tour timing, and Bahir Dar lake days are easier when WhatsApp and maps work without waiting on a local SIM registration desk.",
+        roamingTip:
+          "Download historic-route maps offline before leaving Addis — highland roads drop coverage between towns.",
+      },
+    },
+  },
+  {
+    slug: "zambia",
+    plansPath: "/plans/zambia",
+    wave: "G",
+    isIndexed: false,
+    primaryCarrier: "MTN",
+    secondaryCarrier: "Airtel",
+    apnName: "internet",
+    apnNotes: "Zambian eSIMs typically auto-configure at Lusaka or Livingstone. Fallback: internet with Data Roaming on for the eSIM line.",
+    supportedFrequencies: "4G LTE (Lusaka and Livingstone covered; park and rural roads thinner)",
+    popularCities: ["Lusaka", "Livingstone", "Ndola", "Kitwe", "Chipata"],
+    locales: {
+      en: {
+        countryName: "Zambia",
+        intro:
+          "Livingstone safari lodges, Victoria Falls transfers, and Lusaka city rides need data ready on arrival — install before you fly into LUN or LVI.",
+        roamingTip:
+          "Save lodge coordinates offline before park drives where MTN and Airtel both thin out.",
+      },
+    },
+  },
 ];
