@@ -1872,14 +1872,15 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     },
   },
 
-  // ——— Wave G (STAGED — isIndexed false until GSC yield on A–C improves) ———
-  // CFO pick: Destinations-filter orphans first, then diversified sellable corridors.
-  // All 12 verified with live /api/v1/plans inventory (5 plans, from $9.99) on 2026-12-12.
+  // ——— Wave G ———
+  // G.1 Destinations orphans: isIndexed true (organic sprint).
+  // G.2 rest: isIndexed false until A–C GSC yield improves.
+  // All verified with live /api/v1/plans inventory (5 plans, from $9.99) on 2026-12-12.
   {
     slug: "guatemala",
     plansPath: "/plans/guatemala",
     wave: "G",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Tigo",
     secondaryCarrier: "Claro",
     apnName: "internet.tigo.gt",
@@ -1907,7 +1908,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "honduras",
     plansPath: "/plans/honduras",
     wave: "G",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Tigo",
     secondaryCarrier: "Claro",
     apnName: "internet.tigo.hn",
@@ -1935,7 +1936,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "belize",
     plansPath: "/plans/belize",
     wave: "G",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Digi",
     secondaryCarrier: "Smart",
     apnName: "internet",
@@ -1963,7 +1964,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "cayman-islands",
     plansPath: "/plans/cayman-islands",
     wave: "G",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Digicel",
     secondaryCarrier: "Flow",
     apnName: "internet",
@@ -1984,7 +1985,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "uruguay",
     plansPath: "/plans/uruguay",
     wave: "G",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Antel",
     secondaryCarrier: "Movistar",
     apnName: "antdata",
@@ -2012,7 +2013,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
     slug: "bolivia",
     plansPath: "/plans/bolivia",
     wave: "G",
-    isIndexed: false,
+    isIndexed: true,
     primaryCarrier: "Entel",
     secondaryCarrier: "Tigo",
     apnName: "internet.entel.bo",

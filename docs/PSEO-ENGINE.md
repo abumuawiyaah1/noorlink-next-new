@@ -43,17 +43,15 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - **D (indexed):** kuwait, bahrain, oman, trinidad-and-tobago, aruba, puerto-rico, austria, belgium, poland, sweden, maldives, china
 - **E (indexed):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, sri-lanka, pakistan, ecuador
 - **F (indexed):** finland, malta, romania, cyprus, fiji, taiwan, lebanon, tanzania, uganda, rwanda, senegal, tunisia
-- **G (staged, not in sitemap):** guatemala, honduras, belize, cayman-islands, uruguay, bolivia, cambodia, bulgaria, algeria, bangladesh, ethiopia, zambia
+- **G.1 (indexed):** guatemala, honduras, belize, cayman-islands, uruguay, bolivia *(Destinations browse orphans)*
+- **G.2 (staged):** cambodia, bulgaria, algeria, bangladesh, ethiopia, zambia
 
-## Wave G — CFO flip criteria (do not index early)
-Wave G is **inventory ready, crawl locked**. All 12 rows have live plans (verified via `/api/v1/plans`, 5 SKUs from $9.99) plus unique notes/airports. `isIndexed` stays **false** until:
+## Wave G — CFO policy
+See `docs/PSEO-WAVE-G.md` and `docs/ORGANIC-TRAFFIC-SPRINT.md`.
 
-1. PR yield/audit work is live on production  
-2. GSC shows improving **Indexed** share on Wave A–C (not mostly Discovered–not indexed)  
-3. `npm run pseo:quality` is green  
-4. Flip in a dedicated PR (batch of ~12), never drip one thin URL at a time  
-
-Skipped for G (sellable but lower priority / higher risk): israel, paraguay, venezuela, russia, ukraine.
+- **G.1 indexed now** — closes Destinations browse → guide gap for countries already on the site.  
+- **G.2 stays staged** until GSC Indexed share on A–C improves.  
+- Skipped for G: israel, paraguay, venezuela, russia, ukraine.
 
 ## Growth playbook (do this, not 10×20 thin waves)
 1. Finish catalog-aligned countries (~90–95 sellable) in waves of ~12.

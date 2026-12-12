@@ -66,6 +66,26 @@ export function getWaveAIndexedPseoDestinations(): PseoDestination[] {
   return getIndexedPseoDestinations().filter((d) => d.wave === "A");
 }
 
+/**
+ * Homepage organic crawl set: all Wave A plus high-intent Wave B converters.
+ * Keeps the homepage list focused so crawl equity hits money corridors first.
+ */
+export const HOMEPAGE_PSEO_EXTRA_SLUGS = [
+  "saudi-arabia",
+  "spain",
+  "france",
+  "italy",
+  "brazil",
+  "canada",
+] as const;
+
+export function getHomepagePseoDestinations(): PseoDestination[] {
+  const extras = new Set<string>(HOMEPAGE_PSEO_EXTRA_SLUGS);
+  return getIndexedPseoDestinations().filter(
+    (d) => d.wave === "A" || extras.has(d.slug),
+  );
+}
+
 export function getPseoDestination(slug: string): PseoDestination | null {
   const normalized = slug.trim().toLowerCase();
   return (

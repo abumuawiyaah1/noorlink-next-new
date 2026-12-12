@@ -1,35 +1,34 @@
-# Wave G — staged inventory (CFO hold)
+# Wave G — G.1 live orphans · G.2 staged hold
 
-**Status:** Seeded · `isIndexed: false` · **not** in sitemap / SSG  
-**Date staged:** 2026-12-12 (America/Los_Angeles)
+**Status:** G.1 indexed (6 Destinations orphans) · G.2 still staged (6)  
+**Date:** 2026-12-12 (America/Los_Angeles)
 
 ## Commercial rationale
 
 | Decision | Why |
 | --- | --- |
-| Stage 12, index 0 | Crawl budget is scarce while A–C still show GSC “Discovered – not indexed” |
-| Destinations orphans first | Guatemala, Honduras, Belize, Cayman, Uruguay, Bolivia already appear in browse UI — hubs close the SEO/UX gap |
-| Verify plans first | All 12 return **5 live plans from $9.99** via `/api/v1/plans?country_id=` |
-| Skip RU/UA/VE/IL for G | Sellable, but higher geo/compliance or lower near-term ROI vs orphans + Cambodia/Bulgaria/Africa fill |
+| Index 6 Destinations orphans now | Already in `/destinations` browse filters — hubs close SEO/UX gap without random URL spray |
+| Keep 6 staged | Cambodia, Bulgaria, Algeria, Bangladesh, Ethiopia, Zambia wait for A–C GSC yield |
+| Verify plans first | All return **5 live plans from $9.99** via `/api/v1/plans` |
+| Skip RU/UA/VE/IL for G | Higher geo/compliance risk or lower near-term ROI |
 
-## The 12 (flip-ready copy)
+## G.1 — indexed (in sitemap)
 
-1. guatemala · 2. honduras · 3. belize · 4. cayman-islands  
-5. uruguay · 6. bolivia · 7. cambodia · 8. bulgaria  
-9. algeria · 10. bangladesh · 11. ethiopia · 12. zambia  
+guatemala · honduras · belize · cayman-islands · uruguay · bolivia
 
-Each has unique hub notes + airports and passes a simulated quality flip (`isIndexed: true` dry-run).
+## G.2 — staged (`isIndexed: false`)
 
-## Flip checklist (when GSC allows)
+cambodia · bulgaria · algeria · bangladesh · ethiopia · zambia
 
-- [ ] Production has yield + audit harden (PR #19 lineage)  
-- [ ] Wave A–C Indexed share improving in Search Console  
+## Flip G.2 checklist
+
+- [ ] G.1 + A–C showing Indexed movement in GSC  
 - [ ] `npm run pseo:quality` green  
-- [ ] Set `isIndexed: true` on these 12 in one PR  
-- [ ] Re-run quality · deploy · sparse URL Inspection on a few G URLs only  
+- [ ] Set `isIndexed: true` on the six G.2 slugs in one PR  
+- [ ] Sparse URL Inspection only  
 
 ## Do not
 
-- Flip Wave G to “help indexing” of A–C (more URLs usually hurts)  
+- Spray all remaining catalog countries into the sitemap  
 - Add Russia / Ukraine / Venezuela without a separate risk review  
 - Index ES/AR for these hubs until translated notes exist  
