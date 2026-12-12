@@ -1230,14 +1230,14 @@
         "body": "You want WhatsApp support and clear install-before-you-fly steps, not only an app store listing."
       }
     ],
-    "browseDestinations": "Browse destinations",
+    "browseDestinations": "See plans & prices",
     "hajjUmrahPlans": "Hajj & Umrah plans",
     "liveKicker": "Live starting prices",
     "liveTitle": "See what NoorLink plans start at",
     "liveLede": "Real “From” prices for popular trips — Saudi (Hajj & Umrah), Turkey, and Egypt. Tap through to pick a pack.",
     "saudiBlurb": "Pilgrimage plans for Makkah & Madinah",
     "plansAria": "{title} plans, {price}",
-    "browseAllDestinations": "Browse all destinations →",
+    "browseAllDestinations": "See all destination guides →",
     "phoneKicker": "Before you buy",
     "phoneTitle": "Not sure your phone works with eSIM?",
     "phoneLede": "Run a free compatibility check, then install on home Wi‑Fi so you’re ready when you land — not stuck in an airport SIM line.",
@@ -1283,8 +1283,8 @@
     "faqLedeLink": "full FAQ",
     "faqLedeAfter": ".",
     "ctaKicker": "Ready to choose?",
-    "ctaTitle": "Browse destinations or start with pilgrimage plans.",
-    "ctaLede": "Pick a country pack for your next trip, or open Hajj & Umrah if Makkah and Madinah are the destination.",
+    "ctaTitle": "Pick a destination plan — or start with pilgrimage.",
+    "ctaLede": "Open a country guide for live prices and checkout, or go straight to Hajj & Umrah if Makkah and Madinah are the trip.",
     "stickyAria": "Quick actions",
     "stickyCopy": "Ready when you are — install before you fly.",
     "stickyHajj": "Hajj & Umrah",
@@ -2176,8 +2176,8 @@
   },
   "pseo": {
     "kicker": "Travel eSIM guide",
-    "titlePrefix": "Travel eSIM guide for",
-    "viewPlans": "See plans & prices",
+    "titlePrefix": "eSIM for travel —",
+    "viewPlans": "Choose your plan",
     "beforeYouFly": "Install before you fly",
     "networkFacts": "Network facts",
     "carriers": "Local network partners",
@@ -2194,7 +2194,7 @@
     "calcTypical": "Typical traveler — maps, chat, and some social scroll.",
     "calcHeavy": "Heavy use — navigation all day plus photo uploads.",
     "calcCreator": "Creator / hotspot — pick a larger or unlimited-style plan.",
-    "calcCta": "Compare live plans",
+    "calcCta": "See matching plans",
     "indexNav": "eSIM guides",
     "indexTitle": "Travel eSIM guides by destination",
     "indexDescription": "Practical network tips, APN notes, and city coverage — then continue to live plans and checkout.",
@@ -2229,6 +2229,6 @@
       "deviceCheck": "Free phone compatibility check",
       "nycArrival": "NYC arrival guide (first 2 hours)"
     },
-    "fromPriceCta": "{price} — see plans"
+    "fromPriceCta": "{price} — choose your plan"
   }
 }

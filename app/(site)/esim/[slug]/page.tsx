@@ -56,9 +56,15 @@ export async function generateMetadata({
   const copy = getPseoLocaleCopy(destination, locale);
   const path = `/esim/${destination.slug}`;
 
+  const metaBase = copy.intro.slice(0, 135).trim().replace(/\s+\S*$/, "");
+  const description = `${metaBase}. Install before you fly — then open live plans.`.slice(
+    0,
+    160,
+  );
+
   return buildPageMetadata({
     title: pseoHubDocumentTitle(copy.countryName),
-    description: copy.intro.slice(0, 160),
+    description,
     path,
     image: getCountryImage(destination.slug),
     locale,

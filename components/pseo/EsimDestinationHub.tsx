@@ -69,7 +69,7 @@ export function EsimDestinationHub({
       <header className="pseo-hub__hero">
         <p className="pseo-hub__kicker">{p.kicker}</p>
         <h1 className="pseo-hub__title">
-          {p.titlePrefix} {copy.countryName}
+          {copy.countryName} eSIM for travel
         </h1>
         <p className="pseo-hub__intro">{copy.intro}</p>
         <div className="pseo-hub__cta-row">

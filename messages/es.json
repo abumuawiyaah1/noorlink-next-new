@@ -1231,14 +1231,14 @@
         "body": "Quieres soporte por WhatsApp y pasos claros para instalar antes de viajar, no solo una ficha en la tienda de apps."
       }
     ],
-    "browseDestinations": "Ver destinos",
+    "browseDestinations": "Ver planes y precios",
     "hajjUmrahPlans": "Planes Hajj y Umrah",
     "liveKicker": "Precios iniciales en vivo",
     "liveTitle": "Mira desde cuánto empiezan los planes NoorLink",
     "liveLede": "Precios reales “Desde” para viajes populares — Arabia Saudita (Hajj y Umrah), Turquía y Egipto. Entra para elegir un paquete.",
     "saudiBlurb": "Planes de peregrinación para Meca y Medina",
     "plansAria": "Planes de {title}, {price}",
-    "browseAllDestinations": "Ver todos los destinos →",
+    "browseAllDestinations": "Ver todas las guías de destino →",
     "phoneKicker": "Antes de comprar",
     "phoneTitle": "¿No estás seguro de que tu teléfono funcione con eSIM?",
     "phoneLede": "Haz una revisión gratuita de compatibilidad e instala en el Wi‑Fi de casa para llegar listo — no atrapado en la fila de SIM del aeropuerto.",
@@ -1284,8 +1284,8 @@
     "faqLedeLink": "preguntas completas",
     "faqLedeAfter": ".",
     "ctaKicker": "¿Listo para elegir?",
-    "ctaTitle": "Mira destinos o empieza con planes de peregrinación.",
-    "ctaLede": "Elige un paquete de país para tu próximo viaje, o abre Hajj y Umrah si Meca y Medina son el destino.",
+    "ctaTitle": "Elige un plan de destino — o empieza con peregrinación.",
+    "ctaLede": "Abre una guía de país para precios en vivo y checkout, o ve directo a Hajj y Umrah si Meca y Medina son el viaje.",
     "stickyAria": "Acciones rápidas",
     "stickyCopy": "Cuando quieras — instálala antes de viajar.",
     "stickyHajj": "Hajj y Umrah",
@@ -2177,8 +2177,8 @@
   },
   "pseo": {
     "kicker": "Guía eSIM de viaje",
-    "titlePrefix": "Guía eSIM de viaje para",
-    "viewPlans": "Ver planes y precios",
+    "titlePrefix": "eSIM de viaje —",
+    "viewPlans": "Elige tu plan",
     "beforeYouFly": "Instálala antes de volar",
     "networkFacts": "Datos de red",
     "carriers": "Operadores locales",
@@ -2195,7 +2195,7 @@
     "calcTypical": "Viajero típico — mapas, chat y algo de redes.",
     "calcHeavy": "Uso intensivo — navegación todo el día y subida de fotos.",
     "calcCreator": "Creador / hotspot — elige un plan más grande.",
-    "calcCta": "Comparar planes en vivo",
+    "calcCta": "Ver planes adecuados",
     "indexNav": "Guías eSIM",
     "indexTitle": "Guías eSIM de viaje por destino",
     "indexDescription": "Consejos de red, APN y ciudades cubiertas — luego sigue a planes y pago.",
@@ -2230,6 +2230,6 @@
       "deviceCheck": "Comprobar compatibilidad del teléfono",
       "nycArrival": "Guía de llegada a NYC (primeras 2 horas)"
     },
-    "fromPriceCta": "{price} — ver planes"
+    "fromPriceCta": "{price} — elige tu plan"
   }
 }

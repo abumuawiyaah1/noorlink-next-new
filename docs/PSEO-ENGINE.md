@@ -64,7 +64,7 @@ See `docs/PSEO-WAVE-G.md` and `docs/ORGANIC-TRAFFIC-SPRINT.md`.
 - Mid‑Nov 2026 baseline: many hubs still **Discovered – currently not indexed**. Prefer GSC CTR/title refreshes on weak A–C URLs before minting Wave G.
 - Waves E–F are already indexed in seed; next growth lever is **yield on the existing 80**, not more thin URLs.
 - On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, Learn → hub links, related hubs, sitemap priority by wave, index lists sort A→F.
-- Hub document titles use `{Country} eSIM for travel | NoorLink` (`pseoHubDocumentTitle`) so “country + eSIM” appears early in SERP.
+- Hub document titles use `{Country} eSIM | Install before you fly | NoorLink` (`pseoHubDocumentTitle`) so “country + eSIM” and the install benefit appear early in SERP.
 - Hreflang / sitemap use `getPseoIndexableLocales` (**EN only** until translated hub notes exist) — never advertise noindex `/es` or `/ar` hub URLs.
 - Manual: GSC URL Inspection on priority EN Wave A–C hubs + `/esim` (sparingly). Re-request indexing after title/intro refreshes.
 

@@ -135,9 +135,9 @@ export function getPseoIndexableLocales(dest: PseoDestination): Locale[] {
   return ["en"];
 }
 
-/** Document title tuned for “{country} eSIM” query CTR. */
+/** Document title tuned for “{country} eSIM” query CTR + install benefit. */
 export function pseoHubDocumentTitle(countryName: string): string {
-  return `${countryName} eSIM for travel | NoorLink`;
+  return `${countryName} eSIM | Install before you fly | NoorLink`;
 }
 
 export function getPseoLocaleCopy(dest: PseoDestination, locale: Locale) {

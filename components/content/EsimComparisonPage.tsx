@@ -210,7 +210,7 @@ export function EsimComparisonPage() {
             </ul>
             <div className="esim-compare-inline-cta">
               <Link
-                href={localizedPath("/destinations", locale)}
+                href={localizedPath("/esim", locale)}
                 className="content-button"
               >
                 {c.browseDestinations}
@@ -406,7 +406,7 @@ export function EsimComparisonPage() {
             </div>
             <div className="content-cta__actions">
               <Link
-                href={localizedPath("/destinations", locale)}
+                href={localizedPath("/esim", locale)}
                 className="content-button"
               >
                 {c.browseDestinations}
