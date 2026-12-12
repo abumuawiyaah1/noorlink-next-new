@@ -115,6 +115,7 @@ export default async function EsimDestinationPage({ params }: PageProps) {
     countryName: copy.countryName,
     description: copy.intro,
     plansPath: localizedPath(destination.plansPath, locale),
+    imageUrl: getCountryImage(destination.slug),
     fromPriceUsd: starting?.amount ?? null,
   });
 
