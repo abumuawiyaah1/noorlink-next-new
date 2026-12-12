@@ -93,6 +93,24 @@ export function getPseoAvailableLocales(dest: PseoDestination): Locale[] {
   );
 }
 
+/**
+ * Locales safe to advertise in hreflang / sitemap for a hub.
+ * Hub-specific notes are English-only today, so non-EN hub URLs stay
+ * noindex — never point hreflang at those thin/noindex pages.
+ * When translated hub notes ship, expand this beyond EN.
+ */
+export function getPseoIndexableLocales(dest: PseoDestination): Locale[] {
+  // Reserved: when translated hub notes exist for a locale in dest.locales,
+  // include that locale here so hreflang can advertise it.
+  void dest;
+  return ["en"];
+}
+
+/** Document title tuned for “{country} eSIM” query CTR. */
+export function pseoHubDocumentTitle(countryName: string): string {
+  return `${countryName} eSIM for travel | NoorLink`;
+}
+
 export function getPseoLocaleCopy(dest: PseoDestination, locale: Locale) {
   return dest.locales[locale] ?? dest.locales.en;
 }

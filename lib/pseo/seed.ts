@@ -21,7 +21,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Turkey",
         intro:
-          "Turkey is one of the highest-demand travel eSIM routes from Europe and the Gulf. A local-profile eSIM avoids expensive roaming while you move between Istanbul’s metro, Aegean coasts, and Cappadocia day trips.",
+          "Turkey eSIM for travel keeps data ready from Istanbul’s metro to Aegean coasts and Cappadocia day trips—without home-carrier roaming. Install before you fly so maps and rides work when you leave IST or SAW.",
         roamingTip:
           "Turn off your home SIM’s data; keep it for WhatsApp calls if needed. Enable data roaming only on the NoorLink eSIM. Metro Wi‑Fi is common in Istanbul, but ferries and intercity buses are where prepaid data pays off.",
       },
@@ -56,7 +56,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Thailand",
         intro:
-          "Thailand rewards travelers who install data before the airport queue. From BTS rides in Bangkok to island hops in the south, a travel eSIM keeps maps, Grab, and boarding passes online without hunting for a tourist SIM desk.",
+          "Thailand eSIM for travel means maps, Grab, and boarding passes work from BTS rides in Bangkok to southern island hops—without a tourist SIM desk after landing at BKK or DMK.",
         roamingTip:
           "Install on Wi‑Fi before you fly. After landing at BKK or DMK, select the eSIM as your mobile data line. Grab and Google Maps work best on 4G/5G — café Wi‑Fi alone is not enough between neighborhoods.",
       },
@@ -77,7 +77,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Mexico",
         intro:
-          "Mexico spans dense city 5G and beach-town 4G. A travel eSIM on Telcel-class coverage is the simplest way to stay online from CDMX metros to Cancún transfers without US/Canada roaming rates.",
+          "Mexico eSIM for travel covers dense city 5G and beach-town 4G on Telcel-class networks—from CDMX metros to Cancún transfers—without US or Canada roaming rates.",
         roamingTip:
           "At MEX or CUN, enable the eSIM data line before you leave the terminal. Uber and airport Wi‑Fi help, but highway and cenote days need your own data.",
       },
@@ -161,7 +161,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Egypt",
         intro:
-          "Egypt itineraries jump from dense Cairo traffic to Nile corridors and Red Sea resorts. A travel eSIM is simpler than airport SIM queues after immigration.",
+          "Egypt eSIM for travel is simpler than airport SIM queues after CAI immigration—data ready from Cairo traffic to Nile corridors and Red Sea resorts like Hurghada.",
         roamingTip:
           "Keep offline maps for Giza and Luxor temple days. Use eSIM data for Uber/Careem in Cairo and for hotel confirmations in Hurghada.",
       },
@@ -189,7 +189,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "United Arab Emirates",
         intro:
-          "The UAE is a 5G-forward destination where navigation, Careem, and hotel apps are part of every transfer. A travel eSIM avoids bill shock from home-carrier roaming in Dubai and Abu Dhabi.",
+          "UAE eSIM for travel avoids bill shock in Dubai and Abu Dhabi—navigation, Careem, and hotel apps stay online from the moment you leave DXB or AUH Wi‑Fi.",
         roamingTip:
           "Land at DXB or AUH with the eSIM already installed. Use it as mobile data from the moment you leave free airport Wi‑Fi.",
       },
@@ -359,7 +359,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Spain",
         intro:
-          "Spain’s AVE, metros, and tapas crawls are easier with reliable data from day one.",
+          "Spain eSIM for travel keeps AVE tickets, metro maps, and city days online from Madrid to Barcelona and the coast—install before you fly, not at the airport kiosk.",
         roamingTip:
           "Use eSIM data underground between metro stops when station Wi‑Fi drops.",
       },
@@ -387,7 +387,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Italy",
         intro:
-          "Italy itineraries stack trains, museums, and old towns — a travel eSIM keeps tickets and maps ready.",
+          "Italy eSIM for travel keeps Trenitalia tickets, maps, and museum days ready across Rome, Milan, Florence, and Venice—without hunting a plastic SIM after landing.",
         roamingTip:
           "Download offline maps for historic centers; use eSIM for Trenitalia/Italo apps.",
       },
@@ -408,7 +408,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "France",
         intro:
-          "France is a high-intent eSIM search market for city breaks and TGV trips.",
+          "France eSIM for travel covers Paris metros, TGV connections, and city breaks—install before CDG or ORY so RATP and ride apps work when airport Wi‑Fi ends.",
         roamingTip:
           "Install before CDG/ORY queues; enable eSIM data for airport transit.",
       },
@@ -485,7 +485,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Saudi Arabia",
         intro:
-          "Saudi pilgrim and visitor trips need reliable data around the Haramain. Use dedicated Hajj & Umrah eSIM plans rather than generic roaming.",
+          "Saudi Arabia eSIM for Umrah and Hajj means reliable data around Makkah and Madinah—use dedicated pilgrimage plans rather than generic roaming, and install before you fly.",
         roamingTip:
           "Install before you fly. Keep your home number for OTP if required; use eSIM for maps and group coordination.",
       },
@@ -515,7 +515,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "United States",
         intro:
-          "Coast-to-coast US trips need data the moment you leave the gate — rideshares, terminals, and national-park days without home-carrier roaming bills.",
+          "USA eSIM for travel covers coast-to-coast trips the moment you leave the gate—rideshares, terminals, and park days without home-carrier roaming bills in New York, LA, or Miami.",
         roamingTip:
           "Install before you fly. Select the eSIM for cellular data at the gate, not after you need maps in arrivals.",
       },
@@ -536,7 +536,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Japan",
         intro:
-          "Japan travel runs on trains and apps. A travel eSIM keeps Google Maps and translation working between stations.",
+          "Japan eSIM for travel keeps Google Maps and translation working between Tokyo, Osaka, and Kyoto stations—install before NRT or HND, not after free airport Wi‑Fi ends.",
         roamingTip:
           "Install before landing at NRT/HND. Enable eSIM data before leaving free airport Wi‑Fi.",
       },
@@ -557,7 +557,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "United Kingdom",
         intro:
-          "UK city breaks need data for trains, contactless tips, and maps the moment you leave Heathrow or Manchester.",
+          "UK eSIM for travel keeps trains, TfL, and maps online the moment you leave Heathrow or Manchester—switch data on before you go underground.",
         roamingTip:
           "Switch to eSIM data after landing — do not wait until you are underground.",
       },

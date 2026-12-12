@@ -57,6 +57,7 @@ const readyForUmrahEn: LearnPostCopy = {
   links: [
     { href: "/help/umrah-esim-before-you-fly", label: "Umrah steps before you fly" },
     { href: "/hajj-umrah", label: "Pilgrimage plans" },
+    { href: "/esim/saudi-arabia", label: "Saudi Arabia eSIM guide" },
     { href: "/help/hajj-umrah-phone-check", label: "Phone check" },
   ],
 };
@@ -90,6 +91,7 @@ export const LEARN_POSTS: LearnPost[] = [
           label: "Pasos de Umrah antes de viajar",
         },
         { href: "/hajj-umrah", label: "Planes de peregrinación" },
+        { href: "/esim/saudi-arabia", label: "Guía eSIM Arabia Saudita" },
         { href: "/help/hajj-umrah-phone-check", label: "Revisión del teléfono" },
       ],
     },
@@ -116,6 +118,7 @@ export const LEARN_POSTS: LearnPost[] = [
           label: "خطوات العمرة قبل السفر",
         },
         { href: "/hajj-umrah", label: "خطط الحج والعمرة" },
+        { href: "/esim/saudi-arabia", label: "دليل eSIM السعودية" },
         { href: "/help/hajj-umrah-phone-check", label: "فحص الهاتف" },
       ],
     },
@@ -140,9 +143,9 @@ export const LEARN_POSTS: LearnPost[] = [
       pivot:
         "Buy a plan before you fly, install it on Wi‑Fi at home, and land with working data. That is the whole lesson behind NoorLink: the plan, a clear way to set it up, and someone to message if something feels confusing. Egypt is still a beautiful trip. The phone should stay in the background.",
       links: [
-        { href: "/destinations", label: "See Egypt and other plans" },
+        { href: "/esim/egypt", label: "Egypt eSIM guide" },
+        { href: "/plans/egypt", label: "Egypt plans" },
         { href: "/help/before-you-fly", label: "Install before you fly" },
-        { href: "/about", label: "Read why we built NoorLink" },
       ],
     },
     es: {
@@ -161,9 +164,9 @@ export const LEARN_POSTS: LearnPost[] = [
       pivot:
         "Compra un plan antes de viajar, instálalo en el Wi‑Fi de casa y aterriza con datos funcionando. Esa es toda la lección detrás de NoorLink: el plan, una forma clara de configurarlo y alguien a quien escribir si algo confunde. Egipto sigue siendo un viaje hermoso. El teléfono debería quedarse en segundo plano.",
       links: [
-        { href: "/destinations", label: "Ver Egipto y otros planes" },
+        { href: "/esim/egypt", label: "Guía eSIM Egipto" },
+        { href: "/plans/egypt", label: "Planes Egipto" },
         { href: "/help/before-you-fly", label: "Instálala antes de viajar" },
-        { href: "/about", label: "Por qué construimos NoorLink" },
       ],
     },
     ar: {
@@ -182,9 +185,9 @@ export const LEARN_POSTS: LearnPost[] = [
       pivot:
         "اشترِ خطة قبل السفر، وثبّتها على Wi‑Fi المنزل، واهبط ببيانات تعمل. هذا درس NoorLink كله: الخطة، وطريقة واضحة للإعداد، وشخص تراسله إن التبس أمر. مصر ما زالت رحلة جميلة. وينبغي أن يبقى الهاتف في الخلفية.",
       links: [
-        { href: "/destinations", label: "شاهد مصر وخططًا أخرى" },
+        { href: "/esim/egypt", label: "دليل eSIM مصر" },
+        { href: "/plans/egypt", label: "خطط مصر" },
         { href: "/help/before-you-fly", label: "ثبّت قبل السفر" },
-        { href: "/about", label: "لماذا بنينا NoorLink" },
       ],
     },
   },
@@ -210,7 +213,7 @@ export const LEARN_POSTS: LearnPost[] = [
       links: [
         { href: "/learn/installed-is-not-ready", label: "Installed is not the same as ready" },
         { href: "/help/before-you-fly", label: "The before-you-fly steps" },
-        { href: "/destinations", label: "Pick a destination" },
+        { href: "/esim", label: "Browse country eSIM guides" },
       ],
     },
     es: {
@@ -234,7 +237,7 @@ export const LEARN_POSTS: LearnPost[] = [
           label: "Instalada no es lo mismo que lista",
         },
         { href: "/help/before-you-fly", label: "Los pasos antes de viajar" },
-        { href: "/destinations", label: "Elige un destino" },
+        { href: "/esim", label: "Guías eSIM por país" },
       ],
     },
     ar: {
@@ -258,7 +261,7 @@ export const LEARN_POSTS: LearnPost[] = [
           label: "مثبّتة ليست جاهزة",
         },
         { href: "/help/before-you-fly", label: "خطوات ما قبل السفر" },
-        { href: "/destinations", label: "اختر وجهة" },
+        { href: "/esim", label: "أدلة eSIM حسب البلد" },
       ],
     },
   },
@@ -283,6 +286,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "A travel eSIM is a data line your phone downloads. It does not replace your usual number, and it cannot unlock a phone your carrier still controls. Run a compatibility check first. If the phone passes, install on Wi‑Fi before the flight.",
       links: [
         { href: "/help/hajj-umrah-phone-check", label: "Free phone check" },
+        { href: "/esim", label: "Country eSIM guides" },
         { href: "/faq", label: "eSIM questions" },
       ],
     },
@@ -303,6 +307,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "Una eSIM de viaje es una línea de datos que tu teléfono descarga. No reemplaza tu número habitual y no puede desbloquear un teléfono que tu operador aún controla. Haz primero una revisión de compatibilidad. Si el teléfono pasa, instala en Wi‑Fi antes del vuelo.",
       links: [
         { href: "/help/hajj-umrah-phone-check", label: "Revisión gratis del teléfono" },
+        { href: "/esim", label: "Guías eSIM por país" },
         { href: "/faq", label: "Preguntas sobre eSIM" },
       ],
     },
@@ -323,6 +328,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "eSIM السفر خط بيانات يحمّله هاتفك. لا يستبدل رقمك المعتاد ولا يفتح هاتفًا تتحكم به شركتك. ابدأ بفحص التوافق. إن نجح الهاتف، ثبّت على Wi‑Fi قبل الرحلة.",
       links: [
         { href: "/help/hajj-umrah-phone-check", label: "فحص هاتف مجاني" },
+        { href: "/esim", label: "أدلة eSIM حسب البلد" },
         { href: "/faq", label: "أسئلة eSIM" },
       ],
     },
@@ -348,6 +354,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "Install before you fly so arrival is automatic. If a screen looks wrong, do not delete the eSIM. Message support and keep the line. Deleting it is the step that turns a small mix-up into a new order.",
       links: [
         { href: "/help/before-you-fly", label: "See the steps" },
+        { href: "/esim", label: "Country eSIM guides" },
         { href: "/support", label: "Message support" },
       ],
     },
@@ -368,6 +375,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "Instala antes de viajar para que la llegada sea automática. Si una pantalla se ve mal, no borres la eSIM. Escribe a soporte y conserva la línea. Borrarla es el paso que convierte un pequeño lío en un pedido nuevo.",
       links: [
         { href: "/help/before-you-fly", label: "Ver los pasos" },
+        { href: "/esim", label: "Guías eSIM por país" },
         { href: "/support", label: "Escribir a soporte" },
       ],
     },
@@ -388,6 +396,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "ثبّت قبل السفر ليكون الوصول تلقائيًا. إن بدت شاشة خاطئة، لا تحذف eSIM. راسل الدعم وأبقِ الخط. الحذف هو الخطوة التي تحوّل لبسًا صغيرًا إلى طلب جديد.",
       links: [
         { href: "/help/before-you-fly", label: "اطّلع على الخطوات" },
+        { href: "/esim", label: "أدلة eSIM حسب البلد" },
         { href: "/support", label: "راسل الدعم" },
       ],
     },
@@ -413,6 +422,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "Saudi Arabia as a country pack is not the same as a plan shaped for Umrah or Hajj. Look for coverage you can use in Makkah and Madinah, hotspot included, and a person you can message if install feels confusing the night before you fly.",
       links: [
         { href: "/hajj-umrah", label: "Umrah and Hajj plans" },
+        { href: "/esim/saudi-arabia", label: "Saudi Arabia eSIM guide" },
         { href: "/help/umrah-esim-before-you-fly", label: "Umrah install guide" },
         { href: "/help/hajj-umrah-phone-check", label: "Phone check" },
       ],
@@ -434,6 +444,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "Arabia Saudita como paquete de país no es lo mismo que un plan pensado para Umrah o Hajj. Busca cobertura que puedas usar en Meca y Medina, hotspot incluido, y a alguien a quien escribir si la instalación confunde la noche antes de viajar.",
       links: [
         { href: "/hajj-umrah", label: "Planes de Umrah y Hajj" },
+        { href: "/esim/saudi-arabia", label: "Guía eSIM Arabia Saudita" },
         {
           href: "/help/umrah-esim-before-you-fly",
           label: "Guía de instalación de Umrah",
@@ -458,6 +469,7 @@ export const LEARN_POSTS: LearnPost[] = [
         "السعودية كحزمة بلد ليست كخطة مصمّمة للعمرة أو الحج. ابحث عن تغطية تستخدمها في مكة والمدينة مع نقطة ساخنة، وشخص تراسله إن التبس التثبيت ليلة السفر.",
       links: [
         { href: "/hajj-umrah", label: "خطط العمرة والحج" },
+        { href: "/esim/saudi-arabia", label: "دليل eSIM السعودية" },
         {
           href: "/help/umrah-esim-before-you-fly",
           label: "دليل تثبيت العمرة",

@@ -52,9 +52,12 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 5. Cap expansion when catalog is covered; invest in refresh + internal links.
 
 ## Indexing status (GSC)
-- Mid‑Nov 2026 baseline: many hubs still **Discovered – currently not indexed**. Prefer GSC CTR/title refreshes on weak A–C URLs before minting Wave F.
-- On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, related hubs, sitemap priority by wave, index lists sort A→F.
-- Manual: GSC URL Inspection on priority EN Wave A hubs + new Wave E/F URLs + `/esim` (sparingly).
+- Mid‑Nov 2026 baseline: many hubs still **Discovered – currently not indexed**. Prefer GSC CTR/title refreshes on weak A–C URLs before minting Wave G.
+- Waves E–F are already indexed in seed; next growth lever is **yield on the existing 80**, not more thin URLs.
+- On-site crawl helps (shipped): homepage Wave A guide links, home footer → `/esim` + destinations, help → `/esim`, Learn → hub links, related hubs, sitemap priority by wave, index lists sort A→F.
+- Hub document titles use `{Country} eSIM for travel | NoorLink` (`pseoHubDocumentTitle`) so “country + eSIM” appears early in SERP.
+- Hreflang / sitemap use `getPseoIndexableLocales` (**EN only** until translated hub notes exist) — never advertise noindex `/es` or `/ar` hub URLs.
+- Manual: GSC URL Inspection on priority EN Wave A–C hubs + `/esim` (sparingly). Re-request indexing after title/intro refreshes.
 
 ## Quality gate (anti thin / scaled content)
 Google penalizes templated pages with little unique text (scaled content abuse, thin content). A hub is indexable only when **both** hold:
@@ -68,9 +71,9 @@ Rules:
 
 Before any Wave flip or deploy:
 ```
-node scripts/pseo-quality-check.mjs
+npm run pseo:quality
 ```
-It exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Do not seed Wave G until ~12 catalog countries are ready with hub notes + airports.
+Wired into Cloudflare deploy CI (`.github/workflows/deploy-cloudflare.yml`). Exits 1 if an indexed hub fails the gate or two hubs are near-duplicates. Do not seed Wave G until ~12 catalog countries are ready with hub notes + airports.
 
 ## Safety layers
 A Variable-rich fields · B `is_indexed` · C canonical + hreflang · D 30-day ISR · E FAQ/Offer JSON-LD
