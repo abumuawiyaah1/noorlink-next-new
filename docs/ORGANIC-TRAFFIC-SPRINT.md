@@ -29,6 +29,8 @@ Do these first (refreshed titles/intros + homepage links):
 | 13 | https://noorlink.co/compare |
 | 14 | https://noorlink.co/esim/guatemala *(new G.1)* |
 | 15 | https://noorlink.co/esim/cayman-islands *(new G.1)* |
+| 16 | https://noorlink.co/guides/nyc *(arrival cluster)* |
+| 17 | https://noorlink.co/learn/nyc-first-two-hours |
 
 Also submit / update sitemap: `https://noorlink.co/sitemap.xml`
 

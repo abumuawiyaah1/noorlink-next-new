@@ -64,6 +64,77 @@ const readyForUmrahEn: LearnPostCopy = {
 
 export const LEARN_POSTS: LearnPost[] = [
   {
+    slug: "nyc-first-two-hours",
+    published: "2026-12-12",
+    topicKey: "On the ground",
+    en: {
+      title: "Your first two hours in New York",
+      description:
+        "ESTA, payments, JFK to Manhattan, and travel eSIM setup for inbound visitors from Europe, the Middle East, and the UK.",
+      topic: "On the ground",
+      excerpt:
+        "NYC arrival stress is front-loaded. Decide entry, money, airport exit, and phone data before you fly — then the city gets quieter.",
+      paragraphs: [
+        "Most arrival friction in New York happens in the first two hours: immigration questions, how you pay, how you leave JFK or Newark, and whether maps and rideshare actually work.",
+        "Visitors from Europe, the Middle East, and the UK usually clear ESTA or a visa before departure, keep a contactless card plus a little USD, and choose an airport exit method in advance. That checklist beats improvising at the bag belt.",
+        "Phone data belongs in the same prep. Confirm the handset shows an EID (*#06#), install a USA travel eSIM on home Wi‑Fi, and set the travel line for cellular data so Uber pickup zones and OMNY help are not a Wi‑Fi scavenger hunt.",
+      ],
+      pivotTitle: "Full arrival guide + USA eSIM",
+      pivot:
+        "Use the full NYC arrival guide for entry, money, and transit detail, then open the USA eSIM hub for networks and plans. Install before you fly.",
+      links: [
+        { href: "/guides/nyc", label: "NYC arrival guide" },
+        { href: "/esim/usa", label: "USA eSIM guide" },
+        { href: "/plans/usa", label: "USA plans" },
+        { href: "/help/before-you-fly", label: "Install before you fly" },
+      ],
+    },
+    es: {
+      title: "Tus primeras dos horas en Nueva York",
+      description:
+        "ESTA, pagos, JFK a Manhattan y eSIM de viaje para visitantes de Europa, Oriente Medio y el Reino Unido.",
+      topic: "En destino",
+      excerpt:
+        "El estrés de llegada a NYC está al inicio. Decide entrada, dinero, salida del aeropuerto y datos del teléfono antes de volar.",
+      paragraphs: [
+        "La mayor fricción al llegar a Nueva York ocurre en las primeras dos horas: inmigración, cómo pagas, cómo sales de JFK o Newark, y si mapas y rideshare funcionan de verdad.",
+        "Quienes vienen de Europa, Oriente Medio y el Reino Unido suelen resolver ESTA o visa antes de salir, llevar tarjeta contactless y algo de efectivo en USD, y elegir de antemano cómo salir del aeropuerto.",
+        "Los datos del teléfono van en la misma preparación. Confirma que el móvil muestra un EID (*#06#), instala una eSIM de EE. UU. en el Wi‑Fi de casa y usa esa línea para datos celulares.",
+      ],
+      pivotTitle: "Guía completa + eSIM de EE. UU.",
+      pivot:
+        "Usa la guía completa de llegada a NYC para entrada, dinero y tránsito; luego abre el hub eSIM de EE. UU. para redes y planes. Instala antes de volar.",
+      links: [
+        { href: "/guides/nyc", label: "Guía de llegada a NYC" },
+        { href: "/esim/usa", label: "Guía eSIM EE. UU." },
+        { href: "/plans/usa", label: "Planes EE. UU." },
+        { href: "/help/before-you-fly", label: "Instálala antes de volar" },
+      ],
+    },
+    ar: {
+      title: "ساعتاك الأوليان في نيويورك",
+      description:
+        "ESTA والمدفوعات ومن جيه إف كيه إلى مانهاتن وeSIM السفر للقادمين من أوروبا والشرق الأوسط والمملكة المتحدة.",
+      topic: "على الأرض",
+      excerpt:
+        "ضغط الوصول إلى نيويورك في المقدمة. قرّر الدخول والمال والخروج من المطار وبيانات الهاتف قبل الإقلاع.",
+      paragraphs: [
+        "معظم احتكاك الوصول إلى نيويورك يحدث في أول ساعتين: أسئلة الهجرة، وكيف تدفع، وكيف تغادر جيه إف كيه أو نيوارك، وهل تعمل الخرائط وتطبيقات الركوب فعلًا.",
+        "الزائرون من أوروبا والشرق الأوسط والمملكة المتحدة يفضّلون إنهاء ESTA أو التأشيرة قبل المغادرة، وحمل بطاقة لا تلامسية مع قليل من الدولار النقدي، واختيار طريقة الخروج من المطار مسبقًا.",
+        "بيانات الهاتف جزء من التحضير نفسه. تأكد أن الجهاز يُظهر EID (*#06#)، وثبّت eSIM لأمريكا على Wi‑Fi المنزل، واجعل خط السفر للبيانات الخلوية.",
+      ],
+      pivotTitle: "دليل الوصول الكامل وeSIM أمريكا",
+      pivot:
+        "استخدم دليل وصول نيويورك الكامل للدخول والمال والنقل، ثم افتح دليل eSIM أمريكا للشبكات والخطط. ثبّت قبل الإقلاع.",
+      links: [
+        { href: "/guides/nyc", label: "دليل وصول نيويورك" },
+        { href: "/esim/usa", label: "دليل eSIM أمريكا" },
+        { href: "/plans/usa", label: "خطط أمريكا" },
+        { href: "/help/before-you-fly", label: "ثبّت قبل الإقلاع" },
+      ],
+    },
+  },
+  {
     slug: "ready-for-umrah",
     published: "2026-09-28",
     topicKey: "Umrah & Hajj",

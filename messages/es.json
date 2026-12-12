@@ -2227,7 +2227,8 @@
       "beforeYouFly": "Lista antes de volar",
       "umrahPrep": "Guía eSIM para Umrah",
       "destinations": "Ver todos los destinos",
-      "deviceCheck": "Comprobar compatibilidad del teléfono"
+      "deviceCheck": "Comprobar compatibilidad del teléfono",
+      "nycArrival": "Guía de llegada a NYC (primeras 2 horas)"
     },
     "fromPriceCta": "{price} — ver planes"
   }

@@ -218,7 +218,12 @@ export function getPseoFaqs(
 export type PseoClusterLink = {
   href: string;
   /** Dictionary key under pseo.clusters.* */
-  labelKey: "beforeYouFly" | "umrahPrep" | "destinations" | "deviceCheck";
+  labelKey:
+    | "beforeYouFly"
+    | "umrahPrep"
+    | "destinations"
+    | "deviceCheck"
+    | "nycArrival";
 };
 
 /** Intent / help clusters that strengthen hubs without new country URLs. */
@@ -240,6 +245,12 @@ export function getPseoClusterLinks(
     links.splice(1, 0, {
       href: "/help/umrah-esim-before-you-fly",
       labelKey: "umrahPrep",
+    });
+  }
+  if (dest.slug === "usa") {
+    links.splice(1, 0, {
+      href: "/guides/nyc",
+      labelKey: "nycArrival",
     });
   }
   return links;
