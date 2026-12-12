@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { CampaignDrafts } from "@/components/social/CampaignDrafts";
 import { CopyButton } from "@/components/social/CopyButton";
 import { EducationalDrafts } from "@/components/social/EducationalDrafts";
 import { MediaLibrary } from "@/components/social/MediaLibrary";
@@ -32,9 +33,9 @@ export function SocialHubPage({ onLogout }: { onLogout: () => void }) {
             <span className="content-kicker">NoorLink team</span>
             <h1>Social toolkit</h1>
             <p>
-              Store partner media, review educational drafts for Meta and
-              LinkedIn, copy captions, and download brand assets — post only
-              after review.
+              Store partner media, copy Umrah and US holiday campaign captions,
+              review educational drafts, and download brand assets — then post
+              to Meta and LinkedIn.
             </p>
             <div className="social-hub-hero-actions">
               <p className="content-hero__badge">
@@ -94,6 +95,7 @@ export function SocialHubPage({ onLogout }: { onLogout: () => void }) {
             </ol>
           </section>
 
+          <CampaignDrafts />
           <EducationalDrafts />
 
           <section className="social-hub-section" aria-labelledby="social-captions-heading">

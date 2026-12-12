@@ -333,8 +333,8 @@
   },
   "umrahPromo": {
     "seasonKicker": "Umrah season · Winter–spring",
-    "title": "Umrah season connectivity — ready before you fly",
-    "body": "Dedicated Makkah and Madinah plans with hotspot included. Install at home so maps, family messages, and group coordination work on arrival — not at the airport kiosk.",
+    "title": "Umrah connectivity — install before you fly",
+    "body": "Dedicated Makkah and Madinah plans with hotspot for family coordination. Install at home so maps and group messages work when you leave Jeddah or Madinah Wi‑Fi — not at the airport kiosk.",
     "ctaPlans": "View Hajj & Umrah plans",
     "promoCodeLabel": "Season code",
     "promoCode": "INSIDER-UMRAH27",
@@ -346,6 +346,21 @@
     "sectionAria": "Umrah season plans and promotions",
     "imageAria": "Pilgrimage travel"
   },
+  "holidayUsaPromo": {
+    "seasonKicker": "Holiday travel · US inbound",
+    "title": "Visiting the US for the holidays?",
+    "body": "For travelers from Europe, the Middle East, and the UK: decide entry, airport exit, and phone data before you fly. USA eSIM plans keep maps and rideshare working when airport Wi‑Fi ends.",
+    "ctaPlans": "See USA eSIM plans",
+    "promoCodeLabel": "Holiday code",
+    "promoCode": "INSIDER-DEC26",
+    "promoDetail": "10% off through 31 Dec 2026. Apply the code at checkout.",
+    "nycGuide": "NYC arrival guide",
+    "usaGuide": "USA eSIM guide",
+    "specialsNote": "Start with the NYC arrival guide if you land at JFK/EWR — then open USA plans and install before you fly.",
+    "sectionAria": "US holiday inbound travel plans and promotions",
+    "imageAria": "United States travel"
+  },
+
   "regional": {
     "title": "One eSIM for the whole region",
     "lede": "Tap a colored region on the map — or pick a card below. Install once and stay connected across every covered country.",

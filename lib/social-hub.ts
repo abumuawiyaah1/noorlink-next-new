@@ -41,10 +41,10 @@ export const SOCIAL_QUICK_LINKS = [
 
 export const SOCIAL_POST_WORKFLOW = [
   "Upload partner photos or videos in the Media library (or pick a brand asset below).",
-  "Copy a caption template and adjust the destination if needed.",
+  "Copy an approved campaign draft (Umrah or US holiday) or a caption template.",
   "Post to Facebook via Business Suite composer (or the Page timeline).",
   "Post the same image + caption on Instagram (@noorlinkesim) until cross-posting is linked.",
-  "Reply to comments within 24h — calm, practical tone; point to noorlink.co/destinations when helpful.",
+  "Reply to comments within 24h — calm, practical tone; point to the campaign CTA when helpful.",
 ] as const;
 
 export const SOCIAL_CAPTION_TEMPLATES = [
@@ -75,14 +75,34 @@ Browse plans → noorlink.co/destinations
   },
   {
     id: "umrah",
-    label: "Umrah / Hajj",
-    text: `Pilgrimage travel is easier when data works on arrival.
+    label: "Umrah season (promo)",
+    text: `Umrah days move fast. Connectivity should not be the hard part.
 
-Install your NoorLink eSIM before you fly so maps, messages, and group coordination work in Makkah and Madinah.
+Before you fly:
+• Phone unlocked + eSIM-ready
+• Makkah & Madinah plan with hotspot
+• Install on home Wi‑Fi
 
-See Umrah & Hajj plans → noorlink.co/hajj-umrah
+Code INSIDER-UMRAH27 · 10% off through 31 Mar 2027
 
-#Umrah #Hajj #eSIM #NoorLink`,
+→ noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27
+
+#Umrah #eSIM #NoorLink`,
+  },
+  {
+    id: "us-holiday",
+    label: "US holiday inbound (promo)",
+    text: `Visiting the US for the holidays?
+
+Decide entry, airport exit, and phone data before you fly.
+USA eSIM keeps maps and rideshare working when airport Wi‑Fi ends.
+
+Code INSIDER-DEC26 · 10% off through 31 Dec 2026
+
+→ noorlink.co/plans/usa?promo=INSIDER-DEC26
+NYC arrival guide → noorlink.co/guides/nyc
+
+#USTravel #HolidayTravel #eSIM #NoorLink`,
   },
 ] as const;
 
@@ -91,7 +111,18 @@ export const SOCIAL_KEY_LINKS = [
   { label: "Destinations (main CTA)", url: NOORLINK_SOCIAL.destinations },
   { label: "Support", url: `${NOORLINK_SOCIAL.website}/support` },
   { label: "FAQ", url: `${NOORLINK_SOCIAL.website}/faq` },
-  { label: "Umrah & Hajj", url: `${NOORLINK_SOCIAL.website}/hajj-umrah` },
+  {
+    label: "Umrah & Hajj (+ promo)",
+    url: `${NOORLINK_SOCIAL.website}/hajj-umrah?promo=INSIDER-UMRAH27`,
+  },
+  {
+    label: "USA plans (+ holiday promo)",
+    url: `${NOORLINK_SOCIAL.website}/plans/usa?promo=INSIDER-DEC26`,
+  },
+  {
+    label: "NYC arrival guide",
+    url: `${NOORLINK_SOCIAL.website}/guides/nyc`,
+  },
   { label: "Insider newsletter", url: `${NOORLINK_SOCIAL.website}/newsletter` },
 ] as const;
 

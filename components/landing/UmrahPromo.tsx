@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localizedPath } from "@/lib/i18n/path";
 import { useLocaleState } from "@/lib/i18n/use-locale";
 
 const UMRAH_SEASON_PROMO = "INSIDER-UMRAH27";
@@ -9,7 +10,7 @@ const UMRAH_SEASON_PROMO = "INSIDER-UMRAH27";
 export function UmrahPromo() {
   const [locale] = useLocaleState();
   const dict = getDictionary(locale);
-  const plansHref = `/hajj-umrah?promo=${encodeURIComponent(UMRAH_SEASON_PROMO)}`;
+  const plansHref = `${localizedPath("/hajj-umrah", locale)}?promo=${encodeURIComponent(UMRAH_SEASON_PROMO)}`;
 
   return (
     <section className="umrah-promo-section" aria-label={dict.umrahPromo.sectionAria}>
@@ -30,31 +31,31 @@ export function UmrahPromo() {
                   {dict.umrahPromo.ctaPlans}
                 </Link>
                 <Link
-                  href="/help/umrah-esim-before-you-fly"
+                  href={localizedPath("/help/umrah-esim-before-you-fly", locale)}
                   className="promo-cta-secondary"
                 >
                   {dict.common.installBeforeFly}
                 </Link>
                 <Link
-                  href="/help/hajj-umrah-phone-check"
+                  href={localizedPath("/help/hajj-umrah-phone-check", locale)}
                   className="promo-cta-secondary"
                 >
                   {dict.home.ctaPhoneCheck}
                 </Link>
                 <Link
-                  href="/newsletter/2026-12-umrah-season"
+                  href={localizedPath("/newsletter/2026-12-umrah-season", locale)}
                   className="promo-cta-secondary"
                 >
                   {dict.umrahPromo.umrahPrep}
                 </Link>
                 <Link
-                  href="/newsletter/2027-01-ramadan-special"
+                  href={localizedPath("/newsletter/2027-01-ramadan-special", locale)}
                   className="promo-cta-secondary"
                 >
                   {dict.umrahPromo.ramadanSpecial}
                 </Link>
                 <Link
-                  href="/newsletter/2027-04-hajj-special"
+                  href={localizedPath("/newsletter/2027-04-hajj-special", locale)}
                   className="promo-cta-secondary"
                 >
                   {dict.umrahPromo.hajjSpecial}
