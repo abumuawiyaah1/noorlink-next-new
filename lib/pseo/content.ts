@@ -223,7 +223,8 @@ export type PseoClusterLink = {
     | "umrahPrep"
     | "destinations"
     | "deviceCheck"
-    | "nycArrival";
+    | "nycArrival"
+    | "istanbulArrival";
 };
 
 /** Intent / help clusters that strengthen hubs without new country URLs. */
@@ -234,7 +235,7 @@ export function getPseoClusterLinks(
   const links: PseoClusterLink[] = [
     { href: "/help/before-you-fly", labelKey: "beforeYouFly" },
     { href: "/#device-checker", labelKey: "deviceCheck" },
-    { href: "/destinations", labelKey: "destinations" },
+    { href: "/esim", labelKey: "destinations" },
   ];
   if (
     region === "middle-east" ||
@@ -251,6 +252,12 @@ export function getPseoClusterLinks(
     links.splice(1, 0, {
       href: "/guides/nyc",
       labelKey: "nycArrival",
+    });
+  }
+  if (dest.slug === "turkey") {
+    links.splice(1, 0, {
+      href: "/guides/istanbul",
+      labelKey: "istanbulArrival",
     });
   }
   return links;

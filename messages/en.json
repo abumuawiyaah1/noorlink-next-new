@@ -2225,10 +2225,12 @@
     "clusters": {
       "beforeYouFly": "Before-you-fly checklist",
       "umrahPrep": "Umrah eSIM prep guide",
-      "destinations": "Browse all destinations",
+      "destinations": "Browse eSIM destination guides",
       "deviceCheck": "Free phone compatibility check",
-      "nycArrival": "NYC arrival guide (first 2 hours)"
+      "nycArrival": "NYC arrival guide (first 2 hours)",
+      "istanbulArrival": "Istanbul arrival guide (first 2 hours)"
     },
+
     "fromPriceCta": "{price} — choose your plan"
   }
 }
