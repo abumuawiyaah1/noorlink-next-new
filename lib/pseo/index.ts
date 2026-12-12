@@ -26,6 +26,8 @@ export {
   getHubNote,
   getHubUniqueWordCount,
   isPseoIndexable,
+  noteFieldSelfDuplicationRatio,
+  PSEO_BANNED_NOTE_PATTERNS,
   PSEO_QUALITY,
 } from "@/lib/pseo/quality";
 export {

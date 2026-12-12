@@ -361,7 +361,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
         intro:
           "Spain eSIM for travel keeps AVE tickets, metro maps, and city days online from Madrid to Barcelona and the coast—install before you fly, not at the airport kiosk.",
         roamingTip:
-          "Use eSIM data underground between metro stops when station Wi‑Fi drops.",
+          "Keep eSIM data on between metro stops; station Wi‑Fi drops quickly underground in Madrid and Barcelona.",
       },
       es: {
         countryName: "España",
@@ -734,7 +734,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Ireland",
         intro:
-          "Dublin arrivals and west-coast drives need maps and ride apps without EU roaming surprises from a home SIM.",
+          "Ireland eSIM for travel covers Dublin arrivals, Leap cards, and Wild Atlantic Way drives—so you are not stuck on home-SIM EU roaming when maps drop between Galway and the cliffs.",
         roamingTip:
           "Install before DUB. Switch to eSIM data after landing for Leap and Google Maps.",
       },
@@ -1317,7 +1317,7 @@ export const PSEO_DESTINATIONS: PseoDestination[] = [
       en: {
         countryName: "Poland",
         intro:
-          "Warsaw arrivals and Kraków city breaks need maps and ride apps without EU roaming surprises from a non‑EU home SIM.",
+          "Poland eSIM for travel keeps Jakdojade, PKP tickets, and maps ready from Warsaw Chopin to Kraków old town—without relying on a non‑EU home SIM for day-to-day data.",
         roamingTip:
           "Install before WAW or KRK. Enable eSIM data after landing for Jakdojade and navigation.",
       },
