@@ -33,7 +33,6 @@ export {
 export {
   buildPseoBreadcrumbJsonLd,
   buildPseoFaqJsonLd,
-  buildPseoOfferJsonLd,
 } from "@/lib/pseo/jsonld";
 
 const WAVE_ORDER: Record<PseoWave, number> = {

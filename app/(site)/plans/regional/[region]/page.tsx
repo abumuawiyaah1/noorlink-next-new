@@ -94,6 +94,13 @@ export default async function RegionalPlansPage({ params, searchParams }: PagePr
       "Unable to load plans. The service may be temporarily unavailable.";
   }
 
+  const livePrices =
+    initialData?.plans
+      ?.map((plan) => plan.price)
+      .filter((price): price is number => typeof price === "number" && price > 0) ??
+    [];
+  const fromPriceUsd = livePrices.length > 0 ? Math.min(...livePrices) : null;
+
   return (
     <>
       <JsonLd
@@ -103,6 +110,7 @@ export default async function RegionalPlansPage({ params, searchParams }: PagePr
             description: localizedProduct.heroTagline,
             path: plansPathForRegion(product.routeSlug),
             image: countryImage,
+            priceUsd: fromPriceUsd,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
