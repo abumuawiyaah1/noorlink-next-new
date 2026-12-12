@@ -1,5 +1,6 @@
 import { DeviceChecker } from "@/components/landing/DeviceChecker";
 import { HomeEsimGuides } from "@/components/landing/HomeEsimGuides";
+import { HolidayUsaPromo } from "@/components/landing/HolidayUsaPromo";
 import { HomeFooter } from "@/components/landing/HomeFooter";
 import { HomeHero } from "@/components/landing/HomeHero";
 import { HomeNewsletter } from "@/components/landing/HomeNewsletter";
@@ -27,6 +28,7 @@ export function HomePage() {
       <HowItWorks />
       <Testimonials />
       <DeviceChecker />
+      <HolidayUsaPromo />
       <UmrahPromo />
       <WhyNoorLink />
       <RegionalPlansPromo />

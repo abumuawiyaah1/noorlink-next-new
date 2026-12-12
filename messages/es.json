@@ -334,8 +334,8 @@
   },
   "umrahPromo": {
     "seasonKicker": "Temporada de Umrah · invierno–primavera",
-    "title": "Conectividad para la temporada de Umrah — lista antes de volar",
-    "body": "Planes dedicados para Meca y Medina con hotspot incluido. Instálala en casa para que mapas, mensajes familiares y coordinación del grupo funcionen al llegar — no en el mostrador del aeropuerto.",
+    "title": "Conectividad para Umrah — instálala antes de volar",
+    "body": "Planes dedicados para Meca y Medina con hotspot para coordinar a la familia. Instálala en casa para que mapas y mensajes funcionen al salir del Wi‑Fi de Yeda o Medina — no en el mostrador del aeropuerto.",
     "ctaPlans": "Ver planes de Hajj y Umrah",
     "promoCodeLabel": "Código de temporada",
     "promoCode": "INSIDER-UMRAH27",
@@ -347,6 +347,21 @@
     "sectionAria": "Planes y promociones de temporada Umrah",
     "imageAria": "Viaje de peregrinación"
   },
+  "holidayUsaPromo": {
+    "seasonKicker": "Viaje de fiestas · llegada a EE. UU.",
+    "title": "¿Visitas EE. UU. en las fiestas?",
+    "body": "Para viajeros de Europa, Oriente Medio y el Reino Unido: decide entrada, salida del aeropuerto y datos del teléfono antes de volar. Los planes eSIM de EE. UU. mantienen mapas y rideshare cuando termina el Wi‑Fi del aeropuerto.",
+    "ctaPlans": "Ver planes eSIM de EE. UU.",
+    "promoCodeLabel": "Código de fiestas",
+    "promoCode": "INSIDER-DEC26",
+    "promoDetail": "10% de descuento hasta el 31 de dic de 2026. Aplica el código al pagar.",
+    "nycGuide": "Guía de llegada a NYC",
+    "usaGuide": "Guía eSIM EE. UU.",
+    "specialsNote": "Empieza con la guía de llegada a NYC si aterrizas en JFK/EWR — luego abre planes de EE. UU. e instala antes de volar.",
+    "sectionAria": "Planes y promociones de viaje inbound a EE. UU. en fiestas",
+    "imageAria": "Viaje a Estados Unidos"
+  },
+
   "regional": {
     "title": "Una eSIM para toda la región",
     "lede": "Toca una región en el mapa — o elige una tarjeta abajo. Instala una vez y viaja conectado en todos los países cubiertos.",

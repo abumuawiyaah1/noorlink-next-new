@@ -249,8 +249,9 @@
         .steps-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--primary); margin-bottom: 10px; }
         .steps-header p { color: var(--text-muted); max-width: 32rem; margin: 0 auto; }
 
-        /* --- HAJJ / UMRAH PROMO --- */
-        .umrah-promo-section {
+        /* --- HAJJ / UMRAH + US HOLIDAY PROMOS --- */
+        .umrah-promo-section,
+        .holiday-usa-promo-section {
             background: #fff;
             padding: 8px 0 24px;
         }
@@ -266,6 +267,8 @@
         }
         .umrah-promo-section::before,
         .umrah-promo-section::after,
+        .holiday-usa-promo-section::before,
+        .holiday-usa-promo-section::after,
         .ramadan-promo::before {
             content: none !important;
             display: none !important;
@@ -283,6 +286,14 @@
         @media (min-width: 900px) {
             .promo-feature-img {
                 background-image: url('/images/ramadan-feature.webp');
+            }
+        }
+        .promo-feature-img--usa {
+            background-image: url('/images/destinations/usa-sm.webp');
+        }
+        @media (min-width: 900px) {
+            .promo-feature-img--usa {
+                background-image: url('/images/destinations/usa.webp');
             }
         }
         .promo-kicker {
