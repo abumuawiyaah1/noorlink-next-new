@@ -11,6 +11,7 @@ import { OrderUsageSummary } from "@/components/orders/OrderUsageSummary";
 import { EsimInstallPanel } from "@/components/orders/EsimInstallPanel";
 import { LandingReadyChecklist } from "@/components/orders/LandingReadyChecklist";
 import { rememberEmail, rememberOrderId, resolveCustomerStatus } from "@/lib/my-esims";
+import { PurchaseBeacon } from "@/components/analytics/PurchaseBeacon";
 import { GiftEsimCard } from "@/components/success/GiftEsimCard";
 import { ReferAFriendCard } from "@/components/success/ReferAFriendCard";
 import { ReviewRequestCard } from "@/components/review/ReviewRequestCard";
@@ -199,8 +200,30 @@ function SuccessContent() {
     ? t(dict, "successPage.emailSuffix", { email })
     : "";
 
+  const purchaseValue =
+    order?.price != null
+      ? order.price
+      : Number.parseFloat(priceParam ?? "");
+  const purchaseTransactionId =
+    order?.orderNumber?.trim() ||
+    orderIdParam?.trim() ||
+    paymentIntentId?.trim() ||
+    sessionId?.trim() ||
+    null;
+
   return (
     <>
+      <PurchaseBeacon
+        transactionId={purchaseTransactionId}
+        value={
+          Number.isFinite(purchaseValue) && purchaseValue > 0
+            ? purchaseValue
+            : null
+        }
+        currency={order?.currency ?? "USD"}
+        itemId={order?.packageId}
+        itemName={plan}
+      />
       <SiteHeader />
       <Breadcrumbs
         items={[

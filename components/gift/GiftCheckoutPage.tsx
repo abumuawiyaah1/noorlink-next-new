@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useMemo, useState } from "react";
+import { BeginCheckoutBeacon } from "@/components/analytics/BeginCheckoutBeacon";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -124,6 +125,13 @@ function GiftCheckoutContent() {
 
   return (
     <>
+      <BeginCheckoutBeacon
+        enabled={Boolean(packageId) && price > 0}
+        value={price}
+        currency="USD"
+        itemId={packageId}
+        itemName={plan}
+      />
       <SiteHeader />
       <Breadcrumbs
         items={[

@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
 import { CookieYesBannerFix } from "@/components/ui/CookieYesBannerFix";
+import { GoogleTag } from "@/components/analytics/GoogleTag";
 import { MarketingAttributionCapture } from "@/components/analytics/MarketingAttributionCapture";
 import { GlobalBackButton } from "@/components/ui/GlobalBackButton";
 import { WhatsAppFab } from "@/components/ui/WhatsAppFab";
@@ -81,6 +82,7 @@ export default async function RootLayout({
         <LocaleProvider initialLocale={locale}>
           <CurrencyProvider initialCurrency={currency}>
             <SiteJsonLd />
+            <GoogleTag />
             <MarketingAttributionCapture />
             {children}
             <GlobalBackButton />
