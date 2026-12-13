@@ -33,13 +33,11 @@ Location targeting is **where the searcher is sitting**, not the trip destinatio
 
 | Campaign | Show ads to people in | Do not target | Example queries |
 | --- | --- | --- | --- |
-| Umrah | Western buyers only: United States, United Kingdom, Canada, Australia, France. Optional city focus: NY/NJ, Detroit/Dearborn, Chicago, LA, Houston; London, Birmingham, Manchester, Bradford, Leicester; Toronto, Montreal; Sydney, Melbourne; Paris | Germany, Netherlands, UAE. Do not add Indonesia, Malaysia, Pakistan, Bangladesh, Egypt, Morocco, Nigeria, Turkey, Qatar, Kuwait, or Saudi Arabia | umrah esim, hajj esim, saudi arabia esim |
-| USA / NYC holiday | United Kingdom, Germany, France, Italy, Spain, Netherlands, UAE, Saudi Arabia, Qatar, Kuwait | United States (New Yorkers are not inbound visitors) | nyc esim, usa esim, esim jfk, new york travel esim |
-| Turkey | United States, United Kingdom, Germany, UAE, Saudi Arabia | Turkey (same reason) | turkey esim, istanbul esim |
+| Umrah | **Wave 1:** United Kingdom, United States, Canada (Muslim-dense metros). Research: `content/ads/geo-targeting.md` | Germany, Netherlands, UAE, Saudi Arabia, and Muslim-majority origin countries | umrah esim, hajj esim, saudi arabia esim |
+| USA / NYC holiday | **Wave 1:** United Kingdom, Canada, France | United States | nyc esim, usa esim, esim jfk, new york travel esim |
+| Turkey | **Wave 1:** United Kingdom, United States | Turkey | turkey esim, istanbul esim |
 
-Language: English on all three. Optional Arabic ad group later for Umrah in Western metros if you add budget.
-
-Umrah geos are **Western regions** (Muslim diaspora who pay by card and buy travel eSIMs), not Muslim-majority countries. Presence: US, UK, CA, AU, France — optionally the metros above. Drop Germany, the Netherlands, and the UAE. Do not target Indonesia, Pakistan, Bangladesh, Egypt, and similar home markets.
+Language: English on all three. Wave 1 geos (highest expected return on $10/day) are in `content/ads/geo-targeting.md`: UK + US + Canada for Umrah; UK + Canada + France for NYC; UK + US for Turkey.
 
 Social Hub Meta/LinkedIn drafts are separate: those are seen in feeds only after you paste/schedule them — not when you Enable Search.
 
