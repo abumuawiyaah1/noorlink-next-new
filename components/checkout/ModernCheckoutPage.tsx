@@ -124,7 +124,7 @@ export function ModernCheckoutPage() {
   const effectiveDiscount = appliedPromo ? discountAmount : affiliateDiscountEstimate;
 
   const finalPrice = useMemo(
-    () => Math.max(0.01, price - effectiveDiscount),
+    () => Math.max(0, price - effectiveDiscount),
     [price, effectiveDiscount],
   );
   const formattedTotal = useMemo(
