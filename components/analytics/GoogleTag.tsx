@@ -61,6 +61,7 @@ gtag('consent','default',{
   security_storage:'granted',
   wait_for_update:2000
 });
+gtag('js', new Date());
 `,
         }}
       />

@@ -37,20 +37,19 @@ declare global {
 
 function gtag(...args: unknown[]) {
   if (typeof window === "undefined") return;
-  if (typeof window.gtag === "function") {
-    window.gtag(...args);
-    return;
-  }
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(args);
+  ensureDataLayer();
+  // Always go through window.gtag so gtag.js can process the queue.
+  window.gtag!(...args);
 }
 
 export function ensureDataLayer(): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
-    window.gtag = function gtagStub(...args: unknown[]) {
-      window.dataLayer!.push(args);
+    // Match Google's snippet: push Arguments, not a JS Array.
+    window.gtag = function gtagStub() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
     };
   }
 }
@@ -120,6 +119,8 @@ function readCookieYesCategories(): CookieYesCategories | null {
   return parseCookieYesCookie();
 }
 
+let googleTagsConfigured = false;
+
 export function syncConsentFromCookieYes(
   categories?: CookieYesCategories | null,
 ): void {
@@ -137,6 +138,11 @@ export function syncConsentFromCookieYes(
     analytics_storage: analytics,
   });
   debug("google-tag", "consent update", { ads, analytics });
+
+  // Re-config after ads consent so conversion transport starts under granted mode.
+  if (ads === "granted" && googleTagsConfigured) {
+    configGoogleTags({ force: true });
+  }
 }
 
 /** True when CookieYes has granted advertisement (ad_storage). */
@@ -169,6 +175,7 @@ export function whenAdsConsentGranted(fn: () => void): () => void {
     done = true;
     cleanup();
     syncConsentFromCookieYes();
+    configGoogleTags({ force: true });
     fn();
   };
 
@@ -194,12 +201,17 @@ export function whenAdsConsentGranted(fn: () => void): () => void {
   return cleanup;
 }
 
-export function configGoogleTags(): void {
+export function configGoogleTags(options?: { force?: boolean }): void {
   if (!googleTagConfigured()) return;
   ensureDataLayer();
+  if (googleTagsConfigured && !options?.force) return;
+
+  // Required by Google's install snippet — initializes the js timestamp.
+  gtag("js", new Date());
   for (const id of googleTagIds()) {
     gtag("config", id, { send_page_view: true });
   }
+  googleTagsConfigured = true;
   debug("google-tag", "config", googleTagIds());
 }
 
