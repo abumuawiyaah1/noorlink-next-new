@@ -13,7 +13,7 @@ import { formatCountryLabel } from "@/lib/country-slugs";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/path";
 import { useLocaleState } from "@/lib/i18n/use-locale";
-import { isSafeStripeCheckoutUrl } from "@/lib/safe-url";
+import { isSafeCheckoutRedirectUrl } from "@/lib/safe-url";
 
 const EMAIL_STORAGE_KEY = "nl_checkout_email";
 const MESSAGE_MAX = 280;
@@ -111,7 +111,7 @@ function GiftCheckoutContent() {
         setSubmitting(false);
         return;
       }
-      if (!isSafeStripeCheckoutUrl(result.checkoutUrl)) {
+      if (!isSafeCheckoutRedirectUrl(result.checkoutUrl)) {
         setError(g.errInvalidRedirect);
         setSubmitting(false);
         return;

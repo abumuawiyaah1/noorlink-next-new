@@ -18,7 +18,7 @@ import { createCheckoutSession } from "@/lib/checkout-api";
 import { resolveCheckoutFlag } from "@/lib/country-flags";
 import { formatCountryLabel } from "@/lib/country-slugs";
 import { validatePromoCode } from "@/lib/promo-api";
-import { isSafeStripeCheckoutUrl } from "@/lib/safe-url";
+import { isSafeCheckoutRedirectUrl } from "@/lib/safe-url";
 import {
   clearRememberedPromo,
   rememberPromo,
@@ -284,7 +284,7 @@ export function ModernCheckoutPage() {
         return;
       }
 
-      if (!isSafeStripeCheckoutUrl(result.checkoutUrl)) {
+      if (!isSafeCheckoutRedirectUrl(result.checkoutUrl)) {
         setError(c.invalidRedirect);
         setSubmitting(false);
         return;

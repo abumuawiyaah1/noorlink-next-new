@@ -25,7 +25,10 @@ export function PurchaseBeacon({
   useEffect(() => {
     const id = transactionId?.trim();
     if (!id) return;
-    if (!(typeof value === "number" && value > 0)) return;
+    // Allow $0 (100% promo / complimentary QA) so Ads Purchase still fires.
+    if (!(typeof value === "number" && Number.isFinite(value) && value >= 0)) {
+      return;
+    }
 
     trackPurchase({
       transactionId: id,
