@@ -30,6 +30,7 @@ import {
   resolveRef,
 } from "@/lib/affiliate-link";
 import { resolveAffiliate, type ResolvedAffiliate } from "@/lib/affiliate-api";
+import { BeginCheckoutBeacon } from "@/components/analytics/BeginCheckoutBeacon";
 import { ExpressCheckoutWallets } from "@/components/checkout/ExpressCheckoutWallets";
 import { PayPalCheckoutButton } from "@/components/checkout/PayPalCheckoutButton";
 import { getDictionary, t } from "@/lib/i18n/dictionaries";
@@ -38,6 +39,7 @@ import { formatMoneyLabel } from "@/lib/currency/format";
 import { paypalChargesInLocal } from "@/lib/currency/paypal";
 import { useCurrency } from "@/lib/currency/use-currency";
 import { useLocaleState } from "@/lib/i18n/use-locale";
+import { trackBeginCheckout } from "@/lib/google-tag";
 
 const EMAIL_STORAGE_KEY = "nl_checkout_email";
 const PHONE_MQ = "(max-width: 768px)";
@@ -238,6 +240,17 @@ export function ModernCheckoutPage() {
     }
 
     setSubmitting(true);
+    trackBeginCheckout({
+      value: Math.max(0, price - discountAmount),
+      currency,
+      items: [
+        {
+          item_id: packageId || undefined,
+          item_name: plan || undefined,
+          price: Math.max(0, price - discountAmount),
+        },
+      ],
+    });
 
     try {
       if (trimmedEmail) {
@@ -284,10 +297,21 @@ export function ModernCheckoutPage() {
     }
   }
 
+  const checkoutBeacon = (
+    <BeginCheckoutBeacon
+      enabled={Boolean(packageId) && price > 0}
+      value={Math.max(0, price - discountAmount)}
+      currency={currency}
+      itemId={packageId}
+      itemName={plan}
+    />
+  );
+
   // Wait until viewport is known so we don't mount PayPal on desktop tree then remount on phone.
   if (isPhone === null) {
     return (
       <div className="nl-checkout">
+        {checkoutBeacon}
         <a href="#main-content" className="skip-link">
           {c.skipLink}
         </a>
@@ -304,6 +328,7 @@ export function ModernCheckoutPage() {
   if (useFastCheckout) {
     return (
       <div className="nl-checkout nl-checkout--fast">
+        {checkoutBeacon}
         <a href="#main-content" className="skip-link">
           {c.skipLink}
         </a>
@@ -489,6 +514,7 @@ export function ModernCheckoutPage() {
 
   return (
     <div className="nl-checkout">
+      {checkoutBeacon}
       <a href="#main-content" className="skip-link">
         {c.skipLink}
       </a>
