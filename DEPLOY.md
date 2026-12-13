@@ -21,6 +21,7 @@ Browser calls are **same-origin** (`/api/...`) and proxied by `app/api/[[...path
 | `BACKEND_API_URL` | Worker/proxy → Railway | `https://api.noorlink.co` |
 | `NEXT_PUBLIC_TAWK_PROPERTY_ID` | Tawk.to property ID (optional live chat) | _(empty until configured)_ |
 | `NEXT_PUBLIC_TAWK_WIDGET_ID` | Tawk.to widget ID (optional live chat) | _(empty until configured)_ |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 Measurement ID (conversion events) | `G-420F82BF4J` |
 
 Set in:
 
