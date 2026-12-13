@@ -33,11 +33,13 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn-cookieyes.com data:",
       // CookieYes banner styles load from their CDN
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn-cookieyes.com",
-      // Stripe + CookieYes + PayPal + Google tag (Ads AW- / GA4)
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://embed.tawk.to https://cdn-cookieyes.com https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net",
-      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://embed.tawk.to https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com https://www.googletagmanager.com https://td.doubleclick.net",
+      // Stripe + CookieYes + PayPal + Google tag (Ads AW-18632060503 / GA4 G-420F82BF4J)
+      // Include both www and apex hosts — CSP does not treat them as equivalent.
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://embed.tawk.to https://cdn-cookieyes.com https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com https://www.googletagmanager.com https://googletagmanager.com https://www.googleadservices.com https://googleadservices.com https://www.google.com https://google.com https://googleads.g.doubleclick.net",
+      // img-src already allows all https: (covers google-analytics / googletagmanager / google / doubleclick pixels)
+      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://embed.tawk.to https://www.paypal.com https://www.sandbox.paypal.com https://www.paypalobjects.com https://www.googletagmanager.com https://googletagmanager.com https://td.doubleclick.net",
       // CookieYes + PayPal + Google Analytics / Ads ping endpoints
-      "connect-src 'self' https://api.noorlink.co http://127.0.0.1:8000 http://localhost:8000 https://api.stripe.com https://*.tawk.to wss://*.tawk.to https://cdn-cookieyes.com https://*.cookieyes.com https://www.paypal.com https://www.sandbox.paypal.com https://*.paypal.com https://*.paypalobjects.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com",
+      "connect-src 'self' https://api.noorlink.co http://127.0.0.1:8000 http://localhost:8000 https://api.stripe.com https://*.tawk.to wss://*.tawk.to https://cdn-cookieyes.com https://*.cookieyes.com https://www.paypal.com https://www.sandbox.paypal.com https://*.paypal.com https://*.paypalobjects.com https://www.googletagmanager.com https://googletagmanager.com https://www.google-analytics.com https://google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://google.com https://www.googleadservices.com https://googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://stats.g.doubleclick.net",
     ].join("; "),
   },
 ];
