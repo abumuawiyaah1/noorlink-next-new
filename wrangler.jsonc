@@ -32,7 +32,9 @@
 	"vars": {
 		// Browser uses same-origin /api proxy (see .env.production NEXT_PUBLIC_API_URL=)
 		"BACKEND_API_URL": "https://api.noorlink.co",
-		"NEXT_PUBLIC_TRUSTPILOT_REVIEW_URL": "https://www.trustpilot.com/evaluate/noorlink.co"
+		"NEXT_PUBLIC_TRUSTPILOT_REVIEW_URL": "https://www.trustpilot.com/evaluate/noorlink.co",
+		// GA4 Measurement ID (build also reads .env.production)
+		"NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-420F82BF4J"
 	},
 	// Custom domains (noorlink.co, www) are attached in the Worker dashboard.
 	// Keep routes out of wrangler.jsonc so GitHub Actions only needs
