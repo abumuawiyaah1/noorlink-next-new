@@ -65,7 +65,9 @@ export function applyConsentDefaults(): void {
     analytics_storage: "denied",
     functionality_storage: "granted",
     security_storage: "granted",
-    wait_for_update: 500,
+    // CookieYes often resolves after first paint; give it time before gtag
+    // drops conversion hits queued under denied consent.
+    wait_for_update: 2000,
   });
 }
 
@@ -78,6 +80,32 @@ type CookieYesCategories = {
   [key: string]: boolean | undefined;
 };
 
+function parseCookieYesCookie(): CookieYesCategories | null {
+  if (typeof document === "undefined") return null;
+  try {
+    const raw = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith("cookieyes-consent="));
+    if (!raw) return null;
+    const value = decodeURIComponent(raw.slice("cookieyes-consent=".length));
+    const parts = Object.fromEntries(
+      value.split(",").map((piece) => {
+        const [k, v] = piece.split(":");
+        return [k, v];
+      }),
+    );
+    return {
+      advertisement: parts.advertisement === "yes",
+      analytics: parts.analytics === "yes",
+      functional: parts.functional === "yes",
+      necessary: parts.necessary === "yes",
+      performance: parts.performance === "yes",
+    };
+  } catch {
+    return null;
+  }
+}
+
 function readCookieYesCategories(): CookieYesCategories | null {
   if (typeof window === "undefined") return null;
   const w = window as Window & {
@@ -89,7 +117,7 @@ function readCookieYesCategories(): CookieYesCategories | null {
   } catch {
     /* ignore */
   }
-  return null;
+  return parseCookieYesCookie();
 }
 
 export function syncConsentFromCookieYes(
@@ -109,6 +137,61 @@ export function syncConsentFromCookieYes(
     analytics_storage: analytics,
   });
   debug("google-tag", "consent update", { ads, analytics });
+}
+
+/** True when CookieYes has granted advertisement (ad_storage). */
+export function isAdsConsentGranted(): boolean {
+  const cats = readCookieYesCategories();
+  return Boolean(cats?.advertisement);
+}
+
+/**
+ * Run `fn` only after ad consent is granted. Syncs Consent Mode first so
+ * conversion hits are not queued while ad_storage is still denied.
+ */
+export function whenAdsConsentGranted(fn: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+
+  let done = false;
+  let interval = 0;
+  let timeout = 0;
+
+  const cleanup = () => {
+    document.removeEventListener("cookieyes_consent_update", onConsent);
+    document.removeEventListener("cookieyes_banner_load", onConsent);
+    window.clearInterval(interval);
+    window.clearTimeout(timeout);
+  };
+
+  const run = () => {
+    if (done) return;
+    if (!isAdsConsentGranted()) return;
+    done = true;
+    cleanup();
+    syncConsentFromCookieYes();
+    fn();
+  };
+
+  const onConsent = (event: Event) => {
+    const detail = (event as CustomEvent<{ categories?: CookieYesCategories }>)
+      .detail;
+    syncConsentFromCookieYes(detail?.categories ?? null);
+    run();
+  };
+
+  // Prefer CookieYes events; also poll cookie briefly (API can lag).
+  document.addEventListener("cookieyes_consent_update", onConsent);
+  document.addEventListener("cookieyes_banner_load", onConsent);
+  interval = window.setInterval(run, 250);
+  timeout = window.setTimeout(() => {
+    window.clearInterval(interval);
+  }, 10000);
+
+  // Already consented (returning visitor) — fire after sync.
+  syncConsentFromCookieYes();
+  run();
+
+  return cleanup;
 }
 
 export function configGoogleTags(): void {
@@ -138,6 +221,7 @@ export type BeginCheckoutParams = {
 };
 
 const BEGIN_CHECKOUT_DEDUP_KEY = "nl_gtag_begin_checkout";
+const BEGIN_CHECKOUT_PENDING_KEY = "nl_gtag_begin_checkout_pending";
 
 /** Fire once per checkout page session when a plan is present. */
 export function trackBeginCheckout(params: BeginCheckoutParams = {}): void {
@@ -146,24 +230,35 @@ export function trackBeginCheckout(params: BeginCheckoutParams = {}): void {
 
   try {
     if (sessionStorage.getItem(BEGIN_CHECKOUT_DEDUP_KEY) === "1") return;
-    sessionStorage.setItem(BEGIN_CHECKOUT_DEDUP_KEY, "1");
+    if (sessionStorage.getItem(BEGIN_CHECKOUT_PENDING_KEY) === "1") return;
+    sessionStorage.setItem(BEGIN_CHECKOUT_PENDING_KEY, "1");
   } catch {
     /* private mode — still fire */
   }
 
-  ensureDataLayer();
-  const payload = {
-    currency: (params.currency || "USD").toUpperCase(),
-    value: typeof params.value === "number" ? params.value : undefined,
-    items: params.items,
-  };
+  whenAdsConsentGranted(() => {
+    try {
+      if (sessionStorage.getItem(BEGIN_CHECKOUT_DEDUP_KEY) === "1") return;
+      sessionStorage.setItem(BEGIN_CHECKOUT_DEDUP_KEY, "1");
+      sessionStorage.removeItem(BEGIN_CHECKOUT_PENDING_KEY);
+    } catch {
+      /* ignore */
+    }
 
-  gtag("event", "begin_checkout", payload);
-  sendAdsConversion(ADS_BEGIN_CHECKOUT_LABEL, {
-    value: payload.value,
-    currency: payload.currency,
+    ensureDataLayer();
+    const payload = {
+      currency: (params.currency || "USD").toUpperCase(),
+      value: typeof params.value === "number" ? params.value : undefined,
+      items: params.items,
+    };
+
+    gtag("event", "begin_checkout", payload);
+    sendAdsConversion(ADS_BEGIN_CHECKOUT_LABEL, {
+      value: payload.value,
+      currency: payload.currency,
+    });
+    debug("google-tag", "begin_checkout", payload);
   });
-  debug("google-tag", "begin_checkout", payload);
 }
 
 export type PurchaseParams = {
@@ -182,28 +277,40 @@ export function trackPurchase(params: PurchaseParams): void {
   if (!transactionId) return;
 
   const dedupeKey = `nl_gtag_purchase_${transactionId}`;
+  const pendingKey = `${dedupeKey}_pending`;
   try {
     if (sessionStorage.getItem(dedupeKey) === "1") return;
-    sessionStorage.setItem(dedupeKey, "1");
+    if (sessionStorage.getItem(pendingKey) === "1") return;
+    sessionStorage.setItem(pendingKey, "1");
   } catch {
     /* private mode — still fire */
   }
 
-  ensureDataLayer();
-  const currency = (params.currency || "USD").toUpperCase();
-  const value = Number.isFinite(params.value) ? params.value : 0;
-  const payload = {
-    transaction_id: transactionId,
-    value,
-    currency,
-    items: params.items,
-  };
+  whenAdsConsentGranted(() => {
+    try {
+      if (sessionStorage.getItem(dedupeKey) === "1") return;
+      sessionStorage.setItem(dedupeKey, "1");
+      sessionStorage.removeItem(pendingKey);
+    } catch {
+      /* ignore */
+    }
 
-  gtag("event", "purchase", payload);
-  sendAdsConversion(ADS_PURCHASE_LABEL, {
-    value,
-    currency,
-    transaction_id: transactionId,
+    ensureDataLayer();
+    const currency = (params.currency || "USD").toUpperCase();
+    const value = Number.isFinite(params.value) ? params.value : 0;
+    const payload = {
+      transaction_id: transactionId,
+      value,
+      currency,
+      items: params.items,
+    };
+
+    gtag("event", "purchase", payload);
+    sendAdsConversion(ADS_PURCHASE_LABEL, {
+      value,
+      currency,
+      transaction_id: transactionId,
+    });
+    debug("google-tag", "purchase", payload);
   });
-  debug("google-tag", "purchase", payload);
 }
