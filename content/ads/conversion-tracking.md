@@ -1,7 +1,7 @@
 # Google Ads conversion tracking (NoorLink)
 
-**Status:** GA4 + Ads Goals created. Site env wired. **Campaigns must stay PAUSED** until Tag Assistant passes.  
-**Spend:** Do not enable Search until Purchase fires on a real paid order.
+**Status:** GA4 + Ads Goals created. Site env wired. **Tag Assistant Purchase verified** (12 Dec 2026 evening, America/Los_Angeles). Search $10/day may be enabled in Ads.  
+**Spend:** Enable the three Search campaigns below. Do not raise daily budget past $10 until the first week is stable.
 
 ## Google Ads account
 
@@ -9,10 +9,10 @@
 | --- | --- |
 | Account | `700-882-9846` |
 | Conversion ID | `AW-18632060503` |
-| Campaign status | **Paused** (Search $10/day — do not enable until Purchase verifies) |
-| Spend at setup | $0.00 |
+| Campaign status | Ready to enable (Search $10/day, three campaigns) |
+| Spend at setup | $0.00 until you click Enable |
 
-## Search $10/day split (keep paused)
+## Search $10/day split
 
 Three campaigns, not one. **NYC holiday inbound** is the near-term US door (JFK / EWR / LGA, now through ~5 Jan). **Umrah** stays the year-round core after the holiday window.
 
@@ -21,7 +21,9 @@ Three campaigns, not one. **NYC holiday inbound** is the near-term US door (JFK 
 | **Now → 5 Jan 2027** (holiday inbound) | $5 | **$3.50** (NYC keywords + `/guides/nyc` sitelink) | $1.50 |
 | **From 6 Jan 2027** | $6 | $1.50 (USA travel, NYC still the sitelink) | $2.50 |
 
-USA ad group should lead with New York holiday arrival language (maps/rideshare after immigration), not generic “USA eSIM”. Final URL stays `/plans/usa?promo=INSIDER-DEC26` so checkout gets the holiday code. Do not unpause until Tag Assistant Purchase is verified.
+USA ad group should lead with New York holiday arrival language (maps/rideshare after immigration), not generic “USA eSIM”. Final URL stays `/plans/usa?promo=INSIDER-DEC26` so checkout gets the holiday code.
+
+**Enable in Google Ads (account `700-882-9846`):** three Search campaigns, not one. Umrah $5 / USA–NYC $3.50 / Turkey $1.50 through 5 Jan 2027. Confirm Access wholesale wallet can cover a few Saudi 10–50GB orders before traffic starts (auto-refill on Access, not Zesimo).
 
 ## Conversion actions (Goals)
 
@@ -54,9 +56,9 @@ NEXT_PUBLIC_GOOGLE_ADS_BEGIN_CHECKOUT_LABEL=d8ILCP3BrMsdENfcurRF
 - `begin_checkout`: `/checkout` + gift checkout beacons
 - `purchase`: `/success` with `transaction_id`, `value`, `currency`
 
-## Verify before launch
+## Launch checklist
 
-1. Deploy this env → Tag Assistant on `/checkout` and `/success`  
-2. Confirm `begin_checkout` + Ads conversion hits; confirm `purchase` with value on success  
+1. **Done:** Tag Assistant Purchase with value on `/success` (12 Dec 2026)  
+2. Star `begin_checkout` as a GA4 key event if it has fired  
 3. Check Billing → Promotions for the $500 offer  
-4. Keep Search **Paused** until Purchase is verified in Ads Goals
+4. Enable the three Search campaigns at the split above (do not combine into one $10 campaign)
