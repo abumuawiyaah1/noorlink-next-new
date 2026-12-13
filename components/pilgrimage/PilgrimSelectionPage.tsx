@@ -24,6 +24,8 @@ import {
   type PilgrimTierOffer,
   type UmrahUnlimitedDays,
   availableUmrahUnlimitedDays,
+  connectedDataGbOptions,
+  isLiveCheckoutPlan,
   resolveConnectedPilgrimPlan,
   resolvePilgrimPlanCopy,
   resolvePilgrimTiers,
@@ -243,12 +245,16 @@ function TierCard({
       {isConnected && (
         <div className="pilgrim-data-picker" role="group" aria-label={dict.pilgrimagePage.dataAllowance}>
           <span className="pilgrim-data-picker__label">{dict.pilgrimagePage.dataAllowance}</span>
-          <div className="pilgrim-data-picker__options">
-            {([10, 20] as const).map((gb) => {
+          <div
+            className={`pilgrim-data-picker__options${connectedDataGbOptions(tier).length > 2 ? " pilgrim-data-picker__options--triple" : ""}`}
+          >
+            {connectedDataGbOptions(tier).map((gb) => {
               const variant =
-                gb === 10
-                  ? tier.connectedVariants!.gb10
-                  : tier.connectedVariants!.gb20;
+                gb === 50
+                  ? tier.connectedVariants!.gb50 ?? tier.connectedVariants!.gb20
+                  : gb === 20
+                    ? tier.connectedVariants!.gb20
+                    : tier.connectedVariants!.gb10;
               const active = connectedDataGb === gb;
               return (
                 <button
@@ -360,8 +366,12 @@ export function PilgrimSelectionPage({
   );
   const [loading, setLoading] = useState(!initialData && !initialError);
   const [error, setError] = useState<string | null>(initialError);
-  const [purchaseFocus, setPurchaseFocus] = useState<PurchaseFocus | null>(null);
-  const [selectedTier, setSelectedTier] = useState<PilgrimTierKey | null>(null);
+  const [purchaseFocus, setPurchaseFocus] = useState<PurchaseFocus | null>(
+    "saudi",
+  );
+  const [selectedTier, setSelectedTier] = useState<PilgrimTierKey | null>(
+    "connected",
+  );
   const [connectedDataGb, setConnectedDataGb] = useState<ConnectedPilgrimDataGb>(10);
   const [umrahUnlimitedDays, setUmrahUnlimitedDays] =
     useState<UmrahUnlimitedDays>(10);
@@ -540,8 +550,10 @@ export function PilgrimSelectionPage({
     }
   }
 
+  const checkoutReady = isLiveCheckoutPlan(activePlan);
+
   const checkoutHref = useMemo(() => {
-    if (!activePlan) return "#";
+    if (!activePlan || !isLiveCheckoutPlan(activePlan)) return "#";
     if (purchaseFocus === "route") {
       const { gb, days } = routePlanNameParts(activePlan);
       return buildCheckoutHref(activePlan, activePlan.price, promo, refCode, {
@@ -564,7 +576,11 @@ export function PilgrimSelectionPage({
   const cheapest = useMemo(() => {
     const prices = tiers.flatMap((tier) => {
       if (tier.key === "connected" && tier.connectedVariants) {
-        return [tier.connectedVariants.gb10.price, tier.connectedVariants.gb20.price];
+        return [
+          tier.connectedVariants.gb10.price,
+          tier.connectedVariants.gb20.price,
+          ...(tier.connectedVariants.gb50 ? [tier.connectedVariants.gb50.price] : []),
+        ];
       }
       if (tier.key === "unlimited" && tier.unlimitedVariants) {
         const { d1, d3, d5, d7, d10, d14, d15, d30 } = tier.unlimitedVariants;
@@ -666,6 +682,11 @@ export function PilgrimSelectionPage({
 
               <h2 className="plans-picker__title">{pil.pickerTitle}</h2>
               <p className="plans-picker__hint">{pil.pickerHint}</p>
+              {promo ? (
+                <p className="pilgrim-ads-promo" role="status">
+                  {t(dict, "pilgrimagePage.adsPromoBanner", { code: promo })}
+                </p>
+              ) : null}
             </>
           )}
 
@@ -897,6 +918,7 @@ export function PilgrimSelectionPage({
               <a
                 href={checkoutHref}
                 className="pilgrim-desktop-cta__button"
+                aria-disabled={!checkoutReady}
               >
                 {pil.continueCheckout}
               </a>
@@ -983,6 +1005,7 @@ export function PilgrimSelectionPage({
             <a
               href={checkoutHref}
               className="pilgrim-sticky-cta__button"
+              aria-disabled={!checkoutReady}
             >
               {dict.common.continue}
             </a>

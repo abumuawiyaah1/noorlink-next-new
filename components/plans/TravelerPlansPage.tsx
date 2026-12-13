@@ -388,8 +388,15 @@ export function TravelerPlansPage({
       return;
     }
     const remembered = getRememberedPromo();
-    if (remembered) setPromo(remembered);
-  }, [initialPromo]);
+    if (remembered) {
+      setPromo(remembered);
+      return;
+    }
+    if (countryId === "usa") {
+      rememberPromo("INSIDER-DEC26");
+      setPromo("INSIDER-DEC26");
+    }
+  }, [initialPromo, countryId]);
 
   useEffect(() => {
     const fromProp = normalizeRefCode(initialRef);
@@ -673,6 +680,19 @@ export function TravelerPlansPage({
               <strong>{t(dict, "plansPage.checkout")}</strong>{" "}
               {t(dict, "plansPage.pickerHintAfter")}
             </p>
+            {countryId === "usa" ? (
+              <p className="plans-ads-promo" role="status">
+                {t(dict, "holidayUsaPromo.plansBanner", {
+                  code: promo || dict.holidayUsaPromo.promoCode,
+                })}{" "}
+                <Link
+                  href={localizedPath("/guides/nyc", locale)}
+                  className="plans-page__inline-link"
+                >
+                  {dict.holidayUsaPromo.nycGuide}
+                </Link>
+              </p>
+            ) : null}
             <label className="plans-topup-pref">
               <input
                 type="checkbox"

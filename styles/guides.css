@@ -95,6 +95,51 @@
   color: var(--primary, #0f3d3e);
 }
 
+.guide-holiday-cta {
+  margin: 0 0 36px;
+  padding: 22px 20px;
+  background: #fff;
+  border: 1px solid rgba(15, 61, 62, 0.14);
+  color: #111827;
+}
+
+.guide-holiday-cta h2 {
+  margin: 8px 0 10px;
+  color: var(--primary, #0f3d3e);
+  font-size: 1.25rem;
+}
+
+.guide-holiday-cta p {
+  margin: 0 0 12px;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.guide-holiday-cta__code {
+  font-size: 0.95rem;
+}
+
+.guide-holiday-cta__code code {
+  color: #0f3d3e;
+  font-weight: 700;
+}
+
+.guide-holiday-cta__button {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #ff9500;
+  color: #05191a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.guide-holiday-cta__button:hover {
+  filter: brightness(0.97);
+}
+
 .guide-pivot {
   margin-top: 16px;
   padding: 28px 24px;

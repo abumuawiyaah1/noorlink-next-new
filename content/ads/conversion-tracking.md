@@ -9,8 +9,19 @@
 | --- | --- |
 | Account | `700-882-9846` |
 | Conversion ID | `AW-18632060503` |
-| Campaign status | **Paused** (Campaign #1 Search $10/day) |
+| Campaign status | **Paused** (Search $10/day — do not enable until Purchase verifies) |
 | Spend at setup | $0.00 |
+
+## Search $10/day split (keep paused)
+
+Three campaigns, not one. **NYC holiday inbound** is the near-term US door (JFK / EWR / LGA, now through ~5 Jan). **Umrah** stays the year-round core after the holiday window.
+
+| Window | Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` | USA / NYC `/plans/usa?promo=INSIDER-DEC26` | Turkey `/plans/turkey` |
+| --- | --- | --- | --- |
+| **Now → 5 Jan 2027** (holiday inbound) | $5 | **$3.50** (NYC keywords + `/guides/nyc` sitelink) | $1.50 |
+| **From 6 Jan 2027** | $6 | $1.50 (USA travel, NYC still the sitelink) | $2.50 |
+
+USA ad group should lead with New York holiday arrival language (maps/rideshare after immigration), not generic “USA eSIM”. Final URL stays `/plans/usa?promo=INSIDER-DEC26` so checkout gets the holiday code. Do not unpause until Tag Assistant Purchase is verified.
 
 ## Conversion actions (Goals)
 

@@ -170,6 +170,7 @@ export function ModernCheckoutPage() {
       setPromoMessage(null);
 
       if (!packageId?.trim()) {
+        setValidatingPromo(false);
         setPromoError(c.selectPlanPromo);
         return;
       }

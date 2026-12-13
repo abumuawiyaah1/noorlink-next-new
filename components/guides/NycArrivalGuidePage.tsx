@@ -37,6 +37,24 @@ export async function NycArrivalGuidePage() {
         <div className="content-shell guide-shell">
           <p className="guide-disclaimer">{g.disclaimer}</p>
 
+          <aside className="guide-holiday-cta" aria-labelledby="guide-holiday-cta">
+            <span className="content-kicker">{dict.holidayUsaPromo.seasonKicker}</span>
+            <h2 id="guide-holiday-cta">{dict.holidayUsaPromo.guideCtaTitle}</h2>
+            <p>{dict.holidayUsaPromo.guideCtaBody}</p>
+            <p className="guide-holiday-cta__code">
+              {dict.holidayUsaPromo.promoCodeLabel}:{" "}
+              <code>{dict.holidayUsaPromo.promoCode}</code>
+              {" — "}
+              {dict.holidayUsaPromo.promoDetail}
+            </p>
+            <Link
+              href={`${localizedPath("/plans/usa", locale)}?promo=${encodeURIComponent(dict.holidayUsaPromo.promoCode)}`}
+              className="guide-holiday-cta__button"
+            >
+              {dict.holidayUsaPromo.ctaPlans}
+            </Link>
+          </aside>
+
           <section className="guide-section" aria-labelledby="guide-entry">
             <h2 id="guide-entry">{s.entry.title}</h2>
             <div className="guide-table-wrap">
@@ -183,13 +201,17 @@ export async function NycArrivalGuidePage() {
             </ol>
             <p>{s.save.close}</p>
             <ul className="guide-pivot__links">
-              {g.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={localizedPath(link.href, locale)}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {g.links.map((link) => {
+                const href =
+                  link.href === "/plans/usa"
+                    ? `${localizedPath(link.href, locale)}?promo=${encodeURIComponent(dict.holidayUsaPromo.promoCode)}`
+                    : localizedPath(link.href, locale);
+                return (
+                  <li key={link.href}>
+                    <Link href={href}>{link.label}</Link>
+                  </li>
+                );
+              })}
             </ul>
           </aside>
         </div>

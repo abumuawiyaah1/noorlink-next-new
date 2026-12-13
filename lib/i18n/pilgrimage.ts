@@ -115,7 +115,7 @@ const TIER_COPY: Record<PilgrimTierKey, Record<Locale, LocalizedPilgrimTierCopy>
       title: "Connected Pilgrim",
       subtitle: "Best Choice",
       description:
-        "Choose 10GB or 20GB — balanced data for daily worship, family updates, and navigation.",
+        "Choose 10GB, 20GB, or 50GB — balanced data for daily worship, family updates, and navigation.",
       highlights: [
         "Congestion-resilient access",
         "Hotspot included",
@@ -126,7 +126,7 @@ const TIER_COPY: Record<PilgrimTierKey, Record<Locale, LocalizedPilgrimTierCopy>
       title: "Peregrino Conectado",
       subtitle: "La mejor opción",
       description:
-        "Elige 10GB o 20GB: datos equilibrados para tu adoración diaria, las noticias de tu familia y la navegación.",
+        "Elige 10GB, 20GB o 50GB: datos equilibrados para tu adoración diaria, las noticias de tu familia y la navegación.",
       highlights: [
         "Acceso estable incluso con multitudes",
         "Hotspot incluido",
@@ -137,7 +137,7 @@ const TIER_COPY: Record<PilgrimTierKey, Record<Locale, LocalizedPilgrimTierCopy>
       title: "الحاج المتصل",
       subtitle: "الخيار الأفضل",
       description:
-        "اختر 10GB أو 20GB — بيانات متوازنة للعبادة اليومية وأخبار العائلة والتنقل.",
+        "اختر 10GB أو 20GB أو 50GB — بيانات متوازنة للعبادة اليومية وأخبار العائلة والتنقل.",
       highlights: [
         "اتصال مستقر وقت الازدحام",
         "نقطة اتصال (هوت سبوت) مشمولة",
@@ -630,7 +630,7 @@ const COMPARE_TABLE: Record<Locale, LocalizedCompareTable> = {
         label: "Data Allowance",
         cells: [
           "5GB · 30 days",
-          "10GB or 20GB",
+          "10GB, 20GB, or 50GB",
           "3GB/day · then 1 Mbps",
           "5GB or 10GB · 30 days",
         ],
@@ -687,7 +687,7 @@ const COMPARE_TABLE: Record<Locale, LocalizedCompareTable> = {
         label: "Datos incluidos",
         cells: [
           "5GB · 30 días",
-          "10GB o 20GB",
+          "10GB, 20GB o 50GB",
           "3GB/día · luego 1 Mbps",
           "5GB o 10GB · 30 días",
         ],
@@ -743,7 +743,7 @@ const COMPARE_TABLE: Record<Locale, LocalizedCompareTable> = {
         label: "حجم البيانات",
         cells: [
           "5GB · 30 يومًا",
-          "10GB أو 20GB",
+          "10GB أو 20GB أو 50GB",
           "3GB/يوم · ثم 1 Mbps",
           "5GB أو 10GB · 30 يومًا",
         ],
