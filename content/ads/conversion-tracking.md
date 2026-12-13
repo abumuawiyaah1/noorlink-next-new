@@ -25,6 +25,22 @@ USA ad group should lead with New York holiday arrival language (maps/rideshare 
 
 **Enable in Google Ads (account `700-882-9846`):** three Search campaigns, not one. Umrah $5 / USA–NYC $3.50 / Turkey $1.50 through 5 Jan 2027. Confirm Access wholesale wallet can cover a few Saudi 10–50GB orders before traffic starts (auto-refill on Access, not Zesimo).
 
+## Where the ads are seen
+
+These are **Google Search** ads only (google.com and local Google domains). They show above/below search results when someone types a matching query. They do **not** show on Instagram, Facebook, YouTube, or Display unless you add those later.
+
+Location targeting is **where the searcher is sitting**, not the trip destination. Use “Presence: people in or regularly in your targeted locations.” Turn **Search partners off** at $10/day.
+
+| Campaign | Show ads to people in | Do not target | Example queries |
+| --- | --- | --- | --- |
+| Umrah | United States, United Kingdom, Canada, Australia, Germany, France, Netherlands, UAE | Saudi Arabia (locals do not buy a travel eSIM for home) | umrah esim, hajj esim, saudi arabia esim |
+| USA / NYC holiday | United Kingdom, Germany, France, Italy, Spain, Netherlands, UAE, Saudi Arabia, Qatar, Kuwait | United States (New Yorkers are not inbound visitors) | nyc esim, usa esim, esim jfk, new york travel esim |
+| Turkey | United States, United Kingdom, Germany, UAE, Saudi Arabia | Turkey (same reason) | turkey esim, istanbul esim |
+
+Language: English on all three. Optional Arabic ad group later for Umrah + NYC if you add budget.
+
+Social Hub Meta/LinkedIn drafts are separate: those are seen in feeds only after you paste/schedule them — not when you Enable Search.
+
 ## Conversion actions (Goals)
 
 | Action | Role | Count | Value | Label | `send_to` |
