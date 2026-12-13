@@ -379,6 +379,19 @@
   color: var(--text-muted);
 }
 
+.plans-ads-promo {
+  margin: 0 auto 1.25rem;
+  max-width: 640px;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #f3f7f7;
+  border: 1px solid rgba(15, 61, 62, 0.14);
+  color: #111827;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
 .plans-topup-pref {
   display: flex;
   align-items: flex-start;

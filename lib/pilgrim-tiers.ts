@@ -31,7 +31,7 @@ export const PILGRIM_TIER_META: PilgrimTierMeta[] = [
     title: "Connected Pilgrim",
     subtitle: "Best Choice",
     description:
-      "Choose 10GB or 20GB — balanced data for daily worship, family updates, and navigation.",
+      "Choose 10GB, 20GB, or 50GB — balanced data for daily worship, family updates, and navigation.",
     highlights: [
       "Congestion-resilient access",
       "Hotspot included",
@@ -55,10 +55,11 @@ export const PILGRIM_TIER_META: PilgrimTierMeta[] = [
 
 export type PilgrimTierOffer = PilgrimTierMeta & {
   plan: EsimPlan | null;
-  /** Connected Pilgrim: traveler picks 10GB or 20GB. */
+  /** Connected Pilgrim: traveler picks 10GB, 20GB, or live 50GB. */
   connectedVariants?: {
     gb10: EsimPlan;
     gb20: EsimPlan;
+    gb50?: EsimPlan;
   };
   /** Umrah Unlimited: traveler picks trip length from catalog day-pass options. */
   unlimitedVariants?: {
@@ -73,7 +74,7 @@ export type PilgrimTierOffer = PilgrimTierMeta & {
   };
 };
 
-export type ConnectedPilgrimDataGb = 10 | 20;
+export type ConnectedPilgrimDataGb = 10 | 20 | 50;
 export type UmrahUnlimitedDays = 1 | 3 | 5 | 7 | 10 | 14 | 15 | 30;
 
 const UNLIMITED_DAY_ORDER: UmrahUnlimitedDays[] = [1, 3, 5, 7, 10, 14, 15, 30];
@@ -273,6 +274,9 @@ export function resolveConnectedPilgrimPlan(
   dataGb: ConnectedPilgrimDataGb,
 ): EsimPlan {
   if (tier.connectedVariants) {
+    if (dataGb === 50) {
+      return tier.connectedVariants.gb50 ?? tier.connectedVariants.gb20;
+    }
     return dataGb === 20 ? tier.connectedVariants.gb20 : tier.connectedVariants.gb10;
   }
   if (tier.plan && tier.plan.dataGb === dataGb) return tier.plan;
@@ -305,6 +309,21 @@ export function resolveUmrahUnlimitedPlan(
   return tier.plan ?? PILGRIM_FALLBACK_PLANS.unlimited;
 }
 
+/** True when the plan id is a live catalog SKU (not a pilgrim-* placeholder). */
+export function isLiveCheckoutPlan(plan: EsimPlan | null | undefined): boolean {
+  const id = plan?.id?.trim() ?? "";
+  if (!id || id.startsWith("pilgrim-")) return false;
+  return /^[0-9a-f-]{20,}$/i.test(id);
+}
+
+export function connectedDataGbOptions(
+  tier: PilgrimTierOffer,
+): ConnectedPilgrimDataGb[] {
+  const options: ConnectedPilgrimDataGb[] = [10, 20];
+  if (tier.connectedVariants?.gb50) options.push(50);
+  return options;
+}
+
 /** Available unlimited trip lengths from the live catalog (7/10 always offered). */
 export function availableUmrahUnlimitedDays(
   tier: PilgrimTierOffer,
@@ -325,6 +344,8 @@ export function resolvePilgrimTiers(plans: EsimPlan[]): PilgrimTierOffer[] {
     pickConnectedPlan(plans, 10) ?? fixed.find((p) => p.dataGb === 10) ?? null;
   const connectedGb20 =
     pickConnectedPlan(plans, 20) ?? fixed.find((p) => p.dataGb === 20) ?? null;
+  const connectedGb50 =
+    pickConnectedPlan(plans, 50) ?? fixed.find((p) => p.dataGb === 50) ?? null;
   const connected =
     connectedGb10 ??
     plans.find((p) => p.displayBadge === "best_choice") ??
@@ -372,6 +393,7 @@ export function resolvePilgrimTiers(plans: EsimPlan[]): PilgrimTierOffer[] {
       offer.connectedVariants = {
         gb10: connectedGb10 ?? PILGRIM_FALLBACK_PLANS.connected,
         gb20: connectedGb20 ?? CONNECTED_FALLBACK_20,
+        ...(connectedGb50 ? { gb50: connectedGb50 } : {}),
       };
       offer.plan = offer.connectedVariants.gb10;
     }
