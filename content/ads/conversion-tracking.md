@@ -33,13 +33,13 @@ Location targeting is **where the searcher is sitting**, not the trip destinatio
 
 | Campaign | Show ads to people in | Do not target | Example queries |
 | --- | --- | --- | --- |
-| Umrah | United States, United Kingdom, Canada, Australia, France, plus majority-Muslim origin markets: Indonesia, Malaysia, Pakistan, Bangladesh, Egypt, Morocco, Nigeria, Turkey, Qatar, Kuwait | Germany, Netherlands, UAE (removed). Saudi Arabia (locals do not buy a travel eSIM for home) | umrah esim, hajj esim, saudi arabia esim |
+| Umrah | Western buyers only: United States, United Kingdom, Canada, Australia, France. Optional city focus: NY/NJ, Detroit/Dearborn, Chicago, LA, Houston; London, Birmingham, Manchester, Bradford, Leicester; Toronto, Montreal; Sydney, Melbourne; Paris | Germany, Netherlands, UAE. Do not add Indonesia, Malaysia, Pakistan, Bangladesh, Egypt, Morocco, Nigeria, Turkey, Qatar, Kuwait, or Saudi Arabia | umrah esim, hajj esim, saudi arabia esim |
 | USA / NYC holiday | United Kingdom, Germany, France, Italy, Spain, Netherlands, UAE, Saudi Arabia, Qatar, Kuwait | United States (New Yorkers are not inbound visitors) | nyc esim, usa esim, esim jfk, new york travel esim |
 | Turkey | United States, United Kingdom, Germany, UAE, Saudi Arabia | Turkey (same reason) | turkey esim, istanbul esim |
 
-Language: English on all three. Umrah in Indonesia / Pakistan / Bangladesh / Egypt will convert better with a later Indonesian, Urdu, or Arabic ad group if you add budget — start in English so checkout and support stay the same.
+Language: English on all three. Optional Arabic ad group later for Umrah in Western metros if you add budget.
 
-Umrah geos: keep the English-speaking diaspora (US, UK, CA, AU) and France; drop Germany, the Netherlands, and the UAE; add large Muslim-majority countries that send pilgrims to Saudi. Still do not target people already in Saudi Arabia.
+Umrah geos are **Western regions** (Muslim diaspora who pay by card and buy travel eSIMs), not Muslim-majority countries. Presence: US, UK, CA, AU, France — optionally the metros above. Drop Germany, the Netherlands, and the UAE. Do not target Indonesia, Pakistan, Bangladesh, Egypt, and similar home markets.
 
 Social Hub Meta/LinkedIn drafts are separate: those are seen in feeds only after you paste/schedule them — not when you Enable Search.
 
