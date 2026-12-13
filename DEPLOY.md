@@ -22,6 +22,9 @@ Browser calls are **same-origin** (`/api/...`) and proxied by `app/api/[[...path
 | `NEXT_PUBLIC_TAWK_PROPERTY_ID` | Tawk.to property ID (optional live chat) | _(empty until configured)_ |
 | `NEXT_PUBLIC_TAWK_WIDGET_ID` | Tawk.to widget ID (optional live chat) | _(empty until configured)_ |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 Measurement ID (conversion events) | `G-420F82BF4J` |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Google Ads conversion ID | `AW-18632060503` |
+| `NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL` | Purchase conversion label (primary) | `Up24CPrBrMsdENfcurRF` |
+| `NEXT_PUBLIC_GOOGLE_ADS_BEGIN_CHECKOUT_LABEL` | Begin checkout label (secondary) | `d8ILCP3BrMsdENfcurRF` |
 
 Set in:
 

@@ -1,45 +1,51 @@
 # Google Ads conversion tracking (NoorLink)
 
-**Status:** GA4 live ID set (`G-420F82BF4J`). Native Ads `AW-…` Goals still blocked until Ads account Submit.  
-**Campaigns:** Do not enable spend until Purchase fires on a real paid order.
+**Status:** GA4 + Ads Goals created. Site env wired. **Campaigns must stay PAUSED** until Tag Assistant passes.  
+**Spend:** Do not enable Search until Purchase fires on a real paid order.
 
-## GA4 (created)
+## Google Ads account
 
 | Field | Value |
 | --- | --- |
-| Account | NoorLink |
+| Account | `700-882-9846` |
+| Conversion ID | `AW-18632060503` |
+| Campaign status | **Paused** (Campaign #1 Search $10/day) |
+| Spend at setup | $0.00 |
+
+## Conversion actions (Goals)
+
+| Action | Role | Count | Value | Label | `send_to` |
+| --- | --- | --- | --- | --- | --- |
+| Purchase | **Primary** | Every | Dynamic (site passes order value + currency) | `Up24CPrBrMsdENfcurRF` | `AW-18632060503/Up24CPrBrMsdENfcurRF` |
+| Begin checkout | **Secondary** | — | — | `d8ILCP3BrMsdENfcurRF` | `AW-18632060503/d8ILCP3BrMsdENfcurRF` |
+
+## GA4
+
+| Field | Value |
+| --- | --- |
 | Property | NoorLink Web |
-| Stream | noorlink.co |
 | Measurement ID | `G-420F82BF4J` |
-| Time zone | New York |
 | Key event | `purchase` (default) |
-| Pending key event | `begin_checkout` — star it in Admin → Events after first real fire |
+| Pending | Star `begin_checkout` after first fire |
 
-## Conversion actions (create in Google Ads → Goals after Submit)
-
-| Action | Role | Count | Site event |
-| --- | --- | --- | --- |
-| Purchase | Primary | One | `purchase` on `/success` |
-| Begin checkout | Secondary | One | `begin_checkout` on `/checkout` (+ gift checkout) |
-
-## Env vars
+## Env vars (`.env.production` + `wrangler.jsonc`)
 
 ```
 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-420F82BF4J
-NEXT_PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXXXXX          # after Ads Goals exist
-NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL=xxxxxxxxxxx
-NEXT_PUBLIC_GOOGLE_ADS_BEGIN_CHECKOUT_LABEL=xxxxxxxxxxx
+NEXT_PUBLIC_GOOGLE_ADS_ID=AW-18632060503
+NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL=Up24CPrBrMsdENfcurRF
+NEXT_PUBLIC_GOOGLE_ADS_BEGIN_CHECKOUT_LABEL=d8ILCP3BrMsdENfcurRF
 ```
 
-Set GA4 in `.env.production` + `wrangler.jsonc` vars (shipped). Ads labels later the same way.
+## Site install (already in codebase)
 
-## Consent
-
-CookieYes drives Consent Mode v2. Ads/analytics storage stay **denied** until the visitor grants Advertisement / Analytics categories.
+- Base tag: `components/analytics/GoogleTag.tsx` in root layout (Consent Mode ↔ CookieYes)
+- `begin_checkout`: `/checkout` + gift checkout beacons
+- `purchase`: `/success` with `transaction_id`, `value`, `currency`
 
 ## Verify before launch
 
-1. Deploy with `NEXT_PUBLIC_GA_MEASUREMENT_ID` → confirm GA4 Realtime / Tag Assistant sees hits (after cookie consent).  
-2. Complete a real small test purchase → confirm `purchase` in GA4; star `begin_checkout` once it appears.  
-3. Submit Ads account (card OK) → pause campaign → create Purchase + Begin checkout Goals (or import from GA4).  
-4. Keep Search campaign **Paused** until Purchase is verified.
+1. Deploy this env → Tag Assistant on `/checkout` and `/success`  
+2. Confirm `begin_checkout` + Ads conversion hits; confirm `purchase` with value on success  
+3. Check Billing → Promotions for the $500 offer  
+4. Keep Search **Paused** until Purchase is verified in Ads Goals
