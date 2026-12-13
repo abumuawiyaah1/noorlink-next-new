@@ -826,17 +826,20 @@ export function PilgrimSelectionPage({
                         </div>
                       </div>
                       <div className="pilgrim-price-wrap">
-                        <PsychologicalPrice
-                          parts={
-                            resolvePilgrimRoutePlanForKey(
-                              routePacks,
-                              selected && routePack ? routePack : "premium",
-                              route.key,
-                            ).formattedPriceParts
-                          }
-        amountUsd={routePacks.premium.price}
-                          currency={routePacks.premium.currency}
-                        />
+                        {(() => {
+                          const cardPlan = resolvePilgrimRoutePlanForKey(
+                            routePacks,
+                            selected && routePack ? routePack : "premium",
+                            route.key,
+                          );
+                          return (
+                            <PsychologicalPrice
+                              parts={cardPlan.formattedPriceParts}
+                              amountUsd={cardPlan.price}
+                              currency={cardPlan.currency}
+                            />
+                          );
+                        })()}
                       </div>
                       <button
                         type="button"

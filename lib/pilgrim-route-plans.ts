@@ -21,15 +21,16 @@ export const ME_REGIONAL_API_ID = REGIONAL_PRODUCTS["middle-east"].apiCountryId;
 
 /**
  * Path-package retail (high → low): Morocco, Turkey, Egypt.
- * Same wholesale ME SKUs; small gaps so each route feels like its own package.
+ * Maps onto ME regional 5GB (standard) + 10GB (plus) wholesale SKUs.
+ * Keep in sync with backend PATH_BRAND_RETAIL in noorlink-automation.
  */
 export const PILGRIM_ROUTE_RETAIL: Record<
   PilgrimRouteKey,
   Record<PilgrimRoutePackKey, number>
 > = {
-  "saudi-morocco": { plus: 20.99, premium: 33.99 },
-  "saudi-turkey": { plus: 19.99, premium: 32.99 },
-  "saudi-egypt": { plus: 18.99, premium: 31.99 },
+  "saudi-morocco": { plus: 24.99, premium: 34.99 },
+  "saudi-turkey": { plus: 23.99, premium: 33.99 },
+  "saudi-egypt": { plus: 22.99, premium: 32.99 },
 };
 
 export const PILGRIM_ROUTE_META: PilgrimRouteMeta[] = [
@@ -43,7 +44,7 @@ export const PILGRIM_ROUTE_META: PilgrimRouteMeta[] = [
     highlights: [
       "Saudi Arabia + Morocco on one install",
       "GCC bonus coverage included",
-      "Choose 5GB / 15 days or 10GB / 30 days",
+      "Choose 5GB / 30 days or 10GB / 30 days",
     ],
     checkoutCountry: "Saudi + Morocco",
   },
@@ -57,7 +58,7 @@ export const PILGRIM_ROUTE_META: PilgrimRouteMeta[] = [
     highlights: [
       "Saudi Arabia + Turkey on one install",
       "GCC bonus coverage included",
-      "Choose 5GB / 15 days or 10GB / 30 days",
+      "Choose 5GB / 30 days or 10GB / 30 days",
     ],
     checkoutCountry: "Saudi + Turkey",
   },
@@ -71,7 +72,7 @@ export const PILGRIM_ROUTE_META: PilgrimRouteMeta[] = [
     highlights: [
       "Saudi Arabia + Egypt on one install",
       "GCC bonus coverage included",
-      "Choose 5GB / 15 days or 10GB / 30 days",
+      "Choose 5GB / 30 days or 10GB / 30 days",
     ],
     checkoutCountry: "Saudi + Egypt",
   },
@@ -94,13 +95,13 @@ function fallbackParts(price: number): FormattedPriceParts {
 
 const ROUTE_FALLBACK_PLANS: Record<PilgrimRoutePackKey, EsimPlan> = {
   plus: {
-    id: "regional-middle-east-plus",
+    id: "regional-middle-east-standard",
     countryId: ME_REGIONAL_API_ID,
-    name: "Middle East Regional 5GB · 15 Days",
+    name: "Middle East Regional 5GB · 30 Days",
     dataGb: 5,
-    durationDays: 15,
-    price: 19.99,
-    formattedPriceParts: fallbackParts(19.99),
+    durationDays: 30,
+    price: 22.99,
+    formattedPriceParts: fallbackParts(22.99),
     currency: "USD",
     isRechargeable: false,
     isPayAsYouGo: false,
@@ -110,7 +111,7 @@ const ROUTE_FALLBACK_PLANS: Record<PilgrimRoutePackKey, EsimPlan> = {
     displayBadge: null,
   },
   premium: {
-    id: "regional-middle-east-premium",
+    id: "regional-middle-east-plus",
     countryId: ME_REGIONAL_API_ID,
     name: "Middle East Regional 10GB · 30 Days",
     dataGb: 10,
@@ -132,19 +133,25 @@ export type PilgrimRoutePackVariants = {
   premium: EsimPlan;
 };
 
+/**
+ * Traveler packs: plus = 5GB / 30d, premium = 10GB / 30d.
+ * Match by data size first — ME template ids "plus"/"premium" mean 10GB/20GB.
+ */
 function pickMePack(plans: EsimPlan[], pack: PilgrimRoutePackKey): EsimPlan | null {
   const wantGb = pack === "plus" ? 5 : 10;
-  const wantDays = pack === "plus" ? 15 : 30;
-  const byId = plans.find(
-    (p) => p.id === `regional-middle-east-${pack}` || p.id.endsWith(`-${pack}`),
-  );
-  if (byId) return byId;
+  const preferredIds =
+    pack === "plus"
+      ? ["regional-middle-east-standard", "regional-middle-east-5gb-30"]
+      : ["regional-middle-east-plus", "regional-middle-east-10gb-30"];
+
+  for (const id of preferredIds) {
+    const hit = plans.find((p) => !p.comingSoon && p.id === id);
+    if (hit) return hit;
+  }
+
   return (
     plans.find(
-      (p) =>
-        !p.comingSoon &&
-        p.dataGb === wantGb &&
-        (p.durationDays === wantDays || wantDays === undefined),
+      (p) => !p.comingSoon && p.dataGb === wantGb && p.durationDays === 30,
     ) ??
     plans.find((p) => !p.comingSoon && p.dataGb === wantGb) ??
     null
@@ -197,8 +204,8 @@ export function brandedRoutePlanName(
   plan: EsimPlan,
   locale?: string | null,
 ): string {
-  const gb = plan.dataGb ?? (plan.id.includes("premium") ? 10 : 5);
-  const days = plan.durationDays ?? (plan.id.includes("premium") ? 30 : 15);
+  const gb = plan.dataGb ?? (plan.id.includes("premium") || plan.id.endsWith("-plus") ? 10 : 5);
+  const days = plan.durationDays ?? 30;
   const loc = locale === "es" || locale === "ar" ? locale : "en";
   let dayWord: string;
   if (loc === "es") {

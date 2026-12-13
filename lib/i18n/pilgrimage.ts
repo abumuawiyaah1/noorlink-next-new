@@ -218,7 +218,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "Saudi Arabia + Morocco on one install",
         "GCC bonus coverage included",
-        "Choose 5GB / 15 days or 10GB / 30 days",
+        "Choose 5GB / 30 days or 10GB / 30 days",
       ],
       checkoutCountry: "Saudi + Morocco",
     },
@@ -230,7 +230,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "Arabia Saudita + Marruecos en una sola instalación",
         "Cobertura adicional en el Golfo (GCC) incluida",
-        "Elige 5GB / 15 días o 10GB / 30 días",
+        "Elige 5GB / 30 días o 10GB / 30 días",
       ],
       checkoutCountry: "Arabia Saudita + Marruecos",
     },
@@ -242,7 +242,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "السعودية والمغرب في تثبيت واحد",
         "تغطية إضافية في دول الخليج مشمولة",
-        "اختر 5GB / 15 يومًا أو 10GB / 30 يومًا",
+        "اختر 5GB / 30 يومًا أو 10GB / 30 يومًا",
       ],
       checkoutCountry: "السعودية + المغرب",
     },
@@ -256,7 +256,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "Saudi Arabia + Turkey on one install",
         "GCC bonus coverage included",
-        "Choose 5GB / 15 days or 10GB / 30 days",
+        "Choose 5GB / 30 days or 10GB / 30 days",
       ],
       checkoutCountry: "Saudi + Turkey",
     },
@@ -268,7 +268,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "Arabia Saudita + Turquía en una sola instalación",
         "Cobertura adicional en el Golfo (GCC) incluida",
-        "Elige 5GB / 15 días o 10GB / 30 días",
+        "Elige 5GB / 30 días o 10GB / 30 días",
       ],
       checkoutCountry: "Arabia Saudita + Turquía",
     },
@@ -280,7 +280,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "السعودية وتركيا في تثبيت واحد",
         "تغطية إضافية في دول الخليج مشمولة",
-        "اختر 5GB / 15 يومًا أو 10GB / 30 يومًا",
+        "اختر 5GB / 30 يومًا أو 10GB / 30 يومًا",
       ],
       checkoutCountry: "السعودية + تركيا",
     },
@@ -294,7 +294,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "Saudi Arabia + Egypt on one install",
         "GCC bonus coverage included",
-        "Choose 5GB / 15 days or 10GB / 30 days",
+        "Choose 5GB / 30 days or 10GB / 30 days",
       ],
       checkoutCountry: "Saudi + Egypt",
     },
@@ -306,7 +306,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "Arabia Saudita + Egipto en una sola instalación",
         "Cobertura adicional en el Golfo (GCC) incluida",
-        "Elige 5GB / 15 días o 10GB / 30 días",
+        "Elige 5GB / 30 días o 10GB / 30 días",
       ],
       checkoutCountry: "Arabia Saudita + Egipto",
     },
@@ -318,7 +318,7 @@ const ROUTE_COPY: Record<PilgrimRouteKey, Record<Locale, LocalizedPilgrimRouteCo
       highlights: [
         "السعودية ومصر في تثبيت واحد",
         "تغطية إضافية في دول الخليج مشمولة",
-        "اختر 5GB / 15 يومًا أو 10GB / 30 يومًا",
+        "اختر 5GB / 30 يومًا أو 10GB / 30 يومًا",
       ],
       checkoutCountry: "السعودية + مصر",
     },
@@ -632,12 +632,12 @@ const COMPARE_TABLE: Record<Locale, LocalizedCompareTable> = {
           "5GB · 30 days",
           "10GB or 20GB",
           "3GB/day · then 1 Mbps",
-          "5GB / 15d or 10GB / 30d",
+          "5GB or 10GB · 30 days",
         ],
       },
       {
         label: "Trip Length",
-        cells: ["30 days", "30 days", "7 or 10 days", "15 or 30 days"],
+        cells: ["30 days", "30 days", "7 or 10 days", "30 days"],
       },
       {
         label: "Hotspot Sharing",
@@ -689,12 +689,12 @@ const COMPARE_TABLE: Record<Locale, LocalizedCompareTable> = {
           "5GB · 30 días",
           "10GB o 20GB",
           "3GB/día · luego 1 Mbps",
-          "5GB / 15 d o 10GB / 30 d",
+          "5GB o 10GB · 30 días",
         ],
       },
       {
         label: "Duración del viaje",
-        cells: ["30 días", "30 días", "7 o 10 días", "15 o 30 días"],
+        cells: ["30 días", "30 días", "7 o 10 días", "30 días"],
       },
       {
         label: "Compartir datos (hotspot)",
@@ -745,12 +745,12 @@ const COMPARE_TABLE: Record<Locale, LocalizedCompareTable> = {
           "5GB · 30 يومًا",
           "10GB أو 20GB",
           "3GB/يوم · ثم 1 Mbps",
-          "5GB / 15 يومًا أو 10GB / 30 يومًا",
+          "5GB أو 10GB · 30 يومًا",
         ],
       },
       {
         label: "مدة الرحلة",
-        cells: ["30 يومًا", "30 يومًا", "7 أو 10 أيام", "15 أو 30 يومًا"],
+        cells: ["30 يومًا", "30 يومًا", "7 أو 10 أيام", "30 يومًا"],
       },
       {
         label: "مشاركة الإنترنت (هوت سبوت)",
