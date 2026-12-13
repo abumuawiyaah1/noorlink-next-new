@@ -216,7 +216,7 @@ function SuccessContent() {
       <PurchaseBeacon
         transactionId={purchaseTransactionId}
         value={
-          Number.isFinite(purchaseValue) && purchaseValue > 0
+          Number.isFinite(purchaseValue) && purchaseValue >= 0
             ? purchaseValue
             : null
         }

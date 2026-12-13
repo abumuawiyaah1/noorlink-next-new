@@ -28,6 +28,27 @@ export function isSafeStripeCheckoutUrl(value: string | null | undefined): boole
   return STRIPE_CHECKOUT_HOSTS.has(url.hostname);
 }
 
+function isNoorlinkHost(hostname: string): boolean {
+  return (
+    hostname === "noorlink.co" ||
+    hostname === "www.noorlink.co" ||
+    hostname.endsWith(".noorlink.co")
+  );
+}
+
+/**
+ * Stripe Checkout hosts, or first-party /success after a complimentary ($0) promo.
+ */
+export function isSafeCheckoutRedirectUrl(
+  value: string | null | undefined,
+): boolean {
+  if (isSafeStripeCheckoutUrl(value)) return true;
+  const url = parseHttpsUrl(value);
+  if (!url || !isNoorlinkHost(url.hostname)) return false;
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  return path === "/success" || path.endsWith("/success");
+}
+
 export function isSafeQrCodeUrl(value: string | null | undefined): boolean {
   const url = parseHttpsUrl(value);
   if (!url) return false;
