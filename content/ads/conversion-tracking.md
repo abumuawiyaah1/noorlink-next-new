@@ -1,7 +1,7 @@
 # Google Ads conversion tracking (NoorLink)
 
-**Status:** GA4 + Ads Goals created. Site env wired. **Tag Assistant Purchase verified** (12 Dec 2026 evening, America/Los_Angeles). Search $10/day may be enabled in Ads.  
-**Spend:** Enable the three Search campaigns below. Do not raise daily budget past $10 until the first week is stable.
+**Status:** GA4 + Ads Goals created. Site env wired. **Tag Assistant Purchase verified** (12 Dec 2026 evening, America/Los_Angeles).  
+**Live in Ads (13 Dec 2026, America/Los_Angeles):** three Search campaigns exist with Wave 1 budgets. **All paused / not eligible — $0 spend.** Do not Enable until the finish checklist below is done and Access wallet is checked.
 
 ## Google Ads account
 
@@ -9,8 +9,10 @@
 | --- | --- |
 | Account | `700-882-9846` |
 | Conversion ID | `AW-18632060503` |
-| Campaign status | Ready to enable (Search $10/day, three campaigns) |
-| Spend at setup | $0.00 until you click Enable |
+| Campaigns | `NL Umrah Wave1` · `NL NYC Wave1` · `NL Turkey Wave1` |
+| Budgets | $5 / $3.50 / $1.50 (sum $10/day) |
+| Campaign status | Paused / not eligible (no spend until Enable) |
+| Spend at setup | $0.00 |
 
 ## Search $10/day split
 
@@ -23,7 +25,22 @@ Three campaigns, not one. **NYC holiday inbound** is the near-term US door (JFK 
 
 USA ad group should lead with New York holiday arrival language (maps/rideshare after immigration), not generic “USA eSIM”. Final URL stays `/plans/usa?promo=INSIDER-DEC26` so checkout gets the holiday code.
 
-**Enable in Google Ads (account `700-882-9846`):** three Search campaigns, not one. Umrah $5 / USA–NYC $3.50 / Turkey $1.50 through 5 Jan 2027. Confirm Access wholesale wallet can cover a few Saudi 10–50GB orders before traffic starts (auto-refill on Access, not Zesimo).
+**Enable in Google Ads (account `700-882-9846`):** only after the finish checklist. Umrah $5 / USA–NYC $3.50 / Turkey $1.50 through 5 Jan 2027. Confirm Access wholesale wallet can cover a few Saudi 10–50GB orders before traffic starts (auto-refill on Access, not Zesimo).
+
+## Wave 1 finish checklist (before Enable)
+
+| Done | Item |
+| --- | --- |
+| Yes | Three campaigns named + budgets $5 / $3.50 / $1.50 |
+| Yes | Umrah locations include UK + US + Canada |
+| Partial | Turkey locations should be **UK + US only** (remove Canada if still listed) |
+| Partial | NYC locations should be **UK + Canada + France** (remove United States; add France) |
+| Partial | Presence: “People in or regularly in your included locations” on each campaign |
+| Yes | Search partners off (Display off) on the seed campaign pattern |
+| No | Swap keywords: Umrah → umrah/hajj/saudi esim; NYC → nyc/usa/jfk esim; Turkey already has turkey/istanbul |
+| No | Final URLs: Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` · NYC `/plans/usa?promo=INSIDER-DEC26` · Turkey `/plans/turkey` |
+| No | Optional NYC sitelink → `/guides/nyc` |
+| No | Access wholesale wallet check, then Enable (do not raise past $10/day week one) |
 
 ## Where the ads are seen
 
