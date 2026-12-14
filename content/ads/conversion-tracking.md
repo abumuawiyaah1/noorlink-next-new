@@ -39,6 +39,7 @@ USA ad group should lead with New York holiday arrival language (maps/rideshare 
 | Yes | Search partners off (Display off) on the seed campaign pattern |
 | Yes | Keywords swapped: Umrah → umrah/hajj/saudi esim; NYC → nyc/usa/jfk esim; Turkey → turkey/istanbul |
 | Yes | Keyword-level final URLs set: Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` · NYC `/plans/usa?promo=INSIDER-DEC26` · Turkey `/plans/turkey` |
+| Yes | Shared list `Noorlink Core Negatives` on all three Wave 1 campaigns — inventory + rules in `content/ads/negative-keywords.md` |
 | Partial | RSA ad copy still mentions Turkey on Umrah/NYC ads — replace headlines/descriptions before Enable (landing URLs already correct via keywords) |
 | No | Optional NYC sitelink → `/guides/nyc` |
 | No | Access wholesale wallet check, then Enable (do not raise past $10/day week one) |
