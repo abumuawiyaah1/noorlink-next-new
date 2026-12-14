@@ -1,7 +1,7 @@
 # Google Ads conversion tracking (NoorLink)
 
 **Status:** GA4 + Ads Goals created. Site env wired. **Tag Assistant Purchase verified** (12 Dec 2026 evening, America/Los_Angeles).  
-**Live in Ads (13 Dec 2026, America/Los_Angeles):** three Search campaigns exist with Wave 1 budgets. **All paused / not eligible — $0 spend.** Do not Enable until the finish checklist below is done and Access wallet is checked.
+**Live in Ads (14 Dec 2026, America/Los_Angeles):** three Search campaigns exist with Wave 1 budgets. **All paused / not eligible — $0 spend.** Do not Enable until the finish checklist below is done and Access wallet is checked.
 
 ## Google Ads account
 
@@ -32,13 +32,14 @@ USA ad group should lead with New York holiday arrival language (maps/rideshare 
 | Done | Item |
 | --- | --- |
 | Yes | Three campaigns named + budgets $5 / $3.50 / $1.50 |
-| Yes | Umrah locations include UK + US + Canada |
-| Partial | Turkey locations should be **UK + US only** (remove Canada if still listed) |
-| Partial | NYC locations should be **UK + Canada + France** (remove United States; add France) |
-| Partial | Presence: “People in or regularly in your included locations” on each campaign |
+| Yes | Umrah locations: UK + US + Canada |
+| Yes | Turkey locations: **UK + US only** |
+| Partial | NYC locations: **UK + Canada** (US removed). **France still missing** — add before Enable |
+| Partial | Presence: “People in or regularly in your included locations” on each campaign (confirm in Campaign settings → Locations) |
 | Yes | Search partners off (Display off) on the seed campaign pattern |
-| No | Swap keywords: Umrah → umrah/hajj/saudi esim; NYC → nyc/usa/jfk esim; Turkey already has turkey/istanbul |
-| No | Final URLs: Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` · NYC `/plans/usa?promo=INSIDER-DEC26` · Turkey `/plans/turkey` |
+| Yes | Keywords swapped: Umrah → umrah/hajj/saudi esim; NYC → nyc/usa/jfk esim; Turkey → turkey/istanbul |
+| Yes | Keyword-level final URLs set: Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` · NYC `/plans/usa?promo=INSIDER-DEC26` · Turkey `/plans/turkey` |
+| Partial | RSA ad copy still mentions Turkey on Umrah/NYC ads — replace headlines/descriptions before Enable (landing URLs already correct via keywords) |
 | No | Optional NYC sitelink → `/guides/nyc` |
 | No | Access wholesale wallet check, then Enable (do not raise past $10/day week one) |
 
