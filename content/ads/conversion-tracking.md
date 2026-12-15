@@ -2,7 +2,7 @@
 
 **Status:** GA4 + Ads Goals created. Site env wired. **Tag Assistant Purchase verified** (12 Dec 2026 evening, America/Los_Angeles).  
 **Live in Ads (14 Dec 2026, America/Los_Angeles):** three Search campaigns exist with Wave 1 budgets. **All paused / not eligible — $0 spend.**  
-**Go-live audit:** `content/ads/wave1-golive-audit.md` — **not ready to Enable** until France, RSA copy, and Access wallet are done.
+**Go-live audit:** `content/ads/wave1-golive-audit.md` — Ads blockers cleared (France + RSA). Confirm Presence/English, then Access wallet, then Enable.
 
 ## Google Ads account
 
@@ -37,13 +37,13 @@ USA ad group should lead with New York holiday arrival language (maps/rideshare 
 | Yes | Networks: Google search only (Search partners off) |
 | Yes | Umrah locations: UK + US + Canada |
 | Yes | Turkey locations: **UK + US only** |
-| **No** | NYC locations: add **France** (UK + Canada present; US removed) |
+| Yes | NYC locations: UK + Canada + **France** (US removed) |
 | Confirm | Presence: “People in or regularly in your included locations” on each campaign |
 | Confirm | Language = English (Settings column currently shows `—`) |
 | Yes | Keywords: Umrah umrah/hajj/saudi · NYC nyc/usa/jfk · Turkey turkey/istanbul |
 | Yes | Keyword final URLs: Umrah / NYC promo paths · Turkey `/plans/turkey` |
 | Yes | Shared list `Noorlink Core Negatives` — `content/ads/negative-keywords.md` |
-| **No** | RSA copy: Umrah + NYC still say “plans for Turkey” — edit before Enable |
+| Yes | RSA copy: Umrah “plans for Umrah” · NYC “plans for New York” |
 | Optional | NYC sitelink → `/guides/nyc` |
 | **No** | Access wholesale wallet check, then Enable (do not raise past $10/day week one) |
 

@@ -1,8 +1,8 @@
 # Wave 1 go-live audit
 
 **Account:** `700-882-9846`  
-**Audited:** 14 Dec 2026 (America/Los_Angeles)  
-**Verdict:** **Not ready to Enable** — 3 blockers left (France, RSA copy, Access wallet). Everything else is green or acceptable at $10/day paused.
+**Audited:** 14 Dec 2026 (America/Los_Angeles) · **RSA/France rechecked same day**  
+**Verdict:** **Almost ready** — Ads setup pass except confirm Presence + English, then **Access wallet**, then Enable.
 
 ## Scorecard
 
@@ -13,27 +13,25 @@
 | Networks | Pass | **Google search** only (Search partners off) on Settings |
 | Geos — Umrah | Pass | Canada; United Kingdom; United States |
 | Geos — Turkey | Pass | United Kingdom; United States |
-| Geos — NYC | **Fail** | Canada; United Kingdom only — **France missing** |
-| Presence | Confirm | Not shown on Settings table; open each campaign → Locations → Location options → “People in or regularly in your included locations” |
-| Language | Confirm | Settings Language column shows `—` (often = all languages). Set **English** on all three if not already |
+| Geos — NYC | Pass | Canada; **France**; United Kingdom (US off) |
+| Presence | Confirm | Open each campaign → Locations → Location options → “People in or regularly in your included locations” |
+| Language | Confirm | Settings Language column shows `—`. Set **English** on all three if not already |
 | Keywords | Pass | Exact+phrase themed correctly per campaign |
 | Keyword final URLs | Pass | Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` · NYC `/plans/usa?promo=INSIDER-DEC26` · Turkey `/plans/turkey` |
 | Negatives | Pass | Shared `Noorlink Core Negatives` on all three (see `negative-keywords.md`) |
-| RSA copy | **Fail** | Umrah + NYC still say “plans for **Turkey**” in description |
-| NYC sitelink `/guides/nyc` | Optional | Not required to Enable; add when convenient |
+| RSA copy | Pass | Umrah → “plans for **Umrah**” · NYC → “plans for **New York**” (Turkey campaign unchanged) |
+| NYC sitelink `/guides/nyc` | Optional | Not required to Enable |
 | Purchase conversion | Pass | Tag Assistant verified earlier; `AW-18632060503` |
-| Access wallet | **Fail (human)** | Confirm wholesale balance can cover a few Saudi 10–50GB orders |
-| Enable | **Do not** | Only after Fail rows above are cleared |
+| Access wallet | **Human** | Confirm wholesale balance can cover a few Saudi 10–50GB orders |
+| Enable | **Human** | Only after Presence/Language confirm + wallet |
 
-## Human fix list (before Enable)
+## Your part (before Enable)
 
-1. **NYC → add France** (Locations). Wait for Save spinner to finish; do not navigate away mid-save.
-2. **RSA copy** — edit Umrah + NYC responsive search ads: replace Turkey destination language with Umrah / New York (holiday arrival). Keep display path `www.noorlink.co`. Keyword final URLs already land correctly.
-3. **Presence** — confirm on each campaign (not Interest / people searching for locations).
-4. **Language** — set English if Settings still shows blank/`—`.
-5. **Access wallet** — confirm balance / auto-refill on Access (not Zesimo).
-6. **Enable** the three paused campaigns only. Do not raise past $10/day in week one.
-7. Optional: NYC sitelink → `https://www.noorlink.co/guides/nyc`. Detach leftover `NL Turkey Wave1 #2` from the negative list if it still appears.
+1. **Presence** — confirm on each campaign (not Interest).
+2. **Language** — set English if still blank/`—`.
+3. **Access wallet** — confirm balance / auto-refill on Access (not Zesimo).
+4. **Enable** the three paused campaigns. Do not raise past $10/day in week one.
+5. Optional: NYC sitelink → `https://www.noorlink.co/guides/nyc`.
 
 ## Do not change at Enable
 
