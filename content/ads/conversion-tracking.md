@@ -1,7 +1,8 @@
 # Google Ads conversion tracking (NoorLink)
 
 **Status:** GA4 + Ads Goals created. Site env wired. **Tag Assistant Purchase verified** (12 Dec 2026 evening, America/Los_Angeles).  
-**Live in Ads (14 Dec 2026, America/Los_Angeles):** three Search campaigns exist with Wave 1 budgets. **All paused / not eligible — $0 spend.** Do not Enable until the finish checklist below is done and Access wallet is checked.
+**Live in Ads (14 Dec 2026, America/Los_Angeles):** three Search campaigns exist with Wave 1 budgets. **All paused / not eligible — $0 spend.**  
+**Go-live audit:** `content/ads/wave1-golive-audit.md` — Ads blockers cleared (France + RSA). Confirm Presence/English, then Access wallet, then Enable.
 
 ## Google Ads account
 
@@ -31,18 +32,20 @@ USA ad group should lead with New York holiday arrival language (maps/rideshare 
 
 | Done | Item |
 | --- | --- |
-| Yes | Three campaigns named + budgets $5 / $3.50 / $1.50 |
+| Yes | Three campaigns named + budgets $5 / $3.50 / $1.50 — all paused, $0 |
+| Yes | Ad groups enabled (incl. Turkey AG) under paused campaigns |
+| Yes | Networks: Google search only (Search partners off) |
 | Yes | Umrah locations: UK + US + Canada |
 | Yes | Turkey locations: **UK + US only** |
-| Partial | NYC locations: **UK + Canada** (US removed). **France still missing** — add before Enable |
-| Partial | Presence: “People in or regularly in your included locations” on each campaign (confirm in Campaign settings → Locations) |
-| Yes | Search partners off (Display off) on the seed campaign pattern |
-| Yes | Keywords swapped: Umrah → umrah/hajj/saudi esim; NYC → nyc/usa/jfk esim; Turkey → turkey/istanbul |
-| Yes | Keyword-level final URLs set: Umrah `/hajj-umrah?promo=INSIDER-UMRAH27` · NYC `/plans/usa?promo=INSIDER-DEC26` · Turkey `/plans/turkey` |
-| Yes | Shared list `Noorlink Core Negatives` on all three Wave 1 campaigns — inventory + rules in `content/ads/negative-keywords.md` |
-| Partial | RSA ad copy still mentions Turkey on Umrah/NYC ads — replace headlines/descriptions before Enable (landing URLs already correct via keywords) |
-| No | Optional NYC sitelink → `/guides/nyc` |
-| No | Access wholesale wallet check, then Enable (do not raise past $10/day week one) |
+| Yes | NYC locations: UK + Canada + **France** (US removed) |
+| Confirm | Presence: “People in or regularly in your included locations” on each campaign |
+| Confirm | Language = English (Settings column currently shows `—`) |
+| Yes | Keywords: Umrah umrah/hajj/saudi · NYC nyc/usa/jfk · Turkey turkey/istanbul |
+| Yes | Keyword final URLs: Umrah / NYC promo paths · Turkey `/plans/turkey` |
+| Yes | Shared list `Noorlink Core Negatives` — `content/ads/negative-keywords.md` |
+| Yes | RSA copy: Umrah “plans for Umrah” · NYC “plans for New York” |
+| Optional | NYC sitelink → `/guides/nyc` |
+| **No** | Access wholesale wallet check, then Enable (do not raise past $10/day week one) |
 
 ## Where the ads are seen
 
