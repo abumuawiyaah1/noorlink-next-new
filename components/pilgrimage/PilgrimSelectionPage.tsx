@@ -379,6 +379,15 @@ export function PilgrimSelectionPage({
     useState<PilgrimRouteKey>("saudi-morocco");
   const [routePack, setRoutePack] = useState<PilgrimRoutePackKey>("premium");
   const [compatibilityOpen, setCompatibilityOpen] = useState(false);
+  const [isPaidUmrahLanding, setIsPaidUmrahLanding] = useState(
+    () => normalizePromoCode(initialPromo) === "INSIDER-UMRAH27",
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("gclid")) setIsPaidUmrahLanding(true);
+  }, []);
 
   // Keep selected unlimited length valid when catalog only has 7/10d.
   useEffect(() => {
@@ -626,9 +635,11 @@ export function PilgrimSelectionPage({
               <span className="plans-page__eyebrow">{localizedBrandLine(locale)}</span>
               <p className="plans-page__tagline">{pil.tagline}</p>
             </div>
-            <div className="plans-page__search-wrap">
-              <CountrySearch placeholder={dict.plansPage.searchOther} />
-            </div>
+            {!isPaidUmrahLanding ? (
+              <div className="plans-page__search-wrap">
+                <CountrySearch placeholder={dict.plansPage.searchOther} />
+              </div>
+            ) : null}
             <h1 className="plans-page__destination">
               <span className="plans-page__destination-flag" aria-hidden="true">
                 🇸🇦
@@ -668,24 +679,38 @@ export function PilgrimSelectionPage({
                 </button>
               </div>
 
-              <TrustProofBanner className="trust-proof-banner--pilgrim" />
-
-              <div className="plans-reassurance">
-                <span>{pil.reassurance1}</span>
-                <span>{pil.reassurance2}</span>
-                <span>{pil.reassurance3}</span>
-              </div>
-
-              <PilgrimCarrierRow />
-
-              <PilgrimageInspiration />
-
-              <h2 className="plans-picker__title">{pil.pickerTitle}</h2>
-              <p className="plans-picker__hint">{pil.pickerHint}</p>
               {promo ? (
                 <p className="pilgrim-ads-promo" role="status">
                   {t(dict, "pilgrimagePage.adsPromoBanner", { code: promo })}
                 </p>
+              ) : null}
+
+              {isPaidUmrahLanding ? (
+                <>
+                  <h2 id="pilgrim-plans" className="plans-picker__title">
+                    {pil.pickerTitle}
+                  </h2>
+                  <p className="plans-picker__hint">{pil.pickerHint}</p>
+                </>
+              ) : null}
+
+              {!isPaidUmrahLanding ? (
+                <>
+                  <TrustProofBanner className="trust-proof-banner--pilgrim" />
+
+                  <div className="plans-reassurance">
+                    <span>{pil.reassurance1}</span>
+                    <span>{pil.reassurance2}</span>
+                    <span>{pil.reassurance3}</span>
+                  </div>
+
+                  <PilgrimCarrierRow />
+
+                  <PilgrimageInspiration />
+
+                  <h2 className="plans-picker__title">{pil.pickerTitle}</h2>
+                  <p className="plans-picker__hint">{pil.pickerHint}</p>
+                </>
               ) : null}
             </>
           )}
@@ -724,7 +749,11 @@ export function PilgrimSelectionPage({
           )}
 
           {!loading && !error && localizedTiers.length > 0 && (
-            <section className="pilgrim-grid" aria-label={pil.gridAria}>
+            <section
+              className="pilgrim-grid"
+              aria-label={pil.gridAria}
+              id={isPaidUmrahLanding ? undefined : "pilgrim-plans"}
+            >
               {localizedTiers.map((tier) => (
                 <TierCard
                   key={tier.key}
@@ -752,6 +781,18 @@ export function PilgrimSelectionPage({
               ))}
             </section>
           )}
+
+          {!loading && !error && localizedTiers.length > 0 && isPaidUmrahLanding ? (
+            <>
+              <div className="plans-reassurance">
+                <span>{pil.reassurance1}</span>
+                <span>{pil.reassurance2}</span>
+                <span>{pil.reassurance3}</span>
+              </div>
+              <PilgrimCarrierRow />
+              <TrustProofBanner className="trust-proof-banner--pilgrim" />
+            </>
+          ) : null}
 
           {!loading && !error && localizedTiers.length > 0 && (
             <section

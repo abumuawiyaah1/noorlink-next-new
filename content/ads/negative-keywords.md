@@ -104,6 +104,14 @@ pixel fold
 unlock phone
 ```
 
+### Competitor brand (Umrah search terms, Dec 2026)
+
+```
+wadi
+```
+
+Phrase match — blocks comparison clicks like `wadi esim for saudi arabia` (paid, zero checkout intent for NoorLink).
+
 ## After Enable (week one)
 
 1. Pull search terms 2–3× in week one.
