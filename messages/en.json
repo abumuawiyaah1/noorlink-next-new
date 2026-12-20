@@ -777,7 +777,7 @@
     "reassurance3": "24/7 WhatsApp Support",
     "pickerTitle": "Choose your Umrah or Hajj eSIM plan",
     "pickerHint": "Connected Pilgrim 10GB is selected. Change it if you need more data or a day-pass, then continue to checkout. Fixed Saudi packs or honest unlimited (3GB/day, then 1 Mbps). Hotspot included on every plan.",
-    "adsPromoBanner": "Code {code} is ready — 10% off applies at checkout.",
+    "adsPromoBanner": "Your 10% off is applied — checkout with code {code} (pre-filled from this link).",
     "loadingPlans": "Loading Plans…",
     "errorTitle": "Could Not Load Plans",
     "errorHint": "Please try again shortly, or {whatsapp}.",
