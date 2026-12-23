@@ -1,7 +1,7 @@
 # Wave G — G.1 live orphans · G.2 staged hold
 
-**Status:** G.1 indexed (6 Destinations orphans) · G.2 still staged (6)  
-**Date:** 2026-12-12 (America/Los_Angeles)
+**Status:** G.1 + G.2 indexed (12 Wave G hubs live in sitemap)  
+**Date:** G.2 flipped 2026-12-22 (America/Los_Angeles)
 
 ## Commercial rationale
 
@@ -16,16 +16,15 @@
 
 guatemala · honduras · belize · cayman-islands · uruguay · bolivia
 
-## G.2 — staged (`isIndexed: false`)
+## G.2 — indexed (in sitemap)
 
 cambodia · bulgaria · algeria · bangladesh · ethiopia · zambia
 
-## Flip G.2 checklist
+## G.2 ship checklist
 
-- [ ] G.1 + A–C showing Indexed movement in GSC  
-- [ ] `npm run pseo:quality` green  
-- [ ] Set `isIndexed: true` on the six G.2 slugs in one PR  
-- [ ] Sparse URL Inspection only  
+- [x] `npm run pseo:quality` green (Dec 2026)  
+- [x] `isIndexed: true` on six G.2 slugs  
+- [ ] Sparse URL Inspection in GSC for the six new hubs  
 
 ## Do not
 

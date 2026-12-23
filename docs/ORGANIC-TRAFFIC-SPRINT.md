@@ -45,9 +45,20 @@ Also submit / update sitemap: `https://noorlink.co/sitemap.xml`
 | G.1: 6 Destinations orphans indexed | Closes browse→guide gap (Guatemala, Honduras, Belize, Cayman, Uruguay, Bolivia) |
 | Remaining 6 Wave G staged | Ready later — no crawl spend yet |
 
+## G.2 — request indexing (after deploy)
+
+| URL |
+| --- |
+| https://noorlink.co/esim/cambodia |
+| https://noorlink.co/esim/bulgaria |
+| https://noorlink.co/esim/algeria |
+| https://noorlink.co/esim/bangladesh |
+| https://noorlink.co/esim/ethiopia |
+| https://noorlink.co/esim/zambia |
+
 ## Do not do this week
 
-- Flip Cambodia / Bulgaria / Algeria / Bangladesh / Ethiopia / Zambia yet  
+- ~~Flip Cambodia / Bulgaria / Algeria / Bangladesh / Ethiopia / Zambia yet~~ *(G.2 shipped Dec 2026)*  
 - Add Russia / Ukraine / Venezuela hubs  
 - Blindly request indexing for all 86 hubs (quota + noise)
 
