@@ -2,7 +2,8 @@
 
 **Campaign:** `NL Umrah Wave1` (`24628394297`)  
 **Landing:** `/hajj-umrah?promo=INSIDER-UMRAH27`  
-**Updated:** 20 Dec 2026 (America/Los_Angeles)
+**Updated:** 22 Dec 2026 (America/Los_Angeles)  
+**Season:** High Umrah + pre-Ramadan 2027 — see `umrah-ramadan-season-2027.md`
 
 ## Reality check (sample size)
 
@@ -19,10 +20,11 @@ At ~**87 impressions / 9 clicks** in the first window, **zero purchases is norma
 | **Click: `wadi esim for saudi arabia`** | Phrase negative `wadi` on shared list |
 | **Impressions: cheap / cheapest** | Keep positives; optional negatives only if spend rises with no checkout |
 
-## Site (done / live after deploy)
+## Site (live)
 
-- **Paid Umrah layout** when `promo=INSIDER-UMRAH27` or `gclid` is present: hide destination search, show promo + plan cards above inspiration gallery, trust/carriers below grid.
-- **Promo line** moved up; checkout still carries `promo` via `withAttribution`.
+- **Paid Umrah layout** when `promo=INSIDER-UMRAH27` or `gclid`: season kicker, promo banner first, plans above gallery, **no** Turkey/Egypt/Morocco route grid (single-minded Saudi checkout).
+- Sticky bar: **Continue to Checkout** on paid layout.
+- Homepage **Umrah promo** + organic `/esim/saudi-arabia` → Hajj & Umrah plans.
 
 ## Google Ads — do next (human or agent)
 

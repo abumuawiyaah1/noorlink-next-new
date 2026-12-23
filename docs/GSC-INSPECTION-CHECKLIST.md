@@ -25,6 +25,15 @@ https://noorlink.co/esim/indonesia
 https://noorlink.co/esim/morocco
 ```
 
+## Umrah season (high intent)
+
+```
+https://noorlink.co/hajj-umrah
+https://noorlink.co/esim/saudi-arabia
+https://noorlink.co/help/umrah-esim-before-you-fly
+https://noorlink.co/help/hajj-umrah-phone-check
+```
+
 ## Compare + arrival clusters
 
 ```
