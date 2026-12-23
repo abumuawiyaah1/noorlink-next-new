@@ -8,6 +8,15 @@
   max-width: 1180px;
 }
 
+.pilgrim-paid-season-kicker {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ff9500;
+}
+
 .pilgrim-ads-promo {
   margin: 0 0 1.35rem;
   padding: 0.85rem 1rem;
@@ -17,6 +26,13 @@
   color: #111827;
   font-size: 0.95rem;
   line-height: 1.45;
+}
+
+.pilgrim-ads-promo--lead {
+  margin-top: 0;
+  background: #ffffff;
+  border-color: rgba(255, 149, 0, 0.35);
+  box-shadow: 0 1px 0 rgba(15, 61, 62, 0.06);
 }
 
 .pilgrim-ads-promo code,

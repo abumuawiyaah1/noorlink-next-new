@@ -333,7 +333,7 @@
     "storyLead": "Dos cosas para disfrutar en {country} esta temporada:"
   },
   "umrahPromo": {
-    "seasonKicker": "Temporada de Umrah · invierno–primavera",
+    "seasonKicker": "Temporada de Umrah · antes de Ramadán",
     "title": "Conectividad para Umrah — instálala antes de volar",
     "body": "Planes dedicados para Meca y Medina con hotspot para coordinar a la familia. Instálala en casa para que mapas y mensajes funcionen al salir del Wi‑Fi de Yeda o Medina — no en el mostrador del aeropuerto.",
     "ctaPlans": "Ver planes de Hajj y Umrah",
@@ -779,6 +779,8 @@
     "pickerTitle": "Elige tu plan eSIM de Umrah o Hajj",
     "pickerHint": "Peregrino Conectado 10GB está seleccionado. Cámbialo si necesitas más datos o un pase diario, luego continúa al pago. Paquetes fijos de Arabia Saudita o ilimitado honesto (3 GB/día, luego 1 Mbps). Hotspot incluido en todos los planes.",
     "adsPromoBanner": "El código {code} está listo: 10% de descuento se aplica en el pago.",
+    "paidSeasonKicker": "Alta temporada de Umrah · prep. Ramadán — instala antes de volar",
+    "paidSeasonSub": "Planes en La Meca y Medina con hotspot · 10% con tu código en el pago",
     "loadingPlans": "Cargando planes…",
     "errorTitle": "No se pudieron cargar los planes",
     "errorHint": "Inténtalo de nuevo en un momento o {whatsapp}.",

@@ -332,7 +332,7 @@
     "storyLead": "Two things to enjoy in {country} this season:"
   },
   "umrahPromo": {
-    "seasonKicker": "Umrah season · Winter–spring",
+    "seasonKicker": "Umrah season · pre-Ramadan prep",
     "title": "Umrah connectivity — install before you fly",
     "body": "Dedicated Makkah and Madinah plans with hotspot for family coordination. Install at home so maps and group messages work when you leave Jeddah or Madinah Wi‑Fi — not at the airport kiosk.",
     "ctaPlans": "View Hajj & Umrah plans",
@@ -778,6 +778,8 @@
     "pickerTitle": "Choose your Umrah or Hajj eSIM plan",
     "pickerHint": "Connected Pilgrim 10GB is selected. Change it if you need more data or a day-pass, then continue to checkout. Fixed Saudi packs or honest unlimited (3GB/day, then 1 Mbps). Hotspot included on every plan.",
     "adsPromoBanner": "Your 10% off is applied — checkout with code {code} (pre-filled from this link).",
+    "paidSeasonKicker": "High Umrah season · Ramadan prep — install before you fly",
+    "paidSeasonSub": "Makkah & Madinah plans with hotspot · 10% off with your ad code at checkout",
     "loadingPlans": "Loading Plans…",
     "errorTitle": "Could Not Load Plans",
     "errorHint": "Please try again shortly, or {whatsapp}.",

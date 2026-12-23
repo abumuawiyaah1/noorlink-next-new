@@ -640,6 +640,9 @@ export function PilgrimSelectionPage({
                 <CountrySearch placeholder={dict.plansPage.searchOther} />
               </div>
             ) : null}
+            {isPaidUmrahLanding ? (
+              <p className="pilgrim-paid-season-kicker">{pil.paidSeasonKicker}</p>
+            ) : null}
             <h1 className="plans-page__destination">
               <span className="plans-page__destination-flag" aria-hidden="true">
                 🇸🇦
@@ -649,7 +652,7 @@ export function PilgrimSelectionPage({
               </span>
             </h1>
             <p className="plans-page__regional-sub">
-              {pil.regionalSub}
+              {isPaidUmrahLanding ? pil.paidSeasonSub : pil.regionalSub}
             </p>
           </header>
         </CountryPlansHero>
@@ -657,6 +660,11 @@ export function PilgrimSelectionPage({
         <div className="pilgrim-page__inner plans-page__inner">
           {!loading && !error && tiers.length > 0 && (
             <>
+              {isPaidUmrahLanding && promo ? (
+                <p className="pilgrim-ads-promo pilgrim-ads-promo--lead" role="status">
+                  {t(dict, "pilgrimagePage.adsPromoBanner", { code: promo })}
+                </p>
+              ) : null}
               <div className="plans-trust">
                 <div className="plans-trust__copy">
                   <p className="plans-trust__network">
@@ -679,7 +687,7 @@ export function PilgrimSelectionPage({
                 </button>
               </div>
 
-              {promo ? (
+              {promo && !isPaidUmrahLanding ? (
                 <p className="pilgrim-ads-promo" role="status">
                   {t(dict, "pilgrimagePage.adsPromoBanner", { code: promo })}
                 </p>
@@ -794,7 +802,7 @@ export function PilgrimSelectionPage({
             </>
           ) : null}
 
-          {!loading && !error && localizedTiers.length > 0 && (
+          {!loading && !error && localizedTiers.length > 0 && !isPaidUmrahLanding && (
             <section
               className="pilgrim-routes"
               aria-labelledby="pilgrim-routes-title"
@@ -966,6 +974,7 @@ export function PilgrimSelectionPage({
             </div>
           )}
 
+          {!isPaidUmrahLanding ? (
           <section
             className="pilgrim-gift-downloads"
             aria-labelledby="pilgrim-gift-downloads-title"
@@ -1000,7 +1009,9 @@ export function PilgrimSelectionPage({
               })}
             </ul>
           </section>
+          ) : null}
 
+          {!isPaidUmrahLanding ? (
           <section className="pilgrim-compare" aria-labelledby="pilgrim-compare-title">
             <h2 id="pilgrim-compare-title" className="pilgrim-compare__title">
               {compareTable.title}
@@ -1030,6 +1041,7 @@ export function PilgrimSelectionPage({
               </table>
             </div>
           </section>
+          ) : null}
         </div>
 
         {activePlan && (
@@ -1048,7 +1060,7 @@ export function PilgrimSelectionPage({
               className="pilgrim-sticky-cta__button"
               aria-disabled={!checkoutReady}
             >
-              {dict.common.continue}
+              {isPaidUmrahLanding ? pil.continueCheckout : dict.common.continue}
             </a>
           </div>
         )}
