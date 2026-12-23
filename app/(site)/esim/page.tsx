@@ -7,7 +7,9 @@ import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/path";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
 import {
+  buildPseoIndexItemListJsonLd,
   getIndexedPseoDestinations,
+  getOrganicPriorityPseoDestinations,
   getPseoLocaleCopy,
   pseoHubPath,
 } from "@/lib/pseo";
@@ -30,10 +32,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function EsimGuidesIndexPage() {
   const locale = await getRequestLocale();
   const dict = getDictionary(locale);
+  const priority = getOrganicPriorityPseoDestinations();
+  const prioritySlugs = new Set(priority.map((d) => d.slug));
   const hubs = getIndexedPseoDestinations();
+  const itemListLd = buildPseoIndexItemListJsonLd(
+    priority,
+    dict.pseo.indexPriorityTitle,
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
+      />
       <SiteHeader />
       <Breadcrumbs
         items={[
@@ -47,8 +59,36 @@ export default async function EsimGuidesIndexPage() {
           <h1 className="pseo-hub__title">{dict.pseo.indexTitle}</h1>
           <p className="pseo-hub__intro">{dict.pseo.indexDescription}</p>
         </header>
+        <section
+          className="pseo-index__priority"
+          aria-labelledby="pseo-index-priority-heading"
+        >
+          <h2 id="pseo-index-priority-heading" className="pseo-index__priority-title">
+            {dict.pseo.indexPriorityTitle}
+          </h2>
+          <p className="pseo-hub__intro pseo-index__priority-blurb">
+            {dict.pseo.indexPriorityBlurb}
+          </p>
+          <ul className="pseo-hub__related-list">
+            {priority.map((dest) => {
+              const copy = getPseoLocaleCopy(dest, locale);
+              return (
+                <li key={dest.slug}>
+                  <Link
+                    href={localizedPath(pseoHubPath(dest.slug), locale)}
+                    className="pseo-hub__text-link"
+                  >
+                    {copy.countryName}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+        <h2 className="pseo-index__all-title">{dict.pseo.indexAllTitle}</h2>
         <ul className="pseo-index__list">
           {hubs.map((dest) => {
+            if (prioritySlugs.has(dest.slug)) return null;
             const copy = getPseoLocaleCopy(dest, locale);
             return (
               <li key={dest.slug}>

@@ -278,6 +278,32 @@
   list-style: none;
 }
 
+.pseo-index__priority {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  background: var(--pseo-surface);
+  border: 1px solid rgba(15, 61, 62, 0.1);
+}
+
+.pseo-index__priority-title {
+  margin: 0 0 0.5rem;
+  color: var(--pseo-teal);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.pseo-index__priority-blurb {
+  margin: 0 0 1rem;
+}
+
+.pseo-index__all-title {
+  margin: 0 0 1rem;
+  color: var(--pseo-teal);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 .pseo-index__list {
   list-style: none;
   margin: 0 0 2rem;
