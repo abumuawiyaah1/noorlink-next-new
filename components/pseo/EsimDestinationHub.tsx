@@ -16,6 +16,7 @@ import {
   getRelatedIndexedPseo,
   pseoFaqCopyFromDict,
   pseoHubPath,
+  pseoHubPlansHref,
 } from "@/lib/pseo";
 
 type Props = {
@@ -46,7 +47,10 @@ export function EsimDestinationHub({
     return p.calcCreator;
   }, [gb, p]);
 
-  const plansHref = localizedPath(destination.plansPath, locale);
+  const plansHref = localizedPath(
+    pseoHubPlansHref(destination.plansPath, destination.slug),
+    locale,
+  );
   const airports = getPseoAirports(destination.slug);
   const airportList = formatPseoAirportList(destination.slug);
   const faqs: PseoFaqItem[] = useMemo(

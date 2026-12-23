@@ -33,6 +33,7 @@ export {
 export {
   buildPseoBreadcrumbJsonLd,
   buildPseoFaqJsonLd,
+  buildPseoIndexItemListJsonLd,
 } from "@/lib/pseo/jsonld";
 
 const WAVE_ORDER: Record<PseoWave, number> = {
@@ -71,12 +72,48 @@ export function getWaveAIndexedPseoDestinations(): PseoDestination[] {
  */
 export const HOMEPAGE_PSEO_EXTRA_SLUGS = [
   "saudi-arabia",
+  "usa",
+  "japan",
+  "uk",
+  "germany",
+  "india",
+  "philippines",
   "spain",
   "france",
   "italy",
   "brazil",
   "canada",
 ] as const;
+
+/** GSC inspection + SERP yield order — do not grow until Indexed share moves on these. */
+export const ORGANIC_PRIORITY_SLUGS = [
+  "turkey",
+  "uae",
+  "egypt",
+  "saudi-arabia",
+  "mexico",
+  "thailand",
+  "usa",
+  "japan",
+  "uk",
+  "spain",
+  "france",
+  "colombia",
+  "indonesia",
+  "morocco",
+] as const;
+
+export function getOrganicPriorityPseoDestinations(): PseoDestination[] {
+  const bySlug = new Map(
+    getIndexedPseoDestinations().map((d) => [d.slug, d] as const),
+  );
+  const ordered: PseoDestination[] = [];
+  for (const slug of ORGANIC_PRIORITY_SLUGS) {
+    const dest = bySlug.get(slug);
+    if (dest) ordered.push(dest);
+  }
+  return ordered;
+}
 
 export function getHomepagePseoDestinations(): PseoDestination[] {
   const extras = new Set<string>(HOMEPAGE_PSEO_EXTRA_SLUGS);
@@ -138,6 +175,39 @@ export function getPseoIndexableLocales(dest: PseoDestination): Locale[] {
 /** Document title tuned for “{country} eSIM” query CTR + install benefit. */
 export function pseoHubDocumentTitle(countryName: string): string {
   return `${countryName} eSIM | Install before you fly | NoorLink`;
+}
+
+/** Meta description for hubs — price in snippet when we have a live floor. */
+export function pseoHubMetaDescription(
+  intro: string,
+  opts?: { fromPriceUsd?: number | null },
+): string {
+  const trimmed = intro.trim();
+  const price =
+    opts?.fromPriceUsd != null && opts.fromPriceUsd > 0
+      ? opts.fromPriceUsd.toFixed(2)
+      : null;
+  const prefix = price
+    ? `Travel eSIM plans from $${price}. `
+    : "";
+  const bodyBase = trimmed.slice(0, 120).trim().replace(/\s+\S*$/, "");
+  const body = bodyBase || "Network tips and install-before-you-fly steps";
+  const suffix = " Install before you fly, then open live plans.";
+  return `${prefix}${body}.${suffix}`.slice(0, 160);
+}
+
+/** Hub primary CTA → plans with organic attribution for GA4/checkout. */
+export function pseoHubPlansHref(
+  plansPath: string,
+  hubSlug: string,
+): string {
+  const params = new URLSearchParams({
+    utm_source: "pseo",
+    utm_medium: "organic",
+    utm_content: hubSlug.trim().toLowerCase(),
+  });
+  const separator = plansPath.includes("?") ? "&" : "?";
+  return `${plansPath}${separator}${params.toString()}`;
 }
 
 export function getPseoLocaleCopy(dest: PseoDestination, locale: Locale) {

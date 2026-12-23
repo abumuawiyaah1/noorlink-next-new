@@ -34,7 +34,7 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - Hub HTML from CDN/ISR (aim TTFB ≪ origin DB)
 - No Supabase on the critical path for v1 page render
 - Unique Layer-A fields required before `is_indexed = true`
-- Waves A–F indexed (80 hubs); next wave = G (not seeded yet)
+- Waves A–F + G.1 + G.2 indexed (**92 hubs** in sitemap)
 
 ## Waves
 - **A (indexed):** turkey, thailand, mexico, colombia, dominican-republic, egypt, uae, morocco, indonesia, costa-rica
@@ -44,13 +44,13 @@ Organic acquisition for travel eSIM without ad spend. Hubs rank for “eSIM + co
 - **E (indexed):** norway, denmark, iceland, croatia, czechia, hungary, new-zealand, hong-kong, sri-lanka, pakistan, ecuador
 - **F (indexed):** finland, malta, romania, cyprus, fiji, taiwan, lebanon, tanzania, uganda, rwanda, senegal, tunisia
 - **G.1 (indexed):** guatemala, honduras, belize, cayman-islands, uruguay, bolivia *(Destinations browse orphans)*
-- **G.2 (staged):** cambodia, bulgaria, algeria, bangladesh, ethiopia, zambia
+- **G.2 (indexed):** cambodia, bulgaria, algeria, bangladesh, ethiopia, zambia
 
 ## Wave G — CFO policy
 See `docs/PSEO-WAVE-G.md` and `docs/ORGANIC-TRAFFIC-SPRINT.md`.
 
 - **G.1 indexed now** — closes Destinations browse → guide gap for countries already on the site.  
-- **G.2 stays staged** until GSC Indexed share on A–C improves.  
+- **G.2 indexed** Dec 2026; next lever is **yield on priority corridors** (`ORGANIC_PRIORITY_SLUGS`).  
 - Skipped for G: israel, paraguay, venezuela, russia, ukraine.
 
 ## Growth playbook (do this, not 10×20 thin waves)

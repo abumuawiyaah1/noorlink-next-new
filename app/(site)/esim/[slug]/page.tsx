@@ -21,6 +21,7 @@ import {
   isPseoIndexable,
   pseoFaqCopyFromDict,
   pseoHubDocumentTitle,
+  pseoHubMetaDescription,
 } from "@/lib/pseo";
 import { buildPageMetadata } from "@/lib/seo";
 import "@/styles/pseo-hub.css";
@@ -56,11 +57,13 @@ export async function generateMetadata({
   const copy = getPseoLocaleCopy(destination, locale);
   const path = `/esim/${destination.slug}`;
 
-  const metaBase = copy.intro.slice(0, 135).trim().replace(/\s+\S*$/, "");
-  const description = `${metaBase}. Install before you fly — then open live plans.`.slice(
-    0,
-    160,
-  );
+  const priceCountryId =
+    destination.slug === "saudi-arabia" ? "saudi-arabia" : destination.slug;
+  const prices = await fetchDestinationStartingPrices([priceCountryId]);
+  const starting = prices[priceCountryId];
+  const description = pseoHubMetaDescription(copy.intro, {
+    fromPriceUsd: starting?.amount ?? null,
+  });
 
   return buildPageMetadata({
     title: pseoHubDocumentTitle(copy.countryName),

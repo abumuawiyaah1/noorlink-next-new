@@ -1,4 +1,5 @@
 import type { PseoFaqItem } from "@/lib/pseo/types";
+import type { PseoDestination } from "@/lib/pseo/types";
 import { absoluteUrl } from "@/lib/seo";
 
 type BreadcrumbInput = { name: string; path: string };
@@ -27,6 +28,24 @@ export function buildPseoBreadcrumbJsonLd(items: BreadcrumbInput[]) {
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+/** ItemList for /esim priority corridor (organic discovery). */
+export function buildPseoIndexItemListJsonLd(
+  hubs: PseoDestination[],
+  listName: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: listName,
+    itemListElement: hubs.map((dest, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: dest.locales.en.countryName,
+      url: absoluteUrl(`/esim/${dest.slug}`),
     })),
   };
 }

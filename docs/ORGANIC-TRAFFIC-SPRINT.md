@@ -2,9 +2,21 @@
 
 **CFO rule:** Traffic comes from **indexed pages that earn clicks**, not from minting more thin URLs.
 
+**Playbook:** `docs/ORGANIC-ENGINE-PLAYBOOK.md` · Priority slugs in code: `ORGANIC_PRIORITY_SLUGS`
+
+## GSC baseline (22 Dec 2026 export)
+
+| Metric | Value |
+| --- | --- |
+| Indexed | ~30 |
+| Discovered – not indexed | ~228 |
+| Crawled – not indexed | 0 |
+
+Most not-indexed URLs are **queue**, not errors. Focus on **priority corridors** + SERP CTR, not more sitemap rows.
+
 ## Ship order
 
-1. **Merge PR #19** (`cursor/pseo-index-yield-f74b`) to production  
+1. Merge organic yield PR to production  
 2. Wait for Cloudflare Workers deploy  
 3. In **Google Search Console** (manual, ~15 min):
 
