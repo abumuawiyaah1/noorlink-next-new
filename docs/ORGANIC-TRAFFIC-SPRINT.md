@@ -46,6 +46,8 @@ Do these first (refreshed titles/intros + homepage links):
 
 Also submit / update sitemap: `https://noorlink.co/sitemap.xml`
 
+**Copy-paste list:** `docs/GSC-INSPECTION-CHECKLIST.md`
+
 ## What this PR already does for traffic
 
 | Lever | Effect |

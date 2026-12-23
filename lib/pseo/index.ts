@@ -182,18 +182,26 @@ export function pseoHubMetaDescription(
   intro: string,
   opts?: { fromPriceUsd?: number | null },
 ): string {
-  const trimmed = intro.trim();
+  const maxLen = 160;
+  const trimmed = intro.trim().replace(/\s+/g, " ");
   const price =
     opts?.fromPriceUsd != null && opts.fromPriceUsd > 0
       ? opts.fromPriceUsd.toFixed(2)
       : null;
-  const prefix = price
-    ? `Travel eSIM plans from $${price}. `
-    : "";
-  const bodyBase = trimmed.slice(0, 120).trim().replace(/\s+\S*$/, "");
-  const body = bodyBase || "Network tips and install-before-you-fly steps";
-  const suffix = " Install before you fly, then open live plans.";
-  return `${prefix}${body}.${suffix}`.slice(0, 160);
+  const prefix = price ? `Plans from $${price}. ` : "";
+  const suffix = " Install before you fly — open live plans.";
+  const budget = maxLen - prefix.length - suffix.length - 1; // room for trailing period on body
+  const fallback = "Network tips, carriers, and install-before-you-fly steps";
+  let body =
+    budget >= 48
+      ? trimmed.length <= budget
+        ? trimmed
+        : trimmed.slice(0, budget).trim().replace(/\s+\S*$/, "").replace(/[—–-]\s*$/, "")
+      : fallback;
+  if (!body) body = fallback;
+  const out = `${prefix}${body}.${suffix}`;
+  if (out.length <= maxLen) return out;
+  return out.slice(0, maxLen).trim().replace(/\s+\S*$/, "");
 }
 
 /** Hub primary CTA → plans with organic attribution for GA4/checkout. */
