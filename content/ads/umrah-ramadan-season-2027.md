@@ -1,7 +1,8 @@
 # Umrah & pre-Ramadan season — ads + visibility playbook
 
 **Account:** `700-882-9846` · **Campaign:** `NL Umrah Wave1` (`24628394297`)  
-**Landing (always):** `https://noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27`  
+**Landing (always):** `https://www.noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27`  
+*(Use `www` in Google Ads — apex `noorlink.co` triggers destination mismatch with sitelinks.)*  
 **Updated:** 22 Dec 2026 (America/Los_Angeles)
 
 ## CFO framing (high season + Ramadan)
@@ -24,7 +25,7 @@ Ramadan **2027** is the next major pilgrimage-adjacent window (expected **Feb 20
 
 ## Google Ads — paste RSA (Umrah ad group)
 
-**Final URL:** `https://noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27`
+**Final URL:** `https://www.noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27`
 
 ### Headlines (pick 12–15)
 
@@ -61,10 +62,10 @@ Not sure your phone works? Free eSIM compatibility check. 24/7 WhatsApp help for
 
 | Text | URL |
 | --- | --- |
-| Umrah eSIM plans | `/hajj-umrah?promo=INSIDER-UMRAH27` |
-| Phone compatibility | `/help/hajj-umrah-phone-check` |
-| Install before you fly | `/help/umrah-esim-before-you-fly` |
-| WhatsApp support | `https://wa.me/` *(account number)* |
+| Umrah eSIM plans | `https://www.noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27` |
+| Phone compatibility | `https://www.noorlink.co/help/hajj-umrah-phone-check` |
+| Install before you fly | `https://www.noorlink.co/help/umrah-esim-before-you-fly` |
+| WhatsApp support | **Do not use sitelink** — `wa.me` fails domain match. Use callout **24/7 WhatsApp support** only. |
 
 ### Callouts
 

@@ -42,6 +42,7 @@ USA ad group should lead with New York holiday arrival language (maps/rideshare 
 | Confirm | Language = English (Settings column currently shows `—`) |
 | Yes | Keywords: Umrah umrah/hajj/saudi · NYC nyc/usa/jfk · Turkey turkey/istanbul |
 | Yes | Keyword final URLs: Umrah / NYC promo paths · Turkey `/plans/turkey` |
+| Yes | **Google Ads URLs use `https://www.noorlink.co/...`** — sitelinks must same domain; no `wa.me` sitelinks |
 | Yes | Shared list `Noorlink Core Negatives` — `content/ads/negative-keywords.md` |
 | Yes | RSA copy: Umrah “plans for Umrah” · NYC “plans for New York” |
 | Optional | NYC sitelink → `/guides/nyc` |
