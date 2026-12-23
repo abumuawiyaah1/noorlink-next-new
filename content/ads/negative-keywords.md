@@ -104,13 +104,19 @@ pixel fold
 unlock phone
 ```
 
-### Competitor brand (Umrah search terms, Dec 2026)
+### Competitor / price shopping (Umrah search terms, Dec 2026)
 
 ```
 wadi
+lebara
+maya
+bnesim
+cheapest
 ```
 
-Phrase match — blocks comparison clicks like `wadi esim for saudi arabia` (paid, zero checkout intent for NoorLink).
+Phrase match — blocks competitor brands and floor-price queries we do not win vs Nomad/Airalo on generic Saudi GB.
+
+`cheap` — watch; add phrase only after repeated spend with no checkout (Dec 2026: 1 click).
 
 ## After Enable (week one)
 
