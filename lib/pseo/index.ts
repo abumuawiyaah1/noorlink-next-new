@@ -173,7 +173,13 @@ export function getPseoIndexableLocales(dest: PseoDestination): Locale[] {
 }
 
 /** Document title tuned for “{country} eSIM” query CTR + install benefit. */
-export function pseoHubDocumentTitle(countryName: string): string {
+export function pseoHubDocumentTitle(
+  countryName: string,
+  slug?: string,
+): string {
+  if (slug === "saudi-arabia") {
+    return "Saudi Arabia & Umrah eSIM | Install before you fly | NoorLink";
+  }
   return `${countryName} eSIM | Install before you fly | NoorLink`;
 }
 

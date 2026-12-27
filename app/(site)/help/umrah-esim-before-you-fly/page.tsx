@@ -37,6 +37,16 @@ export default async function Page() {
         href: "/#device-checker",
         label: help.umrahBeforeFlySecondaryCta,
       }}
+      relatedLinks={[
+        {
+          href: "/esim/saudi-arabia",
+          label: help.umrahBeforeFlyHubLink,
+        },
+        {
+          href: "/compare/noorlink-vs-holafly",
+          label: help.umrahBeforeFlyCompareLink,
+        },
+      ]}
     />
   );
 }

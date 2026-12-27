@@ -734,6 +734,7 @@
     "ctaFaq": "Leer las preguntas frecuentes"
   },
   "helpPage": {
+    "relatedGuidesAria": "Guías relacionadas",
     "beforeFlyCrumb": "Antes de viajar",
     "beforeFlyTitle": "Antes de viajar — deja tus datos listos",
     "beforeFlyLede": "Instalada no es suficiente. Haz estas tres comprobaciones con Wi‑Fi para que mapas y mensajes funcionen al aterrizar.",
@@ -765,7 +766,9 @@
     "umrahBeforeFlyS4Title": "4. Al aterrizar en Arabia Saudita",
     "umrahBeforeFlyS4Body": "Activa la línea de viaje, habilita el roaming de datos en esa línea y configura Datos celulares / móviles en la eSIM de viaje. No elimines la eSIM si algo se ve raro — escribe al soporte por WhatsApp.",
     "umrahBeforeFlyPrimaryCta": "Ver planes eSIM de Umrah y Hajj",
-    "umrahBeforeFlySecondaryCta": "Revisión gratis del teléfono"
+    "umrahBeforeFlySecondaryCta": "Revisión gratis del teléfono",
+    "umrahBeforeFlyHubLink": "Guía eSIM Arabia Saudita (redes y aeropuertos)",
+    "umrahBeforeFlyCompareLink": "NoorLink vs Holafly — eSIM de viaje"
   },
   "pilgrimagePage": {
     "heroAlt": "Destino de peregrinación en Arabia Saudita",
@@ -1256,7 +1259,8 @@
     "hajjUmrahPlans": "Planes Hajj y Umrah",
     "liveKicker": "Precios iniciales en vivo",
     "liveTitle": "Mira desde cuánto empiezan los planes NoorLink",
-    "liveLede": "Precios reales “Desde” para viajes populares — Arabia Saudita (Hajj y Umrah), Turquía y Egipto. Entra para elegir un paquete.",
+    "liveLede": "Precios de inicio en corredores clave — Arabia Saudita (Hajj y Umrah), Turquía, EE. UU., EAU y Egipto. Abre planes o la guía gratuita en cada tarjeta.",
+    "hubGuideLink": "Guía gratuita eSIM para {country}",
     "saudiBlurb": "Planes de peregrinación para Meca y Medina",
     "plansAria": "Planes de {title}, {price}",
     "browseAllDestinations": "Ver todas las guías de destino →",
@@ -2250,10 +2254,12 @@
     "clusters": {
       "beforeYouFly": "Lista antes de volar",
       "umrahPrep": "Guía eSIM para Umrah",
+      "pilgrimagePlans": "Planes eSIM Hajj y Umrah",
       "destinations": "Ver guías eSIM por destino",
       "deviceCheck": "Comprobar compatibilidad del teléfono",
       "nycArrival": "Guía de llegada a NYC (primeras 2 horas)",
-      "istanbulArrival": "Guía de llegada a Estambul (primeras 2 horas)"
+      "istanbulArrival": "Guía de llegada a Estambul (primeras 2 horas)",
+      "esimCompare": "Comparar proveedores eSIM de viaje"
     },
     "fromPriceCta": "{price} — elige tu plan"
   }

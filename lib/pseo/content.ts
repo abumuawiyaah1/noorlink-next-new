@@ -221,10 +221,12 @@ export type PseoClusterLink = {
   labelKey:
     | "beforeYouFly"
     | "umrahPrep"
+    | "pilgrimagePlans"
     | "destinations"
     | "deviceCheck"
     | "nycArrival"
-    | "istanbulArrival";
+    | "istanbulArrival"
+    | "esimCompare";
 };
 
 /** Intent / help clusters that strengthen hubs without new country URLs. */
@@ -237,9 +239,21 @@ export function getPseoClusterLinks(
     { href: "/#device-checker", labelKey: "deviceCheck" },
     { href: "/esim", labelKey: "destinations" },
   ];
-  if (
+  if (dest.slug === "saudi-arabia") {
+    links.splice(1, 0, {
+      href: "/hajj-umrah",
+      labelKey: "pilgrimagePlans",
+    });
+    links.splice(2, 0, {
+      href: "/help/umrah-esim-before-you-fly",
+      labelKey: "umrahPrep",
+    });
+    links.splice(3, 0, {
+      href: "/compare/noorlink-vs-holafly",
+      labelKey: "esimCompare",
+    });
+  } else if (
     region === "middle-east" ||
-    dest.slug === "saudi-arabia" ||
     dest.slug === "egypt" ||
     dest.slug === "turkey"
   ) {
@@ -248,16 +262,24 @@ export function getPseoClusterLinks(
       labelKey: "umrahPrep",
     });
   }
+  if (dest.slug === "turkey") {
+    links.splice(1, 0, {
+      href: "/guides/istanbul",
+      labelKey: "istanbulArrival",
+    });
+    links.splice(2, 0, {
+      href: "/compare/noorlink-vs-holafly",
+      labelKey: "esimCompare",
+    });
+  }
   if (dest.slug === "usa") {
     links.splice(1, 0, {
       href: "/guides/nyc",
       labelKey: "nycArrival",
     });
-  }
-  if (dest.slug === "turkey") {
-    links.splice(1, 0, {
-      href: "/guides/istanbul",
-      labelKey: "istanbulArrival",
+    links.splice(2, 0, {
+      href: "/compare",
+      labelKey: "esimCompare",
     });
   }
   return links;

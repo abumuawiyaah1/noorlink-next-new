@@ -21,6 +21,7 @@ type ShortHelpGuidePageProps = {
   sections: ShortHelpGuideSection[];
   primaryCta: { href: string; label: string };
   secondaryCta?: { href: string; label: string };
+  relatedLinks?: { href: string; label: string }[];
 };
 
 export function ShortHelpGuidePage({
@@ -30,6 +31,7 @@ export function ShortHelpGuidePage({
   sections,
   primaryCta,
   secondaryCta,
+  relatedLinks,
 }: ShortHelpGuidePageProps) {
   const [locale] = useLocaleState();
   const dict = getDictionary(locale);
@@ -79,6 +81,19 @@ export function ShortHelpGuidePage({
               </Link>
             ) : null}
           </div>
+          {relatedLinks?.length ? (
+            <nav className="help-guide-related" aria-label={dict.helpPage.relatedGuidesAria}>
+              <ul>
+                {relatedLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={localizedPath(link.href, locale)}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
         </div>
       </main>
       <SiteFooter />
