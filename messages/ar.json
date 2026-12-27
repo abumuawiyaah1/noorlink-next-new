@@ -734,6 +734,7 @@
     "ctaFaq": "اقرأ الأسئلة الشائعة"
   },
   "helpPage": {
+    "relatedGuidesAria": "أدلة ذات صلة",
     "beforeFlyCrumb": "قبل أن تسافر",
     "beforeFlyTitle": "قبل أن تسافر — جهّز بياناتك",
     "beforeFlyLede": "التثبيت وحده لا يكفي. أجرِ هذه الفحوصات الثلاثة عبر Wi‑Fi لتعمل الخرائط والرسائل عند الوصول.",
@@ -765,7 +766,9 @@
     "umrahBeforeFlyS4Title": "4. عند الهبوط في السعودية",
     "umrahBeforeFlyS4Body": "فعّل خط السفر، وفعّل تجوال البيانات لذلك الخط، واضبط البيانات الخلوية / الجوال على eSIM السفر. لا تحذف الشريحة إن بدا شيء غريبًا — راسل دعم واتساب بدلًا من ذلك.",
     "umrahBeforeFlyPrimaryCta": "عرض خطط eSIM للعمرة والحج",
-    "umrahBeforeFlySecondaryCta": "فحص هاتف مجاني"
+    "umrahBeforeFlySecondaryCta": "فحص هاتف مجاني",
+    "umrahBeforeFlyHubLink": "دليل eSIM السعودية (الشبكات والمطارات)",
+    "umrahBeforeFlyCompareLink": "NoorLink مقابل Holafly لـ eSIM السفر"
   },
   "pilgrimagePage": {
     "heroAlt": "وجهة الحج والعمرة في السعودية",
@@ -1256,7 +1259,8 @@
     "hajjUmrahPlans": "خطط الحج والعمرة",
     "liveKicker": "أسعار البداية المباشرة",
     "liveTitle": "اطّلع على أسعار بداية خطط NoorLink",
-    "liveLede": "أسعار «من» حقيقية لرحلات شائعة — السعودية (الحج والعمرة) وتركيا ومصر. انتقل لاختيار الباقة.",
+    "liveLede": "أسعار البداية لمسارات مهمة — السعودية (الحج والعمرة) وتركيا والولايات المتحدة والإمارات ومصر. افتح الباقات أو الدليل المجاني في كل بطاقة.",
+    "hubGuideLink": "دليل eSIM مجاني لـ {country}",
     "saudiBlurb": "خطط حج وعمرة لمكة والمدينة",
     "plansAria": "خطط {title}، {price}",
     "browseAllDestinations": "اطّلع على كل أدلة الوجهات ←",
@@ -2250,10 +2254,12 @@
     "clusters": {
       "beforeYouFly": "قائمة ما قبل السفر",
       "umrahPrep": "دليل eSIM للعمرة",
+      "pilgrimagePlans": "باقات eSIM للحج والعمرة",
       "destinations": "تصفّح أدلة eSIM حسب الوجهة",
       "deviceCheck": "فحص توافق الهاتف مجاناً",
       "nycArrival": "دليل وصول نيويورك (أول ساعتين)",
-      "istanbulArrival": "دليل وصول إسطنبول (أول ساعتين)"
+      "istanbulArrival": "دليل وصول إسطنبول (أول ساعتين)",
+      "esimCompare": "مقارنة مزوّدي eSIM للسفر"
     },
     "fromPriceCta": "{price} — اختر باقتك"
   }

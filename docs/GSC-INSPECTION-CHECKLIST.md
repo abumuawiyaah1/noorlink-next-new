@@ -1,69 +1,69 @@
 # GSC URL Inspection checklist (copy-paste)
 
 **When:** After each organic deploy · **Time:** ~15 minutes  
-**Property:** `https://noorlink.co` · **Sitemap:** `https://noorlink.co/sitemap.xml`
+**Property:** `https://www.noorlink.co` · **Sitemap:** `https://www.noorlink.co/sitemap.xml`
 
 For each URL: **URL Inspection** → paste URL → **Request indexing** (only if eligible).
 
 ## Priority corridors
 
 ```
-https://noorlink.co/esim
-https://noorlink.co/esim/turkey
-https://noorlink.co/esim/uae
-https://noorlink.co/esim/egypt
-https://noorlink.co/esim/saudi-arabia
-https://noorlink.co/esim/mexico
-https://noorlink.co/esim/thailand
-https://noorlink.co/esim/usa
-https://noorlink.co/esim/japan
-https://noorlink.co/esim/uk
-https://noorlink.co/esim/spain
-https://noorlink.co/esim/france
-https://noorlink.co/esim/colombia
-https://noorlink.co/esim/indonesia
-https://noorlink.co/esim/morocco
+https://www.noorlink.co/esim
+https://www.noorlink.co/esim/turkey
+https://www.noorlink.co/esim/uae
+https://www.noorlink.co/esim/egypt
+https://www.noorlink.co/esim/saudi-arabia
+https://www.noorlink.co/esim/mexico
+https://www.noorlink.co/esim/thailand
+https://www.noorlink.co/esim/usa
+https://www.noorlink.co/esim/japan
+https://www.noorlink.co/esim/uk
+https://www.noorlink.co/esim/spain
+https://www.noorlink.co/esim/france
+https://www.noorlink.co/esim/colombia
+https://www.noorlink.co/esim/indonesia
+https://www.noorlink.co/esim/morocco
 ```
 
 ## Umrah season (high intent)
 
 ```
-https://noorlink.co/hajj-umrah
-https://noorlink.co/esim/saudi-arabia
-https://noorlink.co/help/umrah-esim-before-you-fly
-https://noorlink.co/help/hajj-umrah-phone-check
+https://www.noorlink.co/hajj-umrah
+https://www.noorlink.co/esim/saudi-arabia
+https://www.noorlink.co/help/umrah-esim-before-you-fly
+https://www.noorlink.co/help/hajj-umrah-phone-check
 ```
 
 ## Compare + arrival clusters
 
 ```
-https://noorlink.co/compare
-https://noorlink.co/guides/nyc
-https://noorlink.co/guides/istanbul
-https://noorlink.co/learn/nyc-first-two-hours
-https://noorlink.co/learn/istanbul-first-two-hours
+https://www.noorlink.co/compare
+https://www.noorlink.co/guides/nyc
+https://www.noorlink.co/guides/istanbul
+https://www.noorlink.co/learn/nyc-first-two-hours
+https://www.noorlink.co/learn/istanbul-first-two-hours
 ```
 
 ## Wave G.1
 
 ```
-https://noorlink.co/esim/guatemala
-https://noorlink.co/esim/cayman-islands
-https://noorlink.co/esim/honduras
-https://noorlink.co/esim/belize
-https://noorlink.co/esim/uruguay
-https://noorlink.co/esim/bolivia
+https://www.noorlink.co/esim/guatemala
+https://www.noorlink.co/esim/cayman-islands
+https://www.noorlink.co/esim/honduras
+https://www.noorlink.co/esim/belize
+https://www.noorlink.co/esim/uruguay
+https://www.noorlink.co/esim/bolivia
 ```
 
 ## Wave G.2
 
 ```
-https://noorlink.co/esim/cambodia
-https://noorlink.co/esim/bulgaria
-https://noorlink.co/esim/algeria
-https://noorlink.co/esim/bangladesh
-https://noorlink.co/esim/ethiopia
-https://noorlink.co/esim/zambia
+https://www.noorlink.co/esim/cambodia
+https://www.noorlink.co/esim/bulgaria
+https://www.noorlink.co/esim/algeria
+https://www.noorlink.co/esim/bangladesh
+https://www.noorlink.co/esim/ethiopia
+https://www.noorlink.co/esim/zambia
 ```
 
 ## After the list

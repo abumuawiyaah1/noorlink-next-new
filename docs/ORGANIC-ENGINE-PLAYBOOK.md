@@ -53,7 +53,7 @@ Full inspection checklist: `docs/ORGANIC-TRAFFIC-SPRINT.md`.
 
 ## Do this month
 
-- [ ] Complete GSC inspection list in `ORGANIC-TRAFFIC-SPRINT.md` (including G.2 six hubs).
+- [ ] Complete GSC inspection list in `docs/GSC-INSPECTION-CHECKLIST.md` (use **www** URLs; includes G.2 six hubs).
 - [ ] Hand-tune intros on **top 5** hubs with impressions but 0 clicks (check GSC query report).
 - [ ] Track first **organic** `purchase` in GA4; note landing page + `utm_content`.
 

@@ -66,7 +66,7 @@ export async function generateMetadata({
   });
 
   return buildPageMetadata({
-    title: pseoHubDocumentTitle(copy.countryName),
+    title: pseoHubDocumentTitle(copy.countryName, destination.slug),
     description,
     path,
     image: getCountryImage(destination.slug),

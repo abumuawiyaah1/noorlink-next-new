@@ -8,8 +8,16 @@ import { getDictionary, t } from "@/lib/i18n/dictionaries";
 import { localizeDestinationCard } from "@/lib/i18n/destinations";
 import { localizedPath } from "@/lib/i18n/path";
 import { useLocaleState } from "@/lib/i18n/use-locale";
+import { pseoHubPath } from "@/lib/pseo";
 
-const COMPARE_DESTINATION_IDS = ["saudi-arabia", "turkey", "egypt"] as const;
+/** High-intent organic corridors — mirrors GSC inspection priorities. */
+const COMPARE_DESTINATION_IDS = [
+  "saudi-arabia",
+  "turkey",
+  "usa",
+  "uae",
+  "egypt",
+] as const;
 
 export function CompareLiveDestinations() {
   const [locale] = useLocaleState();
@@ -48,28 +56,33 @@ export function CompareLiveDestinations() {
           const flag = getCountryFlag(card.priceCountryId);
           const blurb =
             card.id === "saudi-arabia" ? c.saudiBlurb : card.description;
+          const guideHref = localizedPath(pseoHubPath(card.id), locale);
 
           return (
-            <Link
-              key={card.id}
-              href={localizedPath(card.href, locale)}
-              className="esim-compare-plans__card"
-              aria-label={t(dict, "comparePage.plansAria", {
-                title: card.title,
-                price,
-              })}
-            >
-              <span className="esim-compare-plans__flag" aria-hidden="true">
-                {flag}
-              </span>
-              <strong>{card.title}</strong>
-              <span className="esim-compare-plans__blurb">{blurb}</span>
-              <span
-                className={`esim-compare-plans__price${hasLive ? "" : " is-pending"}`}
+            <article key={card.id} className="esim-compare-plans__card">
+              <Link
+                href={localizedPath(card.href, locale)}
+                className="esim-compare-plans__card-main"
+                aria-label={t(dict, "comparePage.plansAria", {
+                  title: card.title,
+                  price,
+                })}
               >
-                {price}
-              </span>
-            </Link>
+                <span className="esim-compare-plans__flag" aria-hidden="true">
+                  {flag}
+                </span>
+                <strong>{card.title}</strong>
+                <span className="esim-compare-plans__blurb">{blurb}</span>
+                <span
+                  className={`esim-compare-plans__price${hasLive ? "" : " is-pending"}`}
+                >
+                  {price}
+                </span>
+              </Link>
+              <Link href={guideHref} className="esim-compare-plans__guide">
+                {t(dict, "comparePage.hubGuideLink", { country: card.title })}
+              </Link>
+            </article>
           );
         })}
       </div>

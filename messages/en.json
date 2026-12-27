@@ -733,6 +733,7 @@
     "ctaFaq": "Read the FAQ"
   },
   "helpPage": {
+    "relatedGuidesAria": "Related guides",
     "beforeFlyCrumb": "Before you fly",
     "beforeFlyTitle": "Before you fly — make data ready",
     "beforeFlyLede": "Installed is not enough. Use these three checks on Wi‑Fi so maps and messages work when you land.",
@@ -764,7 +765,9 @@
     "umrahBeforeFlyS4Title": "4. At landing in Saudi Arabia",
     "umrahBeforeFlyS4Body": "Turn the travel line on, enable Data Roaming for that line, and set Cellular / Mobile Data to the travel eSIM. Do not delete the eSIM if something looks off — message WhatsApp support instead.",
     "umrahBeforeFlyPrimaryCta": "View Umrah & Hajj eSIM plans",
-    "umrahBeforeFlySecondaryCta": "Free phone check"
+    "umrahBeforeFlySecondaryCta": "Free phone check",
+    "umrahBeforeFlyHubLink": "Saudi Arabia eSIM guide (networks & airports)",
+    "umrahBeforeFlyCompareLink": "NoorLink vs Holafly for travel eSIM"
   },
   "pilgrimagePage": {
     "heroAlt": "Saudi Arabia pilgrimage destination",
@@ -1255,7 +1258,8 @@
     "hajjUmrahPlans": "Hajj & Umrah plans",
     "liveKicker": "Live starting prices",
     "liveTitle": "See what NoorLink plans start at",
-    "liveLede": "Real “From” prices for popular trips — Saudi (Hajj & Umrah), Turkey, and Egypt. Tap through to pick a pack.",
+    "liveLede": "Live starting prices for high-intent corridors — Saudi (Hajj & Umrah), Turkey, USA, UAE, and Egypt. Open plans or read the free destination guide on each card.",
+    "hubGuideLink": "Free {country} eSIM travel guide",
     "saudiBlurb": "Pilgrimage plans for Makkah & Madinah",
     "plansAria": "{title} plans, {price}",
     "browseAllDestinations": "See all destination guides →",
@@ -2249,10 +2253,12 @@
     "clusters": {
       "beforeYouFly": "Before-you-fly checklist",
       "umrahPrep": "Umrah eSIM prep guide",
+      "pilgrimagePlans": "Hajj & Umrah eSIM plans",
       "destinations": "Browse eSIM destination guides",
       "deviceCheck": "Free phone compatibility check",
       "nycArrival": "NYC arrival guide (first 2 hours)",
-      "istanbulArrival": "Istanbul arrival guide (first 2 hours)"
+      "istanbulArrival": "Istanbul arrival guide (first 2 hours)",
+      "esimCompare": "Compare travel eSIM providers"
     },
 
     "fromPriceCta": "{price} — choose your plan"

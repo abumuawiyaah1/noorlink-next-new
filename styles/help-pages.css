@@ -93,6 +93,27 @@
   background: #f3f7f7;
 }
 
+.help-guide-related {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 61, 62, 0.1);
+}
+
+.help-guide-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.help-guide-related a {
+  color: var(--primary);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .help-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
