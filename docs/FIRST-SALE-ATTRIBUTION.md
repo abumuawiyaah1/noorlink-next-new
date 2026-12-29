@@ -42,7 +42,22 @@ Note: **order ID / transaction_id**, **time (your timezone)**, **product** (Saud
 - **Ad group** (Umrah intent vs generic Saudi)
 - **Impression share** vs Holafly — still room to grow
 
-## 4. Promo code + checkout attribution (backend)
+## 4. Promo code + checkout attribution (backend admin)
+
+**Admin (FastAPI):** https://api.noorlink.co/admin (Cloudflare Access)
+
+| Where | What to do |
+| --- | --- |
+| **Orders** → newest row → **View** | Open **metadata_** JSON on the order detail page |
+| **Order lookup** (`/admin/order-insight`) | Enter order number `NL-…` (marketing block ships in automation PR) |
+| **Insights hub** | Promo redemption chart — e.g. `INSIDER-UMRAH27` order count |
+
+In **metadata_**, read:
+
+- `promo.code` — which offer they used  
+- `attribution.landing_path` — first URL (often includes `gclid=` if from Google Ads)  
+- `attribution.utm_source` / `utm_medium` — e.g. `pseo` / `organic` for hub traffic  
+- `affiliate` — partner referral if any  
 
 Checkout sends **`attribution`** on `/api/checkout/session` when the shopper had UTMs or `gclid` in session:
 
