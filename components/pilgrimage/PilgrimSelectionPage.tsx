@@ -654,6 +654,7 @@ export function PilgrimSelectionPage({
             <p className="plans-page__regional-sub">
               {isPaidUmrahLanding ? pil.paidSeasonSub : pil.regionalSub}
             </p>
+            <p className="pilgrim-muslim-founded">{pil.muslimFoundedBadge}</p>
           </header>
         </CountryPlansHero>
 

@@ -30,10 +30,11 @@ At ~**87 impressions / 9 clicks** in the first window, **zero purchases is norma
 
 1. **RSA** — raise strength from Poor: add 12–15 headlines (Umrah, Makkah/Madinah, install before fly, hotspot, 10% code name, phone check), 4 descriptions, **pin** one headline with “Umrah” if needed.
 2. **Sitelinks** (≥4): `/hajj-umrah?promo=INSIDER-UMRAH27`, `/help/hajj-umrah-phone-check`, `/learn` Umrah article if indexed, support/WhatsApp help URL.
-3. **Callouts:** “Install before you fly”, “Hotspot included”, “10% off INSIDER-UMRAH27”, “WhatsApp support”.
-4. **Negative** `wadi` (phrase) on `Noorlink Core Negatives`.
-5. **Bid strategy** — until **5+ conversions / 30 days**, consider **Maximize clicks** with CPC cap ~$2.50 or manual CPC; switch back to Maximize conversions after data.
-6. **Do not** enable Search partners at $5/day.
+3. **Callouts:** “Install before you fly”, “Hotspot included”, “10% off INSIDER-UMRAH27”, “WhatsApp support”, **“Made by Muslims, for Muslims”**.
+4. **Headline (add to RSA):** “Made by Muslims for Muslims” or “Muslim-Founded Umrah eSIM”.
+5. **Negative** `wadi` (phrase) on `Noorlink Core Negatives`.
+6. **Bid strategy** — until **5+ conversions / 30 days**, consider **Maximize clicks** with CPC cap ~$2.50 or manual CPC; switch back to Maximize conversions after data.
+7. **Do not** enable Search partners at $5/day.
 
 ## Before scaling spend
 
