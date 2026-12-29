@@ -44,6 +44,8 @@ Free Phone Compatibility Check
 WhatsApp Support for Pilgrims
 Connected Pilgrim 10GB Umrah
 Skip Airport SIM Queue — Use eSIM
+Made by Muslims for Muslims
+Muslim-Founded Umrah eSIM Brand
 ```
 
 Pin **one** headline containing **Umrah** in position 1 if ad strength stays low.
@@ -75,6 +77,7 @@ Hotspot included
 Makkah & Madinah ready
 24/7 WhatsApp support
 Free phone check
+Made by Muslims, for Muslims
 ```
 
 ### Negatives (shared list + watch)

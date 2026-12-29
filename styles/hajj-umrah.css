@@ -17,6 +17,14 @@
   color: #ff9500;
 }
 
+.pilgrim-muslim-founded {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: #ff9500;
+  letter-spacing: 0.02em;
+}
+
 .pilgrim-ads-promo {
   margin: 0 0 1.35rem;
   padding: 0.85rem 1rem;
