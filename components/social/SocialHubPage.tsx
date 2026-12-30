@@ -9,6 +9,8 @@ import { MediaLibrary } from "@/components/social/MediaLibrary";
 import {
   INSTAGRAM_DOUBLE_DOWN_WORKFLOW,
   INSTAGRAM_LINK_IN_BIO,
+  X_LINK_IN_BIO,
+  X_POST_WORKFLOW,
   SOCIAL_BRAND_ASSETS,
   SOCIAL_CAPTION_TEMPLATES,
   SOCIAL_HASHTAGS,
@@ -76,6 +78,34 @@ export function SocialHubPage({ onLogout }: { onLogout: () => void }) {
             </article>
             <ol className="social-hub-workflow social-hub-workflow--tight">
               {INSTAGRAM_DOUBLE_DOWN_WORKFLOW.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+
+          <section
+            className="social-hub-section"
+            aria-labelledby="social-x-heading"
+          >
+            <div className="content-section-head">
+              <span className="content-kicker">X</span>
+              <h2 id="social-x-heading">@noorlinkesim on X</h2>
+              <p>
+                Use tracked links with <code>utm_source=x</code> so admin shows X-attributed
+                orders. Mirror Instagram Umrah messaging — shorter posts.
+              </p>
+            </div>
+            <article className="social-hub-card social-hub-card--priority">
+              <h3>Profile link (website / pinned post)</h3>
+              <pre className="social-hub-copy">{X_LINK_IN_BIO}</pre>
+              <CopyButton text={X_LINK_IN_BIO} label="Copy X profile link" />
+              <p className="social-hub-edu-notes">{SOCIAL_PROFILE_COPY.xBioLinkNote}</p>
+              <p className="social-hub-edu-notes">
+                <strong>Bio line:</strong> {SOCIAL_PROFILE_COPY.xBio}
+              </p>
+            </article>
+            <ol className="social-hub-workflow social-hub-workflow--tight">
+              {X_POST_WORKFLOW.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>

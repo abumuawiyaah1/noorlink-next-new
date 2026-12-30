@@ -1,5 +1,6 @@
 export type OutreachPlatform =
   | "instagram"
+  | "x"
   | "tiktok"
   | "youtube"
   | "email"
@@ -92,6 +93,7 @@ export const OUTREACH_STATUS_LABELS: Record<OutreachStatus, string> = {
 
 export const OUTREACH_PLATFORM_LABELS: Record<OutreachPlatform, string> = {
   instagram: "Instagram",
+  x: "X",
   tiktok: "TikTok",
   youtube: "YouTube",
   email: "Email",

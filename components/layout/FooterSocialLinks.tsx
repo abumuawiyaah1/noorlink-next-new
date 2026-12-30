@@ -27,6 +27,18 @@ function InstagramIcon() {
   );
 }
 
+function XIcon() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" role="img">
+      <rect width="36" height="36" rx="9" fill="#05191A" />
+      <path
+        fill="#F3F5F7"
+        d="M20.8 10.5h2.6l-5.7 6.5 6.7 8.5h-5.2l-4.1-5.4-4.7 5.4H7.8l6.1-7-6.5-8h5.1l3.7 4.9 4.3-4.9Zm-.9 14.3h1.4L12.6 12.1h-1.5l8.8 12.7Z"
+      />
+    </svg>
+  );
+}
+
 function FacebookIcon() {
   return (
     <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" role="img">
@@ -42,6 +54,7 @@ function FacebookIcon() {
 const ICONS = {
   instagram: InstagramIcon,
   facebook: FacebookIcon,
+  x: XIcon,
 } as const;
 
 type FooterSocialLinksProps = {
