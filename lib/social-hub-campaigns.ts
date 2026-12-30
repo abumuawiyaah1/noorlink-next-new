@@ -8,8 +8,9 @@ import {
   INSTAGRAM_UMRAH_POST_LINK,
   instagramTrackedUrl,
 } from "@/lib/instagram-links";
+import { X_LINK_IN_BIO, X_UMRAH_POST_LINK } from "@/lib/x-links";
 
-export type CampaignPlatform = "meta" | "linkedin";
+export type CampaignPlatform = "meta" | "linkedin" | "x";
 
 export type CampaignDraftStatus = "review" | "approved" | "posted";
 
@@ -97,6 +98,19 @@ Our most common pick: short-stay 3GB-style plans for Umrah — browse Hajj & Umr
     hashtags: ["#SaudiArabia", "#Umrah", "#TravelTips", "#NoorLink"],
     imageHint: "/images/sim-card.jpg",
     notes: "Mirrors first IG sale path (Saudi short plan) without naming the order.",
+  },
+  {
+    id: "x-muslim-founded-umrah",
+    campaign: "X — Umrah",
+    topic: "Muslim-founded · short post",
+    platform: "x",
+    status: "approved",
+    hook: "Umrah soon? Install eSIM before you fly.",
+    body: `Umrah soon? Install your NoorLink eSIM on home Wi‑Fi before you fly — By Muslims, for Muslims. Hajj & Umrah plans · hotspot included. INSIDER-UMRAH27`,
+    cta: X_UMRAH_POST_LINK,
+    hashtags: ["#Umrah", "#eSIM", "#NoorLink"],
+    imageHint: "/images/ramadan-feature.webp",
+    notes: `Bio link: ${X_LINK_IN_BIO}`,
   },
   {
     id: "ig-story-bio-meta",

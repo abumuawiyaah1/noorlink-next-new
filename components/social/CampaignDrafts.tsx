@@ -10,7 +10,9 @@ import {
 } from "@/lib/social-hub-campaigns";
 
 function platformLabel(platform: CampaignDraft["platform"]): string {
-  return platform === "meta" ? "Meta (FB / IG)" : "LinkedIn";
+  if (platform === "meta") return "Meta (FB / IG)";
+  if (platform === "x") return "X";
+  return "LinkedIn";
 }
 
 export function CampaignDrafts() {

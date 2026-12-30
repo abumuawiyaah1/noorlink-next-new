@@ -5,6 +5,13 @@ import {
   INSTAGRAM_USA_LINK,
   instagramTrackedUrl,
 } from "@/lib/instagram-links";
+import {
+  NOORLINK_X_PROFILE_URL,
+  X_DESTINATIONS_LINK,
+  X_LINK_IN_BIO,
+  X_UMRAH_POST_LINK,
+  xTrackedUrl,
+} from "@/lib/x-links";
 
 export {
   INSTAGRAM_LINK_IN_BIO,
@@ -14,13 +21,30 @@ export {
   instagramTrackedUrl,
 } from "@/lib/instagram-links";
 
+export {
+  NOORLINK_X_PROFILE_URL,
+  X_LINK_IN_BIO,
+  X_DESTINATIONS_LINK,
+  X_UMRAH_POST_LINK,
+  xTrackedUrl,
+} from "@/lib/x-links";
+
 export const NOORLINK_SOCIAL = {
   instagram: "https://www.instagram.com/noorlinkesim/",
+  x: NOORLINK_X_PROFILE_URL,
   facebookPage: "https://www.facebook.com/profile.php?id=61593708492331",
   website: "https://noorlink.co",
   destinations: "https://noorlink.co/destinations",
   supportEmail: "support@noorlink.co",
 } as const;
+
+export const X_POST_WORKFLOW = [
+  "Set profile website to X_LINK_IN_BIO (tracked Umrah URL — not bare noorlink.co).",
+  "Pin a post or keep bio line: By Muslims, for Muslims · install before you fly.",
+  "Repurpose Instagram Double Down copy — shorten for X (link in reply or bio if over 280 chars).",
+  "Use X_UMRAH_POST_LINK in the post URL card when sharing Umrah content.",
+  "Replies within 24h; INSIDER-UMRAH27 when they ask for a code.",
+] as const;
 
 export const SOCIAL_QUICK_LINKS = [
   {
@@ -40,6 +64,18 @@ export const SOCIAL_QUICK_LINKS = [
     title: "Instagram — @noorlinkesim",
     body: "Post photos and reels from the app or instagram.com while IG is not linked in Suite.",
     cta: "Open Instagram",
+  },
+  {
+    href: NOORLINK_SOCIAL.x,
+    title: "X — @noorlinkesim",
+    body: "Short posts, replies, and Umrah tips. Use tracked links from Social Hub → X.",
+    cta: "Open X profile",
+  },
+  {
+    href: "https://x.com/compose/post",
+    title: "X — compose post",
+    body: "Draft a post; paste caption from campaign drafts and add the tracked Umrah link.",
+    cta: "New post",
   },
   {
     href: NOORLINK_SOCIAL.facebookPage,
@@ -234,6 +270,9 @@ By Muslims, for Muslims
 190+ destinations · install before you fly`,
   instagramBioLinkNote:
     "Set the single bio link to INSTAGRAM_LINK_IN_BIO (Umrah + promo + ig/social UTMs). Do not use bare noorlink.co — we lose campaign credit in admin.",
+  xBio: `Travel eSIM · Hajj & Umrah · By Muslims, for Muslims · 190+ destinations`,
+  xBioLinkNote:
+    "Profile website / pinned link → X_LINK_IN_BIO (utm_source=x). Confirm handle in lib/x-links.ts if not @noorlinkesim.",
   facebookBio: `Travel eSIM for 190+ countries. Install before you fly. Hajj & Umrah coverage for Makkah and Madinah.`,
   facebookAbout: `NoorLink is a travel eSIM for people who need data that works when they land.
 
@@ -261,5 +300,11 @@ export const SOCIAL_FOOTER_PROFILES = [
     label: "NoorLink on Facebook",
     shortLabel: "Facebook",
     network: "facebook" as const,
+  },
+  {
+    href: NOORLINK_SOCIAL.x,
+    label: "NoorLink on X",
+    shortLabel: "X",
+    network: "x" as const,
   },
 ] as const;
