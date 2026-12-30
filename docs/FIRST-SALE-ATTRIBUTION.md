@@ -42,7 +42,22 @@ Note: **order ID / transaction_id**, **time (your timezone)**, **product** (Saud
 - **Ad group** (Umrah intent vs generic Saudi)
 - **Impression share** vs Holafly — still room to grow
 
-## 4. Promo code + checkout attribution (backend)
+## 4. Promo code + checkout attribution (backend admin)
+
+**Admin (FastAPI):** https://api.noorlink.co/admin (Cloudflare Access)
+
+| Where | What to do |
+| --- | --- |
+| **Orders** → newest row → **View** | Open **metadata_** JSON on the order detail page |
+| **Order lookup** (`/admin/order-insight`) | Enter order number `NL-…` (marketing block ships in automation PR) |
+| **Insights hub** | Promo redemption chart — e.g. `INSIDER-UMRAH27` order count |
+
+In **metadata_**, read:
+
+- `promo.code` — which offer they used  
+- `attribution.landing_path` — first URL (often includes `gclid=` if from Google Ads)  
+- `attribution.utm_source` / `utm_medium` — e.g. `pseo` / `organic` for hub traffic  
+- `affiliate` — partner referral if any  
 
 Checkout sends **`attribution`** on `/api/checkout/session` when the shopper had UTMs or `gclid` in session:
 
@@ -77,6 +92,7 @@ Purchase in GA4?
 | **Organic hub** | Internal links to same hub; GSC inspect that URL; tune title/intro if CTR weak | More hubs indexed without clicks — pause new waves |
 | **Compare / help** | Link from social/Insider to same path | — |
 | **Direct / unknown** | Ask customer “how did you hear about us?” on support thank-you | Ensure MarketingAttributionCapture runs (UTMs on all campaign links) |
+| **Instagram** (`ig` / `social` / `link_in_bio`) | Fix bio to tracked `/hajj-umrah?promo=INSIDER-UMRAH27` + UTMs; post **Instagram double down** drafts in Social Hub | See `docs/INSTAGRAM-PLAYBOOK.md` — first sale was Saudi via bio, not Umrah URL |
 
 **Always:** Star **`begin_checkout`** as GA4 key event if not already; compare **begin_checkout → purchase** rate on `/hajj-umrah`.
 

@@ -1,3 +1,19 @@
+import {
+  INSTAGRAM_LINK_IN_BIO,
+  INSTAGRAM_DESTINATIONS_LINK,
+  INSTAGRAM_UMRAH_POST_LINK,
+  INSTAGRAM_USA_LINK,
+  instagramTrackedUrl,
+} from "@/lib/instagram-links";
+
+export {
+  INSTAGRAM_LINK_IN_BIO,
+  INSTAGRAM_DESTINATIONS_LINK,
+  INSTAGRAM_UMRAH_POST_LINK,
+  INSTAGRAM_USA_LINK,
+  instagramTrackedUrl,
+} from "@/lib/instagram-links";
+
 export const NOORLINK_SOCIAL = {
   instagram: "https://www.instagram.com/noorlinkesim/",
   facebookPage: "https://www.facebook.com/profile.php?id=61593708492331",
@@ -39,9 +55,18 @@ export const SOCIAL_QUICK_LINKS = [
   },
 ] as const;
 
+export const INSTAGRAM_DOUBLE_DOWN_WORKFLOW = [
+  "Update @noorlinkesim bio link to the tracked Umrah URL below (not the bare homepage).",
+  "Paste the refreshed Instagram bio copy (Muslim-founded + install before you fly).",
+  "Post #1 from Instagram Double Down drafts (proof + Umrah) — same caption on Facebook.",
+  "Story: “Link in bio” sticker → same tracked URL; optional poll “Installing before you fly?”",
+  "Reply to DMs/comments within 24h; use INSIDER-UMRAH27 when they ask for a code.",
+] as const;
+
 export const SOCIAL_POST_WORKFLOW = [
+  "Fix Instagram bio link first (tracked Umrah URL in Social Hub → Instagram priority).",
   "Upload partner photos or videos in the Media library (or pick a brand asset below).",
-  "Copy an approved campaign draft (Umrah or US holiday) or a caption template.",
+  "Copy an approved campaign draft (start with Instagram Double Down, then Umrah or US holiday).",
   "Post to Facebook via Business Suite composer (or the Page timeline).",
   "Post the same image + caption on Instagram (@noorlinkesim) until cross-posting is linked.",
   "Reply to comments within 24h — calm, practical tone; point to the campaign CTA when helpful.",
@@ -85,9 +110,35 @@ Before you fly:
 
 Code INSIDER-UMRAH27 · 10% off through 31 Mar 2027
 
-→ noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27
+→ ${INSTAGRAM_UMRAH_POST_LINK}
 
-#Umrah #eSIM #NoorLink`,
+#Umrah #eSIM #NoorLink #MuslimTravel`,
+  },
+  {
+    id: "ig-first-sale",
+    label: "IG proof — first sale",
+    text: `Real travelers are finding NoorLink on Instagram.
+
+If Umrah or Saudi is on your horizon, install your eSIM before you fly — maps and family chat should work when you land.
+
+By Muslims, for Muslims · code INSIDER-UMRAH27
+
+→ ${INSTAGRAM_UMRAH_POST_LINK}
+
+#Umrah #eSIM #NoorLink #MuslimTravel`,
+  },
+  {
+    id: "ig-muslim-founded",
+    label: "Muslim-founded Umrah",
+    text: `NoorLink is travel eSIM built by Muslims, for Muslims.
+
+Hajj & Umrah plans for Makkah and Madinah — hotspot included, install at home on Wi‑Fi.
+
+10% off · INSIDER-UMRAH27 through 31 Mar 2027
+
+→ ${INSTAGRAM_UMRAH_POST_LINK}
+
+#Umrah #Hajj #eSIM #NoorLink`,
   },
   {
     id: "us-holiday",
@@ -107,21 +158,30 @@ NYC arrival guide → noorlink.co/guides/nyc
 ] as const;
 
 export const SOCIAL_KEY_LINKS = [
+  {
+    label: "Instagram link in bio (tracked — use this)",
+    url: INSTAGRAM_LINK_IN_BIO,
+  },
+  {
+    label: "Instagram feed — Umrah post CTA",
+    url: INSTAGRAM_UMRAH_POST_LINK,
+  },
+  {
+    label: "Destinations (IG tracked)",
+    url: INSTAGRAM_DESTINATIONS_LINK,
+  },
   { label: "Homepage", url: NOORLINK_SOCIAL.website },
-  { label: "Destinations (main CTA)", url: NOORLINK_SOCIAL.destinations },
   { label: "Support", url: `${NOORLINK_SOCIAL.website}/support` },
   { label: "FAQ", url: `${NOORLINK_SOCIAL.website}/faq` },
   {
-    label: "Umrah & Hajj (+ promo)",
-    url: `${NOORLINK_SOCIAL.website}/hajj-umrah?promo=INSIDER-UMRAH27`,
-  },
-  {
-    label: "USA plans (+ holiday promo)",
-    url: `${NOORLINK_SOCIAL.website}/plans/usa?promo=INSIDER-DEC26`,
+    label: "USA plans (IG tracked + holiday promo)",
+    url: INSTAGRAM_USA_LINK,
   },
   {
     label: "NYC arrival guide",
-    url: `${NOORLINK_SOCIAL.website}/guides/nyc`,
+    url: instagramTrackedUrl("/guides/nyc", "organic_post", {
+      utm_content: "nyc_guide",
+    }),
   },
   { label: "Insider newsletter", url: `${NOORLINK_SOCIAL.website}/newsletter` },
 ] as const;
@@ -169,9 +229,11 @@ export const SOCIAL_BRAND_ASSETS = [
 ] as const;
 
 export const SOCIAL_PROFILE_COPY = {
-  instagramBio: `Stay connected abroad — travel eSIM
-Hajj & Umrah · 190+ destinations
-Install before you fly`,
+  instagramBio: `Travel eSIM · Hajj & Umrah
+By Muslims, for Muslims
+190+ destinations · install before you fly`,
+  instagramBioLinkNote:
+    "Set the single bio link to INSTAGRAM_LINK_IN_BIO (Umrah + promo + ig/social UTMs). Do not use bare noorlink.co — we lose campaign credit in admin.",
   facebookBio: `Travel eSIM for 190+ countries. Install before you fly. Hajj & Umrah coverage for Makkah and Madinah.`,
   facebookAbout: `NoorLink is a travel eSIM for people who need data that works when they land.
 
