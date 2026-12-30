@@ -17,7 +17,7 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "",
     promoCode: "",
     notes:
-      "Solo Muslim travel + Umrah tips. IG DM drafted then unsent (duplicate paste). Still need one clean resend.",
+      "Solo Muslim travel + Umrah tips. competitor_vet: clear 2025-12-30 (re-check IG @holafly/@airalo before gift). DM sent Dec 2025 from @noorlinkesim.",
     contactedAt: "",
     repliedAt: "",
     lastEmailAt: "",
@@ -35,7 +35,7 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "gifted_collab email via Resend (noreply@noorlink.co)",
     promoCode: "",
     notes:
-      "Budget/halal travel. EMAIL SENT. (Seed previously misnamed Naima Begum.)",
+      "Budget/halal travel. EMAIL SENT. competitor_vet: unknown — search IG before gifted eSIM (no Holafly/Airalo found in web search Dec 2025).",
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
