@@ -2,7 +2,7 @@
 
 Before a **gifted eSIM**, **affiliate code**, or **paid post**, confirm the creator is not actively promoting **any** rival travel eSIM / travel-data brand (not only Holafly or Airalo).
 
-Code defaults: `lib/outreach-vetting.ts`. **Production databank** (R2 ` _meta/outreach-contacts.json`, manifest **v2**) stores:
+Code defaults: `lib/outreach-vetting.ts`. **Production databank** (R2 `_meta/outreach-contacts.json`, manifest **v2**) stores:
 
 - `competitorVetting` — brand/handle lists, search lines, steps, `giftAllowedRisks`
 - Per contact: `competitorVet`, `competitorVetAt`, `competitorVetEvidence`, `competitorBrandsFound`
