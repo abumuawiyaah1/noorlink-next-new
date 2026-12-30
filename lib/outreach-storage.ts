@@ -447,7 +447,9 @@ function applySeedProgress(
       seed.status === "closed" ||
       seed.notes.includes("EMAIL SENT") ||
       seed.notes.includes("DM SENT") ||
-      seed.notes.includes("competitor_vet"))
+      seed.notes.includes("IG genuine comment") ||
+      seed.notes.includes("IG private") ||
+      seed.notes.includes("Substitute"))
   ) {
     patch.notes = seed.notes.trim();
     changed = true;
