@@ -449,7 +449,8 @@ function applySeedProgress(
       seed.notes.includes("DM SENT") ||
       seed.notes.includes("IG genuine comment") ||
       seed.notes.includes("IG private") ||
-      seed.notes.includes("Substitute"))
+      seed.notes.includes("Substitute") ||
+      seed.notes.includes("competitor_vet"))
   ) {
     patch.notes = seed.notes.trim();
     changed = true;

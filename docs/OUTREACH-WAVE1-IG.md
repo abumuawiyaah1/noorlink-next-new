@@ -18,6 +18,12 @@ Evidence: `/opt/cursor/artifacts/outreach-comment-01.webp` … `outreach-comment
 | --- | --- | --- |
 | Elena | @muslimtravelgirl | **blocked** — Holafly affiliate on Umrah blog. CRM **closed**. Comment-only Dec 2025 (hotel pricing post). |
 
+## IG DMs — vet before gift QR
+
+| Creator | Handle | competitor_vet |
+| --- | --- | --- |
+| Hadia | @lifewithhadz | **unknown** — DM sent; search all brands before QR |
+
 ## Genuine comments — 10/10 complete
 
 Four planned targets were private, dead links, or missing; substitutes from IG Explore (“umrah travel tips”). No rate limits.
