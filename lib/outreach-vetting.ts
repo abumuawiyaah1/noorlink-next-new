@@ -1,45 +1,112 @@
 /**
- * Creator vetting before gifted eSIM / paid collab — avoid active competitor eSIM promos.
+ * Creator vetting before gifted eSIM / paid collab — avoid active travel-eSIM competitor promos.
  */
 
 export type CompetitorRisk = "clear" | "unknown" | "caution" | "blocked";
 
-export const COMPETITOR_ESIM_BRANDS = [
-  "holafly",
+/** Brands on our /esim-comparison page plus common travel-eSIM affiliates */
+export const COMPARE_PAGE_ESIM_BRANDS = [
   "airalo",
+  "holafly",
   "nomad",
   "saily",
-  "ubigi",
   "gigsky",
+  "maya",
   "maya mobile",
-  "mint mobile",
-  "flexiroam",
-  "keepgo",
-  "simlocal",
-  "jetpac",
-  "yesim",
 ] as const;
 
-/** IG handles to search on their profile / posts */
+/** Additional travel eSIM / connectivity brands creators often promote */
+export const OTHER_TRAVEL_ESIM_BRANDS = [
+  "ubigi",
+  "alosim",
+  "yesim",
+  "jetpac",
+  "simlocal",
+  "keepgo",
+  "flexiroam",
+  "roamless",
+  "instabridge",
+  "truely",
+  "airhub",
+  "bnesim",
+  "redteago",
+  "dent",
+  "etravelsim",
+  "worldsim",
+  "knowroaming",
+  "orange holiday",
+  "vodafone travel",
+] as const;
+
+/** All brand strings to Ctrl+F on blog / captions (lowercase) */
+export const COMPETITOR_ESIM_BRANDS: readonly string[] = [
+  ...COMPARE_PAGE_ESIM_BRANDS,
+  ...OTHER_TRAVEL_ESIM_BRANDS.filter(
+    (b) => !COMPARE_PAGE_ESIM_BRANDS.includes(b as (typeof COMPARE_PAGE_ESIM_BRANDS)[number]),
+  ),
+];
+
+/** Instagram accounts often tagged in #ad eSIM posts */
 export const COMPETITOR_IG_HANDLES = [
   "@holafly_esim",
   "@holafly",
   "@airalo",
+  "@getnomad",
   "@nomad",
   "@sailyesim",
+  "@saily",
+  "@ubigi",
+  "@gigsky",
+  "@mayamobile",
+  "@yesim",
+  "@jetpac",
+  "@simlocal",
+  "@alosim",
+  "@roamless",
 ] as const;
 
+export const COMPETITOR_HASHTAGS = [
+  "#holafly",
+  "#airalo",
+  "#nomad",
+  "#saily",
+  "#ubigi",
+  "#gigsky",
+  "#yesim",
+  "#esim",
+  "#travel esim",
+  "holaflycreator",
+  "airalopartner",
+  "nomadpartner",
+] as const;
+
+/** Strong signals of paid/other-brand promo (any travel eSIM) */
 export const COMPETITOR_CAPTION_MARKERS = [
   "#ad",
   "#publicidad",
-  "#holafly",
-  "#airalo",
-  "holaflycreator",
-  "airalopartner",
-  "in collaboration with @holafly",
-  "partnered with @airalo",
+  "#sponsored",
+  "paid partnership",
+  "in collaboration with",
+  "partnered with",
+  "partner with",
   "use my code",
   "discount code",
+  "affiliate link",
+  "referral link",
+  "gifted by",
+  ...COMPETITOR_HASHTAGS,
+] as const;
+
+/**
+ * Generic “travel eSIM” phrases — block only when paired with another brand or #ad.
+ * (Mentioning “eSIM” alone is fine.)
+ */
+export const ESIM_TOPIC_PHRASES = [
+  "travel esim",
+  "esim for travel",
+  "esim provider",
+  "unlimited data esim",
+  "best esim",
 ] as const;
 
 export type CreatorVettingRecord = {
@@ -50,10 +117,6 @@ export type CreatorVettingRecord = {
   source?: string;
 };
 
-/**
- * Known vetting from public web/blog (refresh before large gifts).
- * blocked = active competitor affiliate/sponsored; caution = old mention only.
- */
 export const KNOWN_CREATOR_VETTING: CreatorVettingRecord[] = [
   {
     handle: "@muslimtravelgirl",
@@ -65,40 +128,74 @@ export const KNOWN_CREATOR_VETTING: CreatorVettingRecord[] = [
   {
     handle: "@saffiyah.travels",
     risk: "clear",
-    evidence: "No Holafly/Airalo promo found in public search (Dec 2025); nano Umrah/travel.",
+    evidence:
+      "No travel-eSIM brand promo found in public search (Dec 2025); re-check IG for any competitor @tags.",
     checkedAt: "2025-12-30",
   },
   {
     handle: "@muslimsgotravel",
     risk: "unknown",
-    evidence: "No confirmed Holafly/Airalo post in Modash sample; verify IG search before gift.",
+    evidence: "Run full IG search (all brands in COMPETITOR_ESIM_BRANDS) before gift.",
     checkedAt: "2025-12-30",
   },
   {
     handle: "@lifewithhadz",
     risk: "unknown",
-    evidence: "Prior IG DM sent; run IG search for @holafly_esim / #ad before second gift.",
+    evidence: "Prior IG DM sent; full competitor search before any gift follow-up.",
   },
   {
     handle: "@herquesting",
     risk: "unknown",
-    evidence: "Email outreach only; vet IG before gifted eSIM.",
+    evidence: "Email outreach only; full competitor search on IG + blog before gifted eSIM.",
   },
   {
     handle: "@thewanderingquinn",
     risk: "unknown",
-    evidence: "Email outreach only; vet IG before gifted eSIM.",
+    evidence: "Email outreach only; full competitor search before gifted eSIM.",
   },
   {
     handle: "@the.wanderlust.women",
     risk: "unknown",
-    evidence: "Email outreach only; vet IG before gifted eSIM.",
+    evidence: "Email outreach only; full competitor search before gifted eSIM.",
   },
 ];
 
 export function vettingForHandle(handle: string): CreatorVettingRecord | undefined {
   const norm = handle.startsWith("@") ? handle.toLowerCase() : `@${handle.toLowerCase()}`;
   return KNOWN_CREATOR_VETTING.find((r) => r.handle.toLowerCase() === norm);
+}
+
+/** Terms to paste into Instagram profile post search (one line). */
+export function igVettingSearchLine(): string {
+  const brands = [...new Set(COMPETITOR_ESIM_BRANDS.map((b) => b.split(" ")[0]))];
+  return brands.slice(0, 12).join(" ");
+}
+
+/** Shorter line for quick pass (top handles + brands). */
+export function igVettingSearchLineShort(): string {
+  return "holafly airalo nomad saily ubigi gigsky maya yesim jetpac alosim esim #ad";
+}
+
+/** Blog / site Find (comma-separated). */
+export function blogVettingSearchTerms(): string {
+  return COMPETITOR_ESIM_BRANDS.join(", ");
+}
+
+function normalizeForScan(text: string): string {
+  return text.toLowerCase().replace(/\s+/g, " ");
+}
+
+/** Returns matched competitor brand slugs in free text (notes, pasted caption). */
+export function scanTextForCompetitorBrands(text: string): string[] {
+  const hay = normalizeForScan(text);
+  const hits: string[] = [];
+  for (const brand of COMPETITOR_ESIM_BRANDS) {
+    if (hay.includes(brand)) hits.push(brand);
+  }
+  for (const handle of COMPETITOR_IG_HANDLES) {
+    if (hay.includes(handle.replace("@", ""))) hits.push(handle);
+  }
+  return [...new Set(hits)];
 }
 
 export function canOfferGiftedEsim(handle: string): {
@@ -112,7 +209,7 @@ export function canOfferGiftedEsim(handle: string): {
       ok: false,
       risk: "unknown",
       message:
-        "No vetting on file — search their IG for @holafly_esim, @airalo, #ad + esim before gifting.",
+        "No vetting on file — search IG + blog for any travel eSIM brand (Holafly, Airalo, Nomad, Saily, Ubigi, GigSky, Maya, Yesim, Jetpac, AloSIM, …) and #ad before gifting.",
     };
   }
   if (row.risk === "blocked") {
@@ -133,19 +230,18 @@ export function canOfferGiftedEsim(handle: string): {
     return {
       ok: false,
       risk: "unknown",
-      message: row.evidence ?? "Complete IG profile search before gifting.",
+      message: row.evidence ?? "Complete full competitor search before gifting.",
     };
   }
   return { ok: true, risk: "clear", message: row.evidence ?? "Listed clear." };
 }
 
-/** Staff checklist (Instagram app or web) */
 export const IG_VETTING_STEPS = [
-  "Open creator profile → search posts for @holafly_esim, @airalo, Holafly, Airalo.",
-  "Check captions for #ad, #holafly, #airalo, “in collaboration with”, discount codes for eSIM brands.",
-  "Open their blog / link in bio — search page for Holafly, Airalo, Nomad, Saily.",
-  "If blocked: comments only (no gift DM) or skip; if clear: gifted eSIM DM OK.",
-  "Log result in Creator outreach notes: competitor_vet: clear|caution|blocked + date.",
+  "Open creator profile → use IG search on posts: paste igVettingSearchLine() or search each COMPETITOR_IG_HANDLES tag.",
+  "Scan captions for #ad / sponsored + any travel eSIM brand (not only Holafly/Airalo).",
+  "Open link in bio / blog — Ctrl+F for blogVettingSearchTerms() list.",
+  "Blocked = any recent paid post, affiliate code, or “I use [brand] eSIM” for a competitor.",
+  "Log in CRM notes: competitor_vet: clear|caution|blocked YYYY-MM-DD + brand if blocked.",
 ] as const;
 
 export function instagramProfileSearchUrl(handle: string): string {

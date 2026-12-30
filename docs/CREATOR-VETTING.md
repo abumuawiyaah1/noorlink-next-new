@@ -1,48 +1,68 @@
-# Creator vetting — competitor eSIM check
+# Creator vetting — all travel eSIM competitors
 
-Before a **gifted eSIM**, **affiliate code**, or **paid post**, confirm the creator is not actively promoting another travel eSIM brand.
+Before a **gifted eSIM**, **affiliate code**, or **paid post**, confirm the creator is not actively promoting **any** rival travel eSIM / travel-data brand (not only Holafly or Airalo).
 
-## Competitors to check
+Single source of truth for brand lists: `lib/outreach-vetting.ts`.
 
-Holafly, Airalo, Nomad, Saily, Ubigi, GigSky, Maya Mobile, Yesim, Jetpac, SimLocal (and `#ad` + “eSIM” together).
+## Brands to check
 
-**Instagram:** search their posts for `@holafly_esim`, `@airalo`, `#holafly`, `#airalo`, `HolaflyCreator`, `airalopartner`.
+### On our comparison page
 
-**Blog / bio link:** browser Find (Ctrl+F) on `holafly`, `airalo`, `referral`.
+Airalo, Holafly, Nomad, Saily, GigSky, Maya / Maya Mobile.
+
+### Also search (common creator affiliates)
+
+Ubigi, AloSIM, Yesim, Jetpac, SimLocal, Keepgo, Flexiroam, Roamless, Instabridge, Truely, Airhub, BNESIM, RedteaGO, Dent, eTravelSIM, WorldSIM, KnowRoaming, Orange Holiday, Vodafone Travel.
+
+**Not competitors for gifting vetting:** local carrier tourist SIMs only (STC, Mobily, Zain) unless they are clearly pushing another **eSIM app** in the same post.
+
+## How to search
+
+### Instagram (posts on their profile)
+
+1. Open profile → search posts.
+2. Paste the **IG search line** from team Outreach CRM (“Copy IG search terms”) or use handles:
+
+   `@holafly_esim`, `@airalo`, `@getnomad`, `@sailyesim`, `@ubigi`, `@gigsky`, `@mayamobile`, `@yesim`, `@jetpac`, `@alosim`, `@roamless`, …
+
+3. Look for **#ad**, **paid partnership**, **use my code**, **referral**, plus any brand above.
+
+### Blog / link in bio
+
+Ctrl+F (Find) for the full comma list from `blogVettingSearchTerms()` in code — same brands as above.
 
 ## Risk levels
 
 | Level | Meaning | Gifted eSIM? |
 | --- | --- | --- |
-| **clear** | No recent competitor promo found | Yes |
+| **clear** | No recent competitor travel-eSIM promo | Yes |
 | **unknown** | Not checked yet | No — vet first |
-| **caution** | Old mention or generic comparison post | Case-by-case |
-| **blocked** | Active affiliate, #ad, or “I use Holafly/Airalo” in Umrah/travel content | No — comments only |
+| **caution** | Old mention or neutral “best eSIM” roundup | Case-by-case |
+| **blocked** | Active affiliate, #ad, or recommendation of any rival eSIM brand | No — comments only |
 
-## Known list (code: `lib/outreach-vetting.ts`)
+## Known list (`KNOWN_CREATOR_VETTING`)
 
 | Handle | Risk | Notes |
 | --- | --- | --- |
-| @muslimtravelgirl | **blocked** | [DIY Umrah guide](https://muslimtravelgirl.com/the-ultimate-guide-on-how-to-do-a-diy-umrah/) promotes **Holafly** + referral. Do not gift; optional polite comment only. |
-| @saffiyah.travels | **clear** | Public search (Dec 2025): no Holafly/Airalo promo found. OK to gift after quick IG re-check. |
-| @muslimsgotravel | **unknown** | No confirmed competitor post in search; **re-check IG** before gift (email outreach may already exist). |
-| @lifewithhadz | **unknown** | Prior DM sent — vet before any second gift. |
-| Others in seed | **unknown** | Vet before gift. |
+| @muslimtravelgirl | **blocked** | [DIY Umrah guide](https://muslimtravelgirl.com/the-ultimate-guide-on-how-to-do-a-diy-umrah/) — **Holafly** affiliate. |
+| @saffiyah.travels | **clear** | No travel-eSIM brand found publicly (Dec 2025); re-check all brands on IG. |
+| @muslimsgotravel | **unknown** | Full IG/blog search before gift. |
+| Others in seed | **unknown** | Full search before gift. |
 
-## Workflow (with Creator outreach admin)
+## Workflow
 
-1. Pick creator → run **IG vetting steps** (`IG_VETTING_STEPS` in `outreach-vetting.ts`).
-2. Call `canOfferGiftedEsim("@handle")` in code or read table above.
-3. **Copy for DM** only if `ok: true` (clear or approved caution).
-4. Note in CRM: `competitor_vet: clear|blocked|unknown YYYY-MM-DD`.
+1. Pick creator in **Team → Creator outreach**.
+2. Read **Competitor vet** panel → copy IG search terms → vet profile.
+3. `canOfferGiftedEsim("@handle")` must be `ok` (or approved **caution**).
+4. Notes: `competitor_vet: clear|blocked|unknown YYYY-MM-DD` (+ brand name if blocked).
 
 ## If already DM’d before vetting
 
-- **No reply yet:** do not follow up with gift until vet passes.
-- **blocked:** do not offer gift; if they reply, honest line: “We focus on Muslim-founded Umrah eSIM — happy to stay in touch if you’re exploring alternatives.”
-- **clear:** proceed with QR + `INSIDER-UMRAH27` or custom code.
+- **No reply:** no QR / gift until full search passes.
+- **blocked:** do not offer gift; stay polite if they reply.
+- **clear:** send gifted plan + code.
 
-## Automate later (optional)
+## Later automation
 
-- Modash/content-library search by creator handle + brand Holafly/Airalo.
-- Admin button: “Open IG vetting” → profile URL from `instagramProfileSearchUrl()`.
+- Modash (or similar) per creator × {Holafly, Airalo, Nomad, …}.
+- Paste caption into `scanTextForCompetitorBrands()` in admin notes.
