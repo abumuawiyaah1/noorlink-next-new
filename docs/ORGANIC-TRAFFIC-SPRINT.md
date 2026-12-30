@@ -8,8 +8,8 @@
 
 | Metric | Value |
 | --- | --- |
-| Indexed | ~30 |
-| Discovered – not indexed | ~228 |
+| Indexed | ~31 (30 Dec 2026) |
+| Discovered – not indexed | ~235 |
 | Crawled – not indexed | 0 |
 
 Most not-indexed URLs are **queue**, not errors. Focus on **priority corridors** + SERP CTR, not more sitemap rows.

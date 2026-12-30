@@ -16,6 +16,11 @@ import { CompareLiveDestinations } from "@/components/content/CompareLiveDestina
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { COMPARE_PAGES } from "@/lib/compare/data";
 import { localizedPath } from "@/lib/i18n/path";
+import {
+  ORGANIC_COMPARE_STRIP_LABELS,
+  ORGANIC_COMPARE_STRIP_SLUGS,
+  pseoHubPath,
+} from "@/lib/pseo";
 import { useLocaleState } from "@/lib/i18n/use-locale";
 import "@/styles/esim-compare.css";
 
@@ -58,6 +63,33 @@ export function EsimComparisonPage() {
               <time dateTime={ESIM_COMPARE_UPDATED_ISO}>{c.updatedLabel}</time>
             </p>
           </div>
+        </section>
+
+        <section
+          className="esim-compare-crawl content-shell"
+          aria-labelledby="esim-compare-crawl-heading"
+        >
+          <h2 id="esim-compare-crawl-heading" className="esim-compare-crawl__title">
+            {c.crawlStripTitle}
+          </h2>
+          <p className="esim-compare-crawl__lede">{c.crawlStripLede}</p>
+          <ul className="esim-compare-crawl__list">
+            {ORGANIC_COMPARE_STRIP_SLUGS.map((slug) => (
+              <li key={slug}>
+                <Link href={localizedPath(pseoHubPath(slug), locale)}>
+                  {ORGANIC_COMPARE_STRIP_LABELS[slug]}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href={localizedPath("/esim", locale)}>{c.crawlStripAllGuides}</Link>
+            </li>
+            <li>
+              <Link href={localizedPath("/hajj-umrah", locale)}>
+                {c.crawlStripUmrahPlans}
+              </Link>
+            </li>
+          </ul>
         </section>
 
         <div className="content-shell esim-compare-shell">

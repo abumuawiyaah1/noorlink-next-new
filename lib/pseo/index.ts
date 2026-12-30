@@ -31,6 +31,12 @@ export {
   PSEO_QUALITY,
 } from "@/lib/pseo/quality";
 export {
+  ORGANIC_COMPARE_STRIP_LABELS,
+  ORGANIC_COMPARE_STRIP_SLUGS,
+  ORGANIC_FOOTER_HUB_LABELS,
+  ORGANIC_FOOTER_HUB_SLUGS,
+} from "@/lib/pseo/organic-crawl";
+export {
   buildPseoBreadcrumbJsonLd,
   buildPseoFaqJsonLd,
   buildPseoIndexItemListJsonLd,
@@ -179,6 +185,15 @@ export function pseoHubDocumentTitle(
 ): string {
   if (slug === "saudi-arabia") {
     return "Saudi Arabia & Umrah eSIM | Install before you fly | NoorLink";
+  }
+  if (slug === "turkey") {
+    return "Turkey & Istanbul eSIM | Install before you fly | NoorLink";
+  }
+  if (slug === "uae") {
+    return "UAE & Dubai eSIM | Install before you fly | NoorLink";
+  }
+  if (slug === "usa") {
+    return "USA & NYC travel eSIM | Install before you fly | NoorLink";
   }
   return `${countryName} eSIM | Install before you fly | NoorLink`;
 }

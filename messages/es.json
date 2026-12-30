@@ -812,7 +812,14 @@
     "carriersAria": "Redes y seguridad de pago",
     "carriersPoweredBy": "Conexión en Arabia Saudita con",
     "carriersPayWith": "Paga de forma segura con",
-    "carriersTrust": "Tu pago está protegido para el viaje. Usa Apple Pay, PayPal o tarjeta — tus datos nunca se guardan en nuestros servidores. Esa confianza nos importa."
+    "carriersTrust": "Tu pago está protegido para el viaje. Usa Apple Pay, PayPal o tarjeta — tus datos nunca se guardan en nuestros servidores. Esa confianza nos importa.",
+    "organicLinksTitle": "Instalación y redes (lee antes del checkout)",
+    "organicLinksHint": "Redes en Arabia Saudita, pasos de instalación y comprobación del teléfono — la misma guía tranquila de NoorLink.",
+    "organicLinkSaudiGuide": "Guía eSIM Arabia Saudita y Umrah",
+    "organicLinkUmrahHelp": "Pasos eSIM Umrah antes de volar",
+    "organicLinkPhoneCheck": "Comprobación del teléfono Hajj y Umrah",
+    "organicLinkUmrahLearn": "¿Estás listo para la Umrah? (Aprende)",
+    "organicLinkCompare": "NoorLink vs Holafly (eSIM de viaje)"
   },
   "partnersPage": {
     "crumb": "Socios",
@@ -1233,6 +1240,10 @@
     "tocPhone": "Revisión del teléfono",
     "tocTrustpilot": "Reseñas en Trustpilot",
     "tocFaq": "Preguntas de la comparación",
+    "crawlStripTitle": "Guías eSIM por destino",
+    "crawlStripLede": "Consejos de red e instalación antes de volar en corredores de alto tráfico — luego planes en vivo.",
+    "crawlStripAllGuides": "Todas las guías eSIM de viaje",
+    "crawlStripUmrahPlans": "Planes eSIM Umrah y Hajj",
     "chartKicker": "Tabla de funciones",
     "chartTitle": "Cómo nos comparamos",
     "chartLede": "Seis proveedores conocidos junto a NoorLink. Las filas son las diferencias que cambian un viaje: planes de peregrinación, hotspot, cómo recibes ayuda y si puedes prepararte antes de viajar.",

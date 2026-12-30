@@ -41,7 +41,7 @@ Full inspection checklist: `docs/ORGANIC-TRAFFIC-SPRINT.md`.
 | --- | --- | --- |
 | **Discovered – not indexed** (~228) | Sitemap knows URLs; queue not cleared | Inspection on priorities + internal links (shipped) |
 | **Crawled – not indexed** (0 in summary export) | Not a mass quality rejection | Keep uniqueness gate green |
-| **Indexed** (~30) | Small but growing | Refresh SERP copy on A–C before new waves |
+| **Indexed** (~31, Dec 2026) | Small but growing | Footer + `/hajj-umrah` crawl links; 4-week Inspection sprint |
 
 ## Weekly operator checklist (~30 min)
 

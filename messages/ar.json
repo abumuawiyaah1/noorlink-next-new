@@ -812,7 +812,14 @@
     "carriersAria": "الشبكات وأمان الدفع",
     "carriersPoweredBy": "الاتصال في السعودية عبر",
     "carriersPayWith": "ادفع بأمان عبر",
-    "carriersTrust": "دفعتك محمية لرحلتك. استخدم Apple Pay أو PayPal أو البطاقة — لا نحتفظ ببياناتك على خوادمنا. نأخذ هذه الثقة على محمل الجد."
+    "carriersTrust": "دفعتك محمية لرحلتك. استخدم Apple Pay أو PayPal أو البطاقة — لا نحتفظ ببياناتك على خوادمنا. نأخذ هذه الثقة على محمل الجد.",
+    "organicLinksTitle": "التثبيت والشبكات (اقرأ قبل الدفع)",
+    "organicLinksHint": "شبكات السعودية وخطوات التثبيت وفحص الهاتف — نفس أسلوب NoorLink الهادئ.",
+    "organicLinkSaudiGuide": "دليل eSIM السعودية والعمرة",
+    "organicLinkUmrahHelp": "خطوات eSIM العمرة قبل السفر",
+    "organicLinkPhoneCheck": "فحص هاتف الحج والعمرة",
+    "organicLinkUmrahLearn": "هل أنت مستعد للعمرة؟ (تعلّم)",
+    "organicLinkCompare": "NoorLink مقابل Holafly (eSIM سفر)"
   },
   "partnersPage": {
     "crumb": "الشركاء",
@@ -1233,6 +1240,10 @@
     "tocPhone": "فحص الهاتف",
     "tocTrustpilot": "مراجعات Trustpilot",
     "tocFaq": "أسئلة المقارنة",
+    "crawlStripTitle": "أدلة eSIM حسب الوجهة",
+    "crawlStripLede": "نصائح الشبكة والتثبيت قبل الطيران في الممرات الأكثر زيارة — ثم الخطط المباشرة.",
+    "crawlStripAllGuides": "كل أدلة eSIM للسفر",
+    "crawlStripUmrahPlans": "خطط eSIM للعمرة والحج",
     "chartKicker": "جدول الميزات",
     "chartTitle": "كيف نقف إلى جانب الآخرين",
     "chartLede": "ستة مزوّدين معروفين بجانب NoorLink. الصفوف هي الفروقات التي تغيّر الرحلة: خطط الحج والعمرة، والنقطة الساخنة، وطريقة الحصول على المساعدة، وإمكانية التحضير قبل السفر.",
