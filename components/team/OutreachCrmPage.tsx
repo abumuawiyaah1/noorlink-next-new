@@ -18,6 +18,12 @@ import {
   type OutreachStatus,
   type OutreachWave,
 } from "@/lib/outreach-types";
+import {
+  blogVettingSearchTerms,
+  canOfferGiftedEsim,
+  igVettingSearchLineShort,
+  instagramProfileSearchUrl,
+} from "@/lib/outreach-vetting";
 
 type ContactDraft = Omit<OutreachContact, "id" | "createdAt" | "updatedAt">;
 
@@ -87,6 +93,12 @@ export function OutreachCrmPage() {
       OUTREACH_MESSAGE_TEMPLATES[0],
     [templateId],
   );
+
+  const competitorVet = useMemo(() => {
+    const h = draft.handle.trim();
+    if (!h) return null;
+    return canOfferGiftedEsim(h);
+  }, [draft.handle]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -618,6 +630,49 @@ export function OutreachCrmPage() {
                     ) : null}
                   </div>
                 </label>
+
+                {draft.handle.trim() ? (
+                  <div className="outreach-vet" role="region" aria-label="Competitor eSIM vetting">
+                    <p className="outreach-vet__title">
+                      Competitor eSIM vet{" "}
+                      {competitorVet ? (
+                        <span
+                          className={`outreach-vet__badge outreach-vet__badge--${competitorVet.risk}`}
+                        >
+                          {competitorVet.risk}
+                          {competitorVet.ok ? " · gift OK" : " · vet before gift"}
+                        </span>
+                      ) : null}
+                    </p>
+                    {competitorVet ? (
+                      <p className="outreach-muted">{competitorVet.message}</p>
+                    ) : null}
+                    <p className="outreach-muted">
+                      Search their IG posts + blog for{" "}
+                      <strong>any</strong> travel eSIM (Holafly, Airalo, Nomad,
+                      Saily, Ubigi, GigSky, Maya, Yesim, Jetpac, AloSIM, …), not
+                      only two brands.
+                    </p>
+                    <div className="outreach-inline">
+                      <CopyButton
+                        text={igVettingSearchLineShort()}
+                        label="Copy IG search terms"
+                      />
+                      <CopyButton
+                        text={blogVettingSearchTerms()}
+                        label="Copy blog Find list"
+                      />
+                      <a
+                        href={instagramProfileSearchUrl(draft.handle)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="outreach-link"
+                      >
+                        Open IG profile
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className="outreach-form__row">
                   <label>

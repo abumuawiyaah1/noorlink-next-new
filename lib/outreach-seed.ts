@@ -17,7 +17,7 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "",
     promoCode: "",
     notes:
-      "Solo Muslim travel + Umrah tips. competitor_vet: clear 2025-12-30 (re-check IG @holafly/@airalo before gift). DM sent Dec 2025 from @noorlinkesim.",
+      "Solo Muslim travel + Umrah tips. competitor_vet: clear 2025-12-30 (re-check IG for any travel eSIM brand before gift). DM sent Dec 2025 from @noorlinkesim.",
     contactedAt: "",
     repliedAt: "",
     lastEmailAt: "",
@@ -35,7 +35,7 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "gifted_collab email via Resend (noreply@noorlink.co)",
     promoCode: "",
     notes:
-      "Budget/halal travel. EMAIL SENT. competitor_vet: unknown — search IG before gifted eSIM (no Holafly/Airalo found in web search Dec 2025).",
+      "Budget/halal travel. EMAIL SENT. competitor_vet: unknown — full travel-eSIM brand search on IG/blog before gifted eSIM.",
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
@@ -193,7 +193,8 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     status: "messaged",
     messageSent: "gifted_collab email via Resend (noreply@noorlink.co)",
     promoCode: "",
-    notes: "DIY Umrah authority. EMAIL SENT.",
+    notes:
+      "DIY Umrah authority. EMAIL SENT. competitor_vet: BLOCKED — Holafly affiliate on muslimtravelgirl.com Umrah guide; do not gift eSIM.",
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
