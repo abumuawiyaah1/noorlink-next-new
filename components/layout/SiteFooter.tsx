@@ -5,6 +5,11 @@ import { FooterSocialLinks } from "@/components/layout/FooterSocialLinks";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/path";
 import { useLocaleState } from "@/lib/i18n/use-locale";
+import {
+  ORGANIC_FOOTER_HUB_LABELS,
+  ORGANIC_FOOTER_HUB_SLUGS,
+  pseoHubPath,
+} from "@/lib/pseo";
 import { SUPPORT_EMAIL } from "@/lib/support-contact";
 
 export function SiteFooter() {
@@ -23,6 +28,18 @@ export function SiteFooter() {
           </Link>
           <Link href={localizedPath("/esim", locale)}>{dict.footer.esimGuides}</Link>
           <Link href={localizedPath("/compare", locale)}>Compare eSIMs</Link>
+          <Link href={localizedPath("/guides/nyc", locale)}>NYC arrival</Link>
+          <Link href={localizedPath("/guides/istanbul", locale)}>
+            Istanbul arrival
+          </Link>
+          {ORGANIC_FOOTER_HUB_SLUGS.map((slug) => (
+            <Link
+              key={slug}
+              href={localizedPath(pseoHubPath(slug), locale)}
+            >
+              {ORGANIC_FOOTER_HUB_LABELS[slug]}
+            </Link>
+          ))}
           <Link href={localizedPath("/learn", locale)}>{dict.footer.learn}</Link>
           <Link href={localizedPath("/faq", locale)}>{dict.footer.faq}</Link>
           <Link href={localizedPath("/support", locale)}>{dict.footer.support}</Link>

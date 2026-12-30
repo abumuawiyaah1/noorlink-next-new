@@ -3,19 +3,18 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPath } from "@/lib/i18n/path";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
 import {
-  getHomepagePseoDestinations,
+  getOrganicPriorityPseoDestinations,
   getPseoLocaleCopy,
   pseoHubPath,
 } from "@/lib/pseo";
 
 /**
- * Calm crawl path from the indexed homepage into priority eSIM hubs + /esim.
- * Wave A + high-intent Wave B converters. No cards — text links only.
+ * Crawl path from the homepage into GSC priority `/esim/*` corridors, then /esim index.
  */
 export async function HomeEsimGuides() {
   const locale = await getRequestLocale();
   const dict = getDictionary(locale);
-  const hubs = getHomepagePseoDestinations();
+  const hubs = getOrganicPriorityPseoDestinations();
 
   return (
     <section

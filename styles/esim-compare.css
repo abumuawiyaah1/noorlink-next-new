@@ -1,3 +1,40 @@
+.esim-compare-crawl {
+  margin: 0 auto 2rem;
+  padding: 1.25rem 1.35rem;
+  max-width: 48rem;
+  border-radius: 12px;
+  background: #f3f7f7;
+  border: 1px solid rgba(15, 61, 62, 0.08);
+}
+
+.esim-compare-crawl__title {
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f3d3e;
+}
+
+.esim-compare-crawl__lede {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #5b6b6c;
+}
+
+.esim-compare-crawl__list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.esim-compare-crawl__list a {
+  color: #0f3d3e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .esim-compare-shell {
   padding-top: 40px;
 }

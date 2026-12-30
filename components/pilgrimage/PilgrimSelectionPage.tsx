@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -66,6 +67,7 @@ import {
   withLocalizedTierMeta,
 } from "@/lib/i18n/pilgrimage";
 import { renderTemplate } from "@/lib/i18n/template";
+import { localizedPath } from "@/lib/i18n/path";
 import { useLocaleState } from "@/lib/i18n/use-locale";
 import "@/styles/hajj-umrah.css";
 import "@/styles/plans-dynamic.css";
@@ -1044,6 +1046,43 @@ export function PilgrimSelectionPage({
           </section>
           ) : null}
         </div>
+
+        <aside
+          className="pilgrim-organic-links"
+          aria-labelledby="pilgrim-organic-links-title"
+        >
+          <h2 id="pilgrim-organic-links-title" className="pilgrim-organic-links__title">
+            {pil.organicLinksTitle}
+          </h2>
+          <p className="pilgrim-organic-links__hint">{pil.organicLinksHint}</p>
+          <ul className="pilgrim-organic-links__list">
+            <li>
+              <Link href={localizedPath("/esim/saudi-arabia", locale)}>
+                {pil.organicLinkSaudiGuide}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath("/help/umrah-esim-before-you-fly", locale)}>
+                {pil.organicLinkUmrahHelp}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath("/help/hajj-umrah-phone-check", locale)}>
+                {pil.organicLinkPhoneCheck}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath("/learn/ready-for-umrah", locale)}>
+                {pil.organicLinkUmrahLearn}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath("/compare/noorlink-vs-holafly", locale)}>
+                {pil.organicLinkCompare}
+              </Link>
+            </li>
+          </ul>
+        </aside>
 
         {activePlan && (
           <div className="pilgrim-sticky-cta" role="region" aria-label={pil.purchaseAria}>
