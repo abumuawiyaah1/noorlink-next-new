@@ -1,10 +1,26 @@
-import type { OutreachContact } from "@/lib/outreach-types";
+import type {
+  CompetitorVetRisk,
+  OutreachContact,
+} from "@/lib/outreach-types";
+
+export type OutreachSeedRow = Omit<
+  OutreachContact,
+  | "id"
+  | "createdAt"
+  | "updatedAt"
+  | "competitorVet"
+  | "competitorVetAt"
+  | "competitorVetEvidence"
+  | "competitorBrandsFound"
+> & {
+  competitorVet?: CompetitorVetRisk;
+  competitorVetAt?: string;
+  competitorVetEvidence?: string;
+  competitorBrandsFound?: string[];
+};
 
 /** Starter list from our micro-creator search — edit freely in the CRM. */
-export const OUTREACH_SEED_CONTACTS: Omit<
-  OutreachContact,
-  "id" | "createdAt" | "updatedAt"
->[] = [
+export const OUTREACH_SEED_CONTACTS: OutreachSeedRow[] = [
   {
     name: "Saffiyah",
     handle: "@saffiyah.travels",
@@ -17,7 +33,12 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "IG DM gifted eSIM offer from @noorlinkesim (Dec 2025)",
     promoCode: "",
     notes:
-      "Solo Muslim travel + Umrah tips. competitor_vet: clear 2025-12-30 (all travel eSIM brands). Gift OK if she replies — send QR + code.",
+      "Solo Muslim travel + Umrah tips. Gift OK if she replies — send QR + code.",
+    competitorVet: "clear",
+    competitorVetAt: "2025-12-30",
+    competitorVetEvidence:
+      "IG Dec 2025: no rival travel-eSIM brand promo (full brand list).",
+    competitorBrandsFound: [],
     contactedAt: "2025-12-30",
     repliedAt: "",
     lastEmailAt: "",
@@ -35,8 +56,12 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent:
       "gifted_collab email Sep 2025; IG DM gifted offer @noorlinkesim Dec 2025",
     promoCode: "",
-    notes:
-      "Macro halal travel. competitor_vet: clear 2025-12-30 (no rival travel-eSIM promo found). Gift OK on reply.",
+    notes: "Macro halal travel. Gift OK on reply.",
+    competitorVet: "clear",
+    competitorVetAt: "2025-12-30",
+    competitorVetEvidence:
+      "Web + IG Dec 2025: no rival travel-eSIM promo on profile.",
+    competitorBrandsFound: [],
     contactedAt: "2025-12-30",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
@@ -55,7 +80,11 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "IG DM from @noorlinkesim (typo HHi in opener)",
     promoCode: "",
     notes:
-      "Umrah packing. IG DM SENT. competitor_vet: unknown — search all travel eSIM brands before sending gift QR. Optional: fix HHi opener if she replies.",
+      "Umrah packing. IG DM SENT. Optional: fix HHi opener if she replies.",
+    competitorVet: "unknown",
+    competitorVetAt: "",
+    competitorVetEvidence: "Full travel-eSIM brand search required before gift QR.",
+    competitorBrandsFound: [],
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "",
@@ -141,8 +170,11 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     status: "messaged",
     messageSent: "gifted_collab email via Resend (noreply@noorlink.co)",
     promoCode: "",
-    notes:
-      "UK lifestyle/travel nano. EMAIL SENT. competitor_vet: unknown — full IG/blog search before gift.",
+    notes: "UK lifestyle/travel nano. EMAIL SENT.",
+    competitorVet: "unknown",
+    competitorVetAt: "",
+    competitorVetEvidence: "",
+    competitorBrandsFound: [],
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
@@ -159,8 +191,11 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     status: "messaged",
     messageSent: "gifted_collab email via Resend (noreply@noorlink.co)",
     promoCode: "",
-    notes:
-      "UK revert travel; also @_equinn. EMAIL SENT. competitor_vet: unknown — vet all travel eSIM brands before gift.",
+    notes: "UK revert travel; also @_equinn. EMAIL SENT.",
+    competitorVet: "unknown",
+    competitorVetAt: "",
+    competitorVetEvidence: "",
+    competitorBrandsFound: [],
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
@@ -177,8 +212,11 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     status: "messaged",
     messageSent: "gifted_collab email via Resend (noreply@noorlink.co)",
     promoCode: "",
-    notes:
-      "Also @amira_thewanderlust. EMAIL SENT. competitor_vet: unknown — vet all travel eSIM brands before gift.",
+    notes: "Also @amira_thewanderlust. EMAIL SENT.",
+    competitorVet: "unknown",
+    competitorVetAt: "",
+    competitorVetEvidence: "",
+    competitorBrandsFound: [],
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",
@@ -196,7 +234,12 @@ export const OUTREACH_SEED_CONTACTS: Omit<
     messageSent: "gifted_collab email Sep 2025 — do not fulfill gift",
     promoCode: "",
     notes:
-      "competitor_vet: BLOCKED — Holafly affiliate on muslimtravelgirl.com Umrah guide. No gifted eSIM; polite reply only if she writes back.",
+      "No gifted eSIM; polite reply only if she writes back.",
+    competitorVet: "blocked",
+    competitorVetAt: "2025-12-30",
+    competitorVetEvidence:
+      "Holafly affiliate on muslimtravelgirl.com DIY Umrah guide + referral.",
+    competitorBrandsFound: ["holafly"],
     contactedAt: "2026-09-09T12:00:00.000Z",
     repliedAt: "",
     lastEmailAt: "2026-09-09T12:00:00.000Z",

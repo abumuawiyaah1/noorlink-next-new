@@ -2,7 +2,12 @@
 
 Before a **gifted eSIM**, **affiliate code**, or **paid post**, confirm the creator is not actively promoting **any** rival travel eSIM / travel-data brand (not only Holafly or Airalo).
 
-Single source of truth for brand lists: `lib/outreach-vetting.ts`.
+Code defaults: `lib/outreach-vetting.ts`. **Production databank** (R2 ` _meta/outreach-contacts.json`, manifest **v2**) stores:
+
+- `competitorVetting` — brand/handle lists, search lines, steps, `giftAllowedRisks`
+- Per contact: `competitorVet`, `competitorVetAt`, `competitorVetEvidence`, `competitorBrandsFound`
+
+Re-import seed (`/api/team/outreach?seed=1`) refreshes policy from code. POST `/api/team/outreach/vetting` syncs policy only.
 
 ## Brands to check
 

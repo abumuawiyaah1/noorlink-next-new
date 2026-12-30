@@ -3,9 +3,16 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { OUTREACH_SEED_CONTACTS } from "@/lib/outreach-seed";
+import {
+  defaultOutreachCompetitorVettingPolicy,
+  vettingForHandle,
+} from "@/lib/outreach-vetting";
+import type { OutreachSeedRow } from "@/lib/outreach-seed";
 import type {
+  CompetitorVetRisk,
   OutreachContact,
   OutreachManifest,
+  OutreachManifestV1,
 } from "@/lib/outreach-types";
 
 const MANIFEST_KEY = "_meta/outreach-contacts.json";
@@ -13,7 +20,11 @@ const LOCAL_ROOT = path.join(process.cwd(), ".data", "outreach");
 const LOCAL_MANIFEST = path.join(LOCAL_ROOT, "contacts.json");
 
 function emptyManifest(): OutreachManifest {
-  return { version: 1, contacts: [] };
+  return {
+    version: 2,
+    competitorVetting: defaultOutreachCompetitorVettingPolicy(),
+    contacts: [],
+  };
 }
 
 function nowIso(): string {
@@ -24,6 +35,73 @@ function sortContacts(contacts: OutreachContact[]): OutreachContact[] {
   return [...contacts].sort(
     (a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt),
   );
+}
+
+function competitorFieldsFromSeed(
+  row: OutreachSeedRow,
+): Pick<
+  OutreachContact,
+  | "competitorVet"
+  | "competitorVetAt"
+  | "competitorVetEvidence"
+  | "competitorBrandsFound"
+> {
+  const fromRow = row.competitorVet;
+  if (fromRow) {
+    return {
+      competitorVet: fromRow,
+      competitorVetAt: row.competitorVetAt ?? "",
+      competitorVetEvidence: row.competitorVetEvidence ?? "",
+      competitorBrandsFound: row.competitorBrandsFound ?? [],
+    };
+  }
+  const known = row.handle ? vettingForHandle(row.handle) : undefined;
+  if (known) {
+    return {
+      competitorVet: known.risk,
+      competitorVetAt: known.checkedAt ?? "",
+      competitorVetEvidence: known.evidence ?? "",
+      competitorBrandsFound: [],
+    };
+  }
+  return {
+    competitorVet: "unknown",
+    competitorVetAt: "",
+    competitorVetEvidence: "",
+    competitorBrandsFound: [],
+  };
+}
+
+function upgradeManifest(raw: unknown): OutreachManifest {
+  if (!raw || typeof raw !== "object") return emptyManifest();
+
+  const base = raw as OutreachManifest | OutreachManifestV1;
+
+  if (base.version === 2 && "competitorVetting" in base && "contacts" in base) {
+    const m = base as OutreachManifest;
+    return {
+      version: 2,
+      competitorVetting: {
+        ...defaultOutreachCompetitorVettingPolicy(),
+        ...m.competitorVetting,
+        brands: m.competitorVetting.brands?.length
+          ? m.competitorVetting.brands
+          : defaultOutreachCompetitorVettingPolicy().brands,
+      },
+      contacts: m.contacts.map((c) => normalizeContact(c)),
+    };
+  }
+
+  if (base.version === 1 && "contacts" in base) {
+    const v1 = base as OutreachManifestV1;
+    return {
+      version: 2,
+      competitorVetting: defaultOutreachCompetitorVettingPolicy(),
+      contacts: v1.contacts.map((c) => normalizeContact(c)),
+    };
+  }
+
+  return emptyManifest();
 }
 
 async function getR2Bucket(): Promise<R2Bucket | null> {
@@ -43,7 +121,7 @@ async function readLocalManifest(): Promise<OutreachManifest> {
   await ensureLocalDir();
   try {
     const raw = await readFile(LOCAL_MANIFEST, "utf8");
-    return JSON.parse(raw) as OutreachManifest;
+    return upgradeManifest(JSON.parse(raw));
   } catch {
     return emptyManifest();
   }
@@ -60,12 +138,20 @@ async function readManifest(): Promise<OutreachManifest> {
 
   const object = await bucket.get(MANIFEST_KEY);
   if (!object) return emptyManifest();
-  return (await object.json()) as OutreachManifest;
+  return upgradeManifest(await object.json());
 }
 
 async function writeManifest(manifest: OutreachManifest): Promise<void> {
   const bucket = await getR2Bucket();
-  const body = JSON.stringify(manifest, null, 2);
+  const body = JSON.stringify(
+    {
+      version: 2 as const,
+      competitorVetting: manifest.competitorVetting,
+      contacts: manifest.contacts,
+    },
+    null,
+    2,
+  );
   if (!bucket) {
     await writeLocalManifest(manifest);
     return;
@@ -75,15 +161,43 @@ async function writeManifest(manifest: OutreachManifest): Promise<void> {
   });
 }
 
+function parseCompetitorVet(value: unknown): CompetitorVetRisk {
+  if (
+    value === "clear" ||
+    value === "unknown" ||
+    value === "caution" ||
+    value === "blocked"
+  ) {
+    return value;
+  }
+  return "unknown";
+}
+
+function parseBrandsFound(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is string => typeof v === "string")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function normalizeContact(
   input: Partial<OutreachContact>,
   existing?: OutreachContact,
 ): OutreachContact {
   const stamp = nowIso();
+  const handle = (input.handle ?? existing?.handle ?? "").trim();
+  const known =
+    input.competitorVet === undefined &&
+    existing?.competitorVet === undefined &&
+    handle
+      ? vettingForHandle(handle)
+      : undefined;
+
   return {
     id: existing?.id ?? input.id ?? randomUUID(),
     name: (input.name ?? existing?.name ?? "").trim(),
-    handle: (input.handle ?? existing?.handle ?? "").trim(),
+    handle,
     email: (input.email ?? existing?.email ?? "").trim().toLowerCase(),
     platform: input.platform ?? existing?.platform ?? "instagram",
     profileUrl: (input.profileUrl ?? existing?.profileUrl ?? "").trim(),
@@ -98,14 +212,47 @@ function normalizeContact(
     lastEmailAt: input.lastEmailAt ?? existing?.lastEmailAt ?? "",
     lastEmailSubject:
       input.lastEmailSubject ?? existing?.lastEmailSubject ?? "",
+    competitorVet: parseCompetitorVet(
+      input.competitorVet ?? existing?.competitorVet ?? known?.risk,
+    ),
+    competitorVetAt:
+      input.competitorVetAt ??
+      existing?.competitorVetAt ??
+      known?.checkedAt ??
+      "",
+    competitorVetEvidence:
+      input.competitorVetEvidence ??
+      existing?.competitorVetEvidence ??
+      known?.evidence ??
+      "",
+    competitorBrandsFound:
+      input.competitorBrandsFound !== undefined
+        ? parseBrandsFound(input.competitorBrandsFound)
+        : (existing?.competitorBrandsFound ?? []),
     createdAt: existing?.createdAt ?? stamp,
     updatedAt: stamp,
   };
 }
 
+export async function getOutreachCompetitorVettingPolicy() {
+  const manifest = await readManifest();
+  return manifest.competitorVetting;
+}
+
+export async function refreshOutreachCompetitorVettingPolicy(): Promise<OutreachManifest> {
+  const manifest = await readManifest();
+  manifest.competitorVetting = defaultOutreachCompetitorVettingPolicy();
+  await writeManifest(manifest);
+  return manifest;
+}
+
 export async function listOutreachContacts(): Promise<OutreachContact[]> {
   const manifest = await readManifest();
   return sortContacts(manifest.contacts);
+}
+
+export async function readOutreachManifest(): Promise<OutreachManifest> {
+  return readManifest();
 }
 
 export async function createOutreachContact(
@@ -132,6 +279,13 @@ export async function updateOutreachContact(
   manifest.contacts[index] = updated;
   await writeManifest(manifest);
   return updated;
+}
+
+export async function getOutreachContactById(
+  id: string,
+): Promise<OutreachContact | null> {
+  const manifest = await readManifest();
+  return manifest.contacts.find((c) => c.id === id) ?? null;
 }
 
 export async function deleteOutreachContact(id: string): Promise<void> {
@@ -162,20 +316,33 @@ export async function seedOutreachContactsIfEmpty(): Promise<{
   merged: number;
   patched: number;
   count: number;
+  policyVersion: string;
 }> {
-  const manifest = await readManifest();
+  let manifest = await readManifest();
+  const policyFresh = defaultOutreachCompetitorVettingPolicy();
+  manifest.competitorVetting = {
+    ...policyFresh,
+    updatedAt: nowIso(),
+  };
   const stamp = nowIso();
 
   if (manifest.contacts.length === 0) {
     const contacts = OUTREACH_SEED_CONTACTS.map((row) =>
-      normalizeContact({ ...row, createdAt: stamp, updatedAt: stamp }),
+      normalizeContact({
+        ...row,
+        ...competitorFieldsFromSeed(row),
+        createdAt: stamp,
+        updatedAt: stamp,
+      }),
     );
-    await writeManifest({ version: 1, contacts });
+    manifest = { version: 2, competitorVetting: manifest.competitorVetting, contacts };
+    await writeManifest(manifest);
     return {
       seeded: true,
       merged: contacts.length,
       patched: 0,
       count: contacts.length,
+      policyVersion: manifest.competitorVetting.updatedAt,
     };
   }
 
@@ -189,7 +356,6 @@ export async function seedOutreachContactsIfEmpty(): Promise<{
     const key = outreachSeedKey(row);
     const existing = byKey.get(key);
     if (!existing) {
-      // Also try profileUrl-only match (e.g. renamed Muslims Go Travel)
       const byUrl = row.profileUrl.trim()
         ? manifest.contacts.find(
             (c) =>
@@ -208,6 +374,7 @@ export async function seedOutreachContactsIfEmpty(): Promise<{
       }
       const contact = normalizeContact({
         ...row,
+        ...competitorFieldsFromSeed(row),
         createdAt: stamp,
         updatedAt: stamp,
       });
@@ -226,22 +393,21 @@ export async function seedOutreachContactsIfEmpty(): Promise<{
     }
   }
 
-  if (merged > 0 || patched > 0) {
-    await writeManifest(manifest);
-  }
+  await writeManifest(manifest);
 
   return {
     seeded: false,
     merged,
     patched,
     count: manifest.contacts.length,
+    policyVersion: manifest.competitorVetting.updatedAt,
   };
 }
 
-/** Copy email / messaged status / notes from seed onto an existing contact when seed is ahead. */
+/** Copy email / messaged status / notes / competitor vet from seed onto an existing contact when seed is ahead. */
 function applySeedProgress(
   existing: OutreachContact,
-  seed: (typeof OUTREACH_SEED_CONTACTS)[number],
+  seed: OutreachSeedRow,
   stamp: string,
 ): OutreachContact | null {
   let changed = false;
@@ -261,8 +427,12 @@ function applySeedProgress(
     patch.name = seed.name.trim();
     changed = true;
   }
-  if (seed.status === "messaged" && existing.status === "to_contact") {
-    patch.status = "messaged";
+  if (
+    (seed.status === "messaged" || seed.status === "closed") &&
+    (existing.status === "to_contact" ||
+      (seed.status === "closed" && existing.status !== "closed"))
+  ) {
+    patch.status = seed.status;
     patch.messageSent = seed.messageSent || existing.messageSent;
     patch.contactedAt = seed.contactedAt || stamp;
     patch.lastEmailAt = seed.lastEmailAt || existing.lastEmailAt;
@@ -273,10 +443,41 @@ function applySeedProgress(
   if (
     seed.notes.trim() &&
     seed.notes.trim() !== existing.notes.trim() &&
-    (seed.status === "messaged" || seed.notes.includes("EMAIL SENT") || seed.notes.includes("DM SENT"))
+    (seed.status === "messaged" ||
+      seed.status === "closed" ||
+      seed.notes.includes("EMAIL SENT") ||
+      seed.notes.includes("DM SENT") ||
+      seed.notes.includes("competitor_vet"))
   ) {
     patch.notes = seed.notes.trim();
     changed = true;
+  }
+
+  const seedCompetitor = competitorFieldsFromSeed(seed);
+  if (
+    seed.competitorVet &&
+    (existing.competitorVet === "unknown" ||
+      seed.competitorVet === "blocked" ||
+      seed.competitorVet === "clear")
+  ) {
+    if (existing.competitorVet !== seed.competitorVet) {
+      patch.competitorVet = seedCompetitor.competitorVet;
+      changed = true;
+    }
+    if (
+      seedCompetitor.competitorVetEvidence &&
+      seedCompetitor.competitorVetEvidence !== existing.competitorVetEvidence
+    ) {
+      patch.competitorVetEvidence = seedCompetitor.competitorVetEvidence;
+      changed = true;
+    }
+    if (
+      seedCompetitor.competitorVetAt &&
+      !existing.competitorVetAt
+    ) {
+      patch.competitorVetAt = seedCompetitor.competitorVetAt;
+      changed = true;
+    }
   }
 
   if (!changed) return null;

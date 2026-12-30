@@ -2,7 +2,13 @@
  * Creator vetting before gifted eSIM / paid collab — avoid active travel-eSIM competitor promos.
  */
 
-export type CompetitorRisk = "clear" | "unknown" | "caution" | "blocked";
+import type {
+  CompetitorVetRisk,
+  OutreachCompetitorVettingPolicy,
+  OutreachContact,
+} from "@/lib/outreach-types";
+
+export type CompetitorRisk = CompetitorVetRisk;
 
 /** Brands on our /esim-comparison page plus common travel-eSIM affiliates */
 export const COMPARE_PAGE_ESIM_BRANDS = [
@@ -199,6 +205,79 @@ export function scanTextForCompetitorBrands(text: string): string[] {
   return [...new Set(hits)];
 }
 
+export const GIFTED_OUTREACH_TEMPLATE_IDS = new Set([
+  "gifted_collab",
+  "follow_up",
+  "group_trip_code",
+]);
+
+export function resolveContactCompetitorVet(
+  contact: Pick<OutreachContact, "handle" | "competitorVet" | "competitorVetEvidence">,
+): CompetitorRisk {
+  if (contact.competitorVet && contact.competitorVet !== "unknown") {
+    return contact.competitorVet;
+  }
+  const row = vettingForHandle(contact.handle);
+  return row?.risk ?? "unknown";
+}
+
+export function canOfferGiftedEsimForContact(
+  contact: Pick<
+    OutreachContact,
+    | "handle"
+    | "competitorVet"
+    | "competitorVetEvidence"
+    | "competitorBrandsFound"
+  >,
+  policy?: Pick<OutreachCompetitorVettingPolicy, "giftAllowedRisks">,
+): {
+  ok: boolean;
+  risk: CompetitorRisk;
+  message: string;
+} {
+  const allowed = policy?.giftAllowedRisks ?? ["clear", "caution"];
+  const risk = resolveContactCompetitorVet(contact);
+  const row = vettingForHandle(contact.handle);
+  const evidence =
+    contact.competitorVetEvidence.trim() ||
+    row?.evidence ||
+    (contact.competitorBrandsFound?.length
+      ? `Brands noted: ${contact.competitorBrandsFound.join(", ")}`
+      : "");
+
+  if (risk === "blocked") {
+    return {
+      ok: false,
+      risk,
+      message: `Do not gift — competitor tie: ${evidence || "see CRM"}`,
+    };
+  }
+  if (risk === "unknown") {
+    return {
+      ok: false,
+      risk,
+      message:
+        evidence ||
+        "Complete full travel-eSIM competitor search on IG + blog before gifting.",
+    };
+  }
+  if (!allowed.includes(risk)) {
+    return {
+      ok: false,
+      risk,
+      message: `Risk "${risk}" is not allowed for gifted send by policy.`,
+    };
+  }
+  if (risk === "caution") {
+    return {
+      ok: true,
+      risk,
+      message: `Proceed only if recent posts are clean: ${evidence}`,
+    };
+  }
+  return { ok: true, risk, message: evidence || "Listed clear." };
+}
+
 export function canOfferGiftedEsim(handle: string): {
   ok: boolean;
   risk: CompetitorRisk;
@@ -248,4 +327,19 @@ export const IG_VETTING_STEPS = [
 export function instagramProfileSearchUrl(handle: string): string {
   const slug = handle.replace(/^@/, "");
   return `https://www.instagram.com/${slug}/`;
+}
+
+export function defaultOutreachCompetitorVettingPolicy(): OutreachCompetitorVettingPolicy {
+  return {
+    updatedAt: new Date().toISOString(),
+    summary:
+      "Before gifted eSIM or affiliate outreach, vet IG + blog for any rival travel eSIM brand (#ad, codes, @tags).",
+    brands: [...COMPETITOR_ESIM_BRANDS],
+    igHandles: [...COMPETITOR_IG_HANDLES],
+    captionMarkers: [...COMPETITOR_CAPTION_MARKERS],
+    igSearchLineShort: igVettingSearchLineShort(),
+    blogSearchTerms: blogVettingSearchTerms(),
+    steps: [...IG_VETTING_STEPS],
+    giftAllowedRisks: ["clear", "caution"],
+  };
 }
