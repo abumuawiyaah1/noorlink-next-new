@@ -10,14 +10,25 @@ import {
   type OutreachTemplateId,
 } from "@/lib/outreach-templates";
 import {
+  COMPETITOR_VET_LABELS,
   OUTREACH_PLATFORM_LABELS,
   OUTREACH_STATUS_LABELS,
   OUTREACH_WAVE_LABELS,
+  type CompetitorVetRisk,
+  type OutreachCompetitorVettingPolicy,
   type OutreachContact,
   type OutreachPlatform,
   type OutreachStatus,
   type OutreachWave,
 } from "@/lib/outreach-types";
+import {
+  GIFTED_OUTREACH_TEMPLATE_IDS,
+  blogVettingSearchTerms,
+  canOfferGiftedEsimForContact,
+  igVettingSearchLineShort,
+  instagramProfileSearchUrl,
+  scanTextForCompetitorBrands,
+} from "@/lib/outreach-vetting";
 
 type ContactDraft = Omit<OutreachContact, "id" | "createdAt" | "updatedAt">;
 
@@ -37,6 +48,10 @@ const EMPTY_DRAFT: ContactDraft = {
   repliedAt: "",
   lastEmailAt: "",
   lastEmailSubject: "",
+  competitorVet: "unknown",
+  competitorVetAt: "",
+  competitorVetEvidence: "",
+  competitorBrandsFound: [],
 };
 
 function draftFromContact(contact: OutreachContact): ContactDraft {
@@ -56,6 +71,10 @@ function draftFromContact(contact: OutreachContact): ContactDraft {
     repliedAt: contact.repliedAt,
     lastEmailAt: contact.lastEmailAt ?? "",
     lastEmailSubject: contact.lastEmailSubject ?? "",
+    competitorVet: contact.competitorVet ?? "unknown",
+    competitorVetAt: contact.competitorVetAt ?? "",
+    competitorVetEvidence: contact.competitorVetEvidence ?? "",
+    competitorBrandsFound: contact.competitorBrandsFound ?? [],
   };
 }
 
@@ -75,6 +94,8 @@ export function OutreachCrmPage() {
   const [templateId, setTemplateId] = useState<OutreachTemplateId>("gifted_collab");
   const [emailSubject, setEmailSubject] = useState("");
   const [emailBody, setEmailBody] = useState("");
+  const [competitorVetting, setCompetitorVetting] =
+    useState<OutreachCompetitorVettingPolicy | null>(null);
 
   const selected = useMemo(
     () => contacts.find((c) => c.id === selectedId) ?? null,
@@ -86,6 +107,21 @@ export function OutreachCrmPage() {
       OUTREACH_MESSAGE_TEMPLATES.find((t) => t.id === templateId) ??
       OUTREACH_MESSAGE_TEMPLATES[0],
     [templateId],
+  );
+
+  const competitorVet = useMemo(() => {
+    if (!draft.handle.trim()) return null;
+    return canOfferGiftedEsimForContact(draft, competitorVetting ?? undefined);
+  }, [draft, competitorVetting]);
+
+  const giftedSendBlocked =
+    GIFTED_OUTREACH_TEMPLATE_IDS.has(templateId) &&
+    competitorVet !== null &&
+    !competitorVet.ok;
+
+  const competitorHitsInNotes = useMemo(
+    () => scanTextForCompetitorBrands(draft.notes),
+    [draft.notes],
   );
 
   const filtered = useMemo(() => {
@@ -129,6 +165,7 @@ export function OutreachCrmPage() {
       }
       const body = (await res.json()) as {
         contacts?: OutreachContact[];
+        competitorVetting?: OutreachCompetitorVettingPolicy;
         error?: string;
         seeded?: boolean;
         merged?: number;
@@ -139,6 +176,9 @@ export function OutreachCrmPage() {
         return;
       }
       setContacts(body.contacts ?? []);
+      if (body.competitorVetting) {
+        setCompetitorVetting(body.competitorVetting);
+      }
       if (seed && ((body.merged ?? 0) > 0 || (body.patched ?? 0) > 0)) {
         const parts: string[] = [];
         if (body.seeded) parts.push(`Seeded ${body.merged} contacts`);
@@ -353,7 +393,17 @@ export function OutreachCrmPage() {
     key: K,
     value: ContactDraft[K],
   ) {
-    setDraft((prev) => ({ ...prev, [key]: value }));
+    setDraft((prev) => {
+      const next = { ...prev, [key]: value };
+      if (
+        key === "competitorVet" &&
+        !next.competitorVetAt &&
+        value !== "unknown"
+      ) {
+        next.competitorVetAt = new Date().toISOString().slice(0, 10);
+      }
+      return next;
+    });
   }
 
   const mailtoHref =
@@ -368,7 +418,9 @@ export function OutreachCrmPage() {
         <h1>Creator outreach</h1>
         <p>
           Store handles and links, pick a premade message, and send a branded
-          NoorLink email — or copy it for Instagram DMs.
+          NoorLink email — or copy it for Instagram DMs. Vet all travel eSIM
+          competitors (<code>docs/CREATOR-VETTING.md</code>) before any gifted
+          eSIM — use the competitor panel below.
         </p>
         {emailConfigured === false ? (
           <p className="outreach-banner outreach-banner--warn">
@@ -619,6 +671,121 @@ export function OutreachCrmPage() {
                   </div>
                 </label>
 
+                {draft.handle.trim() ? (
+                  <div className="outreach-vet" role="region" aria-label="Competitor eSIM vetting">
+                    <p className="outreach-vet__title">
+                      Competitor eSIM vet{" "}
+                      {competitorVet ? (
+                        <span
+                          className={`outreach-vet__badge outreach-vet__badge--${competitorVet.risk}`}
+                        >
+                          {competitorVet.risk}
+                          {competitorVet.ok ? " · gift OK" : " · vet before gift"}
+                        </span>
+                      ) : null}
+                    </p>
+                    {competitorVet ? (
+                      <p className="outreach-muted">{competitorVet.message}</p>
+                    ) : null}
+                    {competitorHitsInNotes.length ? (
+                      <p className="outreach-banner outreach-banner--warn">
+                        Notes mention competitor brand(s):{" "}
+                        {competitorHitsInNotes.join(", ")} — confirm before
+                        gifting.
+                      </p>
+                    ) : null}
+                    <p className="outreach-muted">
+                      Search their IG posts + blog for{" "}
+                      <strong>any</strong> travel eSIM (Holafly, Airalo, Nomad,
+                      Saily, Ubigi, GigSky, Maya, Yesim, Jetpac, AloSIM, …), not
+                      only two brands.
+                    </p>
+                    <div className="outreach-form__row">
+                      <label>
+                        Competitor vet status
+                        <select
+                          value={draft.competitorVet}
+                          onChange={(e) =>
+                            updateField(
+                              "competitorVet",
+                              e.target.value as CompetitorVetRisk,
+                            )
+                          }
+                        >
+                          {(
+                            Object.keys(COMPETITOR_VET_LABELS) as CompetitorVetRisk[]
+                          ).map((risk) => (
+                            <option key={risk} value={risk}>
+                              {COMPETITOR_VET_LABELS[risk]}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label>
+                        Vetted on
+                        <input
+                          type="date"
+                          value={draft.competitorVetAt}
+                          onChange={(e) =>
+                            updateField("competitorVetAt", e.target.value)
+                          }
+                        />
+                      </label>
+                    </div>
+                    <label>
+                      Vet evidence (stored in databank)
+                      <textarea
+                        rows={2}
+                        value={draft.competitorVetEvidence}
+                        onChange={(e) =>
+                          updateField("competitorVetEvidence", e.target.value)
+                        }
+                        placeholder="What you checked; rival brands found or none"
+                      />
+                    </label>
+                    <label>
+                      Rival brands found (comma-separated)
+                      <input
+                        value={draft.competitorBrandsFound.join(", ")}
+                        onChange={(e) =>
+                          updateField(
+                            "competitorBrandsFound",
+                            e.target.value
+                              .split(",")
+                              .map((s) => s.trim())
+                              .filter(Boolean),
+                          )
+                        }
+                        placeholder="holafly, airalo"
+                      />
+                    </label>
+                    <div className="outreach-inline">
+                      <CopyButton
+                        text={
+                          competitorVetting?.igSearchLineShort ??
+                          igVettingSearchLineShort()
+                        }
+                        label="Copy IG search terms"
+                      />
+                      <CopyButton
+                        text={
+                          competitorVetting?.blogSearchTerms ??
+                          blogVettingSearchTerms()
+                        }
+                        label="Copy blog Find list"
+                      />
+                      <a
+                        href={instagramProfileSearchUrl(draft.handle)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="outreach-link"
+                      >
+                        Open IG profile
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
+
                 <div className="outreach-form__row">
                   <label>
                     Promo code
@@ -739,11 +906,21 @@ export function OutreachCrmPage() {
                   />
                 </label>
 
+                {giftedSendBlocked && competitorVet ? (
+                  <p className="outreach-banner outreach-banner--warn">
+                    Gifted email blocked ({competitorVet.risk}):{" "}
+                    {competitorVet.message} Update competitor vet in the databank
+                    first.
+                  </p>
+                ) : null}
+
                 <div className="outreach-form__actions">
                   <button
                     type="button"
                     className="outreach-btn outreach-btn--primary"
-                    disabled={sending || !emailConfigured}
+                    disabled={
+                      sending || !emailConfigured || giftedSendBlocked
+                    }
                     onClick={() => void sendBrandedEmail()}
                   >
                     {sending ? "Sending…" : "Send branded email"}
