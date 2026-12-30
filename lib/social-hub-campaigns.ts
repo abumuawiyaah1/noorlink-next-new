@@ -3,6 +3,12 @@
  * Status "approved" = ready to copy into Social Hub → Meta / LinkedIn.
  */
 
+import {
+  INSTAGRAM_LINK_IN_BIO,
+  INSTAGRAM_UMRAH_POST_LINK,
+  instagramTrackedUrl,
+} from "@/lib/instagram-links";
+
 export type CampaignPlatform = "meta" | "linkedin";
 
 export type CampaignDraftStatus = "review" | "approved" | "posted";
@@ -32,7 +38,8 @@ export const CAMPAIGN_DRAFT_STATUS_LABELS: Record<
 };
 
 export const CAMPAIGN_POST_WORKFLOW = [
-  "Pick an approved Umrah or US holiday draft below.",
+  "Fix @noorlinkesim bio link to the tracked Umrah URL in Social Hub → Instagram priority.",
+  "Pick an approved draft — start with Instagram Double Down, then Umrah or US holiday.",
   "Copy the caption, then open Meta Business Suite composer (or Instagram).",
   "Attach a matching brand/destination image (hints listed on each card).",
   "Post the same image + caption on Instagram @noorlinkesim if Suite cross-post is not linked.",
@@ -40,6 +47,73 @@ export const CAMPAIGN_POST_WORKFLOW = [
 ] as const;
 
 export const CAMPAIGN_DRAFTS: CampaignDraft[] = [
+  // ——— Instagram double down (first sale from IG) ———
+  {
+    id: "ig-proof-first-sale-meta",
+    campaign: "Instagram double down",
+    topic: "First sale proof (soft)",
+    platform: "meta",
+    status: "approved",
+    hook: "Real travelers are finding us on Instagram.",
+    body: `Real travelers are finding NoorLink on Instagram.
+
+If Umrah or Saudi is on your horizon, install your eSIM before you fly — maps and family chat should work when you land.
+
+By Muslims, for Muslims · code INSIDER-UMRAH27 through 31 Mar 2027`,
+    cta: `Umrah plans → ${INSTAGRAM_UMRAH_POST_LINK}`,
+    hashtags: ["#Umrah", "#MuslimTravel", "#eSIM", "#NoorLink"],
+    imageHint: "/images/ramadan-feature.webp",
+    notes: "Post soon after updating bio link. No customer PII.",
+  },
+  {
+    id: "ig-muslim-founded-meta",
+    campaign: "Instagram double down",
+    topic: "Muslim-founded brand",
+    platform: "meta",
+    status: "approved",
+    hook: "Travel eSIM built by Muslims, for Muslims.",
+    body: `NoorLink is travel eSIM built by Muslims, for Muslims.
+
+Hajj & Umrah plans for Makkah and Madinah — hotspot included, install at home on Wi‑Fi.
+
+10% off pilgrimage plans · INSIDER-UMRAH27`,
+    cta: `Link in bio → ${INSTAGRAM_LINK_IN_BIO}`,
+    hashtags: ["#Umrah", "#Hajj", "#eSIM", "#NoorLink"],
+    imageHint: "/images/hero.jpg",
+  },
+  {
+    id: "ig-saudi-install-meta",
+    campaign: "Instagram double down",
+    topic: "Saudi data before you fly",
+    platform: "meta",
+    status: "approved",
+    hook: "Saudi Arabia trip? Decide data before departure.",
+    body: `Saudi Arabia trip? Decide data before departure.
+
+Pick a plan that fits your days in the Kingdom, install on home Wi‑Fi, and land with maps ready.
+
+Our most common pick: short-stay 3GB-style plans for Umrah — browse Hajj & Umrah for tiers.`,
+    cta: `Plans → ${INSTAGRAM_UMRAH_POST_LINK}`,
+    hashtags: ["#SaudiArabia", "#Umrah", "#TravelTips", "#NoorLink"],
+    imageHint: "/images/sim-card.jpg",
+    notes: "Mirrors first IG sale path (Saudi short plan) without naming the order.",
+  },
+  {
+    id: "ig-story-bio-meta",
+    campaign: "Instagram double down",
+    topic: "Story — link in bio",
+    platform: "meta",
+    status: "approved",
+    hook: "Tap link in bio for Umrah eSIM.",
+    body: `Umrah season · install before you fly
+
+Tap link in bio
+Code INSIDER-UMRAH27 · 10% off`,
+    cta: `Bio URL (paste in link sticker): ${INSTAGRAM_LINK_IN_BIO}`,
+    hashtags: ["#Umrah", "#NoorLink"],
+    imageHint: "/images/logo-profile.png",
+    notes: "Story frame text — keep under 3 lines; sticker uses bio URL above.",
+  },
   // ——— Umrah season ———
   {
     id: "umrah-install-meta",
@@ -56,7 +130,7 @@ Before you fly to Jeddah or Madinah:
 • Install on home Wi‑Fi — not in the airport queue
 
 Code INSIDER-UMRAH27 · 10% off pilgrimage plans through 31 Mar 2027`,
-    cta: "Hajj & Umrah plans → noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27",
+    cta: `Hajj & Umrah plans → ${INSTAGRAM_UMRAH_POST_LINK}`,
     hashtags: ["#Umrah", "#TravelTips", "#eSIM", "#NoorLink"],
     imageHint: "/images/ramadan-feature.webp",
     notes: "Pair with pilgrimage feature image; keep tone respectful.",
@@ -73,7 +147,7 @@ Code INSIDER-UMRAH27 · 10% off pilgrimage plans through 31 Mar 2027`,
 For Umrah, the practical checklist is short: compatible phone, a plan with hotspot for family coordination, and install before you fly so maps work when hotel Wi‑Fi does not.
 
 NoorLink’s Hajj & Umrah plans are built for Makkah and Madinah — Insider code INSIDER-UMRAH27 for 10% off through 31 Mar 2027.`,
-    cta: "https://noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27",
+    cta: INSTAGRAM_UMRAH_POST_LINK,
     hashtags: ["#Umrah", "#BusinessTravel", "#TravelTech", "#NoorLink"],
     imageHint: "/images/ramadan-feature.webp",
   },
@@ -90,7 +164,7 @@ Use the travel eSIM for maps and group chats around the Haramain.
 That dual-line setup is what most families wish they had decided before departure.
 
 Install at home. Test Maps once. Then fly.`,
-    cta: "Umrah help → noorlink.co/help/umrah-esim-before-you-fly",
+    cta: `Umrah help → ${instagramTrackedUrl("/help/umrah-esim-before-you-fly", "umrah_season", { utm_content: "help_umrah" })}`,
     hashtags: ["#Umrah", "#TravelTips", "#NoorLink"],
     imageHint: "/images/sim-card.jpg",
   },
@@ -106,7 +180,7 @@ Install at home. Test Maps once. Then fly.`,
 One plan with hotspot can keep more than one phone online for maps and meeting points — without everyone hunting airport SIMs.
 
 Check Hajj & Umrah plans · code INSIDER-UMRAH27`,
-    cta: "noorlink.co/hajj-umrah?promo=INSIDER-UMRAH27",
+    cta: INSTAGRAM_UMRAH_POST_LINK,
     hashtags: ["#Umrah", "#FamilyTravel", "#eSIM", "#NoorLink"],
     imageHint: "/images/traveler.jpg",
   },

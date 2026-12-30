@@ -92,6 +92,7 @@ Purchase in GA4?
 | **Organic hub** | Internal links to same hub; GSC inspect that URL; tune title/intro if CTR weak | More hubs indexed without clicks — pause new waves |
 | **Compare / help** | Link from social/Insider to same path | — |
 | **Direct / unknown** | Ask customer “how did you hear about us?” on support thank-you | Ensure MarketingAttributionCapture runs (UTMs on all campaign links) |
+| **Instagram** (`ig` / `social` / `link_in_bio`) | Fix bio to tracked `/hajj-umrah?promo=INSIDER-UMRAH27` + UTMs; post **Instagram double down** drafts in Social Hub | See `docs/INSTAGRAM-PLAYBOOK.md` — first sale was Saudi via bio, not Umrah URL |
 
 **Always:** Star **`begin_checkout`** as GA4 key event if not already; compare **begin_checkout → purchase** rate on `/hajj-umrah`.
 

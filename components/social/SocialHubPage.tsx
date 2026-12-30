@@ -7,6 +7,8 @@ import { CopyButton } from "@/components/social/CopyButton";
 import { EducationalDrafts } from "@/components/social/EducationalDrafts";
 import { MediaLibrary } from "@/components/social/MediaLibrary";
 import {
+  INSTAGRAM_DOUBLE_DOWN_WORKFLOW,
+  INSTAGRAM_LINK_IN_BIO,
   SOCIAL_BRAND_ASSETS,
   SOCIAL_CAPTION_TEMPLATES,
   SOCIAL_HASHTAGS,
@@ -53,6 +55,32 @@ export function SocialHubPage({ onLogout }: { onLogout: () => void }) {
         </section>
 
         <div className="content-shell social-hub-shell">
+          <section
+            className="social-hub-section social-hub-priority"
+            aria-labelledby="social-ig-priority-heading"
+          >
+            <div className="content-section-head">
+              <span className="content-kicker">Instagram priority</span>
+              <h2 id="social-ig-priority-heading">Fix bio link, then post</h2>
+              <p>
+                First sale came from Instagram link-in-bio (Saudi/Umrah path). Use the
+                tracked Umrah URL in bio and in captions so admin shows{" "}
+                <code>utm_source=ig</code> / <code>utm_campaign=link_in_bio</code>.
+              </p>
+            </div>
+            <article className="social-hub-card social-hub-card--priority">
+              <h3>Bio link (paste in Instagram → Edit profile → Links)</h3>
+              <pre className="social-hub-copy">{INSTAGRAM_LINK_IN_BIO}</pre>
+              <CopyButton text={INSTAGRAM_LINK_IN_BIO} label="Copy bio link" />
+              <p className="social-hub-edu-notes">{SOCIAL_PROFILE_COPY.instagramBioLinkNote}</p>
+            </article>
+            <ol className="social-hub-workflow social-hub-workflow--tight">
+              {INSTAGRAM_DOUBLE_DOWN_WORKFLOW.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+
           <MediaLibrary />
           <section className="social-hub-section" aria-labelledby="social-quick-heading">
             <div className="content-section-head">
@@ -148,6 +176,9 @@ export function SocialHubPage({ onLogout }: { onLogout: () => void }) {
                       {SOCIAL_PROFILE_COPY.instagramBio}
                     </pre>
                     <CopyButton text={SOCIAL_PROFILE_COPY.instagramBio} />
+                    <p className="social-hub-edu-notes">
+                      {SOCIAL_PROFILE_COPY.instagramBioLinkNote}
+                    </p>
                   </dd>
                 </div>
                 <div>
