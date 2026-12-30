@@ -46,7 +46,7 @@ Ctrl+F (Find) for the full comma list from `blogVettingSearchTerms()` in code �
 | --- | --- | --- |
 | @muslimtravelgirl | **blocked** | [DIY Umrah guide](https://muslimtravelgirl.com/the-ultimate-guide-on-how-to-do-a-diy-umrah/) — **Holafly** affiliate. |
 | @saffiyah.travels | **clear** | No travel-eSIM brand found publicly (Dec 2025); re-check all brands on IG. |
-| @muslimsgotravel | **unknown** | Full IG/blog search before gift. |
+| @muslimsgotravel | **clear** | No rival travel-eSIM promo found (Dec 2025); IG gift DM sent — fulfill on reply. |
 | Others in seed | **unknown** | Full search before gift. |
 
 ## Workflow

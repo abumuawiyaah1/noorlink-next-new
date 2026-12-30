@@ -134,8 +134,9 @@ export const KNOWN_CREATOR_VETTING: CreatorVettingRecord[] = [
   },
   {
     handle: "@muslimsgotravel",
-    risk: "unknown",
-    evidence: "Run full IG search (all brands in COMPETITOR_ESIM_BRANDS) before gift.",
+    risk: "clear",
+    evidence:
+      "Web index + IG wave (Dec 2025): no Holafly/Airalo/Nomad/Saily/Ubigi promo on profile; gifted IG DM OK after quick re-search.",
     checkedAt: "2025-12-30",
   },
   {

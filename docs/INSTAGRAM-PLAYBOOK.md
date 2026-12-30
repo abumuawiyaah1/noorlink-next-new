@@ -47,8 +47,17 @@ Use image hints on each card (`ramadan-feature.webp`, `hero.jpg`, `sim-card.jpg`
 - **GA4:** session source `instagram.com` or UTMs `ig / social`.
 - **Goal:** 3+ IG-attributed checkouts in 14 days before scaling creator DMs.
 
+## Creator outreach (wave 1)
+
+1. **Vet** — search IG + blog for **any** travel eSIM brand (`docs/CREATOR-VETTING.md`).
+2. **Team CRM** — `/team/outreach` — competitor panel + copy search terms.
+3. **Log** — `docs/OUTREACH-WAVE1-IG.md` (DMs, comments, blocked list).
+
+Do **not** gift @muslimtravelgirl (Holafly affiliate). @saffiyah.travels and @muslimsgotravel are **clear** as of Dec 2025.
+
 ## Links
 
 - Social Hub: `https://noorlink.co/social` (team login)
 - Attribution doc: `docs/FIRST-SALE-ATTRIBUTION.md`
+- Wave 1 outreach log: `docs/OUTREACH-WAVE1-IG.md`
 - Umrah landing: `/hajj-umrah` (Muslim-founded badge on page)

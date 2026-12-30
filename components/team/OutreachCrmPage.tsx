@@ -23,6 +23,7 @@ import {
   canOfferGiftedEsim,
   igVettingSearchLineShort,
   instagramProfileSearchUrl,
+  scanTextForCompetitorBrands,
 } from "@/lib/outreach-vetting";
 
 type ContactDraft = Omit<OutreachContact, "id" | "createdAt" | "updatedAt">;
@@ -99,6 +100,11 @@ export function OutreachCrmPage() {
     if (!h) return null;
     return canOfferGiftedEsim(h);
   }, [draft.handle]);
+
+  const competitorHitsInNotes = useMemo(
+    () => scanTextForCompetitorBrands(draft.notes),
+    [draft.notes],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -380,7 +386,11 @@ export function OutreachCrmPage() {
         <h1>Creator outreach</h1>
         <p>
           Store handles and links, pick a premade message, and send a branded
-          NoorLink email — or copy it for Instagram DMs.
+          NoorLink email — or copy it for Instagram DMs.{" "}
+          <a href="/docs/CREATOR-VETTING.md" className="outreach-link">
+            Vet all travel eSIM competitors
+          </a>{" "}
+          before any gifted eSIM (see competitor panel below).
         </p>
         {emailConfigured === false ? (
           <p className="outreach-banner outreach-banner--warn">
@@ -646,6 +656,13 @@ export function OutreachCrmPage() {
                     </p>
                     {competitorVet ? (
                       <p className="outreach-muted">{competitorVet.message}</p>
+                    ) : null}
+                    {competitorHitsInNotes.length ? (
+                      <p className="outreach-banner outreach-banner--warn">
+                        Notes mention competitor brand(s):{" "}
+                        {competitorHitsInNotes.join(", ")} — confirm before
+                        gifting.
+                      </p>
                     ) : null}
                     <p className="outreach-muted">
                       Search their IG posts + blog for{" "}
