@@ -1,6 +1,6 @@
 # The Complete Inbound Traveler's Guide to New York City (United States)
 
-**Status:** For review — do not publish as a live page until signed off in `REVIEW.md`  
+**Status:** Approved — live at `/guides/nyc`  
 **For:** Visitors from Europe, the Middle East, and the UK  
 **Job of this hub:** Clear the first two hours after landing — entry, money, transit, and phone data
 

@@ -387,6 +387,51 @@
   font-size: 0.85em;
 }
 
+.outreach-vet {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f3f7f7;
+  border: 1px solid rgba(15, 61, 62, 0.12);
+  display: grid;
+  gap: 8px;
+}
+
+.outreach-vet__title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+.outreach-vet__badge {
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-inline-start: 6px;
+}
+
+.outreach-vet__badge--clear {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.outreach-vet__badge--unknown {
+  background: #fff8e1;
+  color: #9a5b00;
+}
+
+.outreach-vet__badge--caution {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.outreach-vet__badge--blocked {
+  background: #ffebee;
+  color: #b71c1c;
+}
+
 .outreach-muted {
   color: var(--text-muted);
   margin: 0;

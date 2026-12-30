@@ -1,54 +1,69 @@
+"use client";
+
 import Link from "next/link";
-import { PILGRIMAGE_BRAND_LINE } from "@/lib/brand";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { localizedPath } from "@/lib/i18n/path";
+import { useLocaleState } from "@/lib/i18n/use-locale";
+
+const UMRAH_SEASON_PROMO = "INSIDER-UMRAH27";
 
 export function UmrahPromo() {
+  const [locale] = useLocaleState();
+  const dict = getDictionary(locale);
+  const plansHref = `${localizedPath("/hajj-umrah", locale)}?promo=${encodeURIComponent(UMRAH_SEASON_PROMO)}`;
+
   return (
-    <section className="umrah-promo-section" aria-label="Hajj and Umrah plans">
+    <section className="umrah-promo-section" aria-label={dict.umrahPromo.sectionAria}>
       <div className="container">
         <div className="ramadan-promo">
           <div className="promo-content">
             <div className="promo-text">
-              <div className="promo-kicker">{PILGRIMAGE_BRAND_LINE}</div>
-              <h2 className="promo-title">Stay connected in Makkah and Madinah</h2>
-              <p className="promo-copy">
-                Dedicated pilgrimage plans with hotspot included. Install before
-                you fly so maps, messages, and group coordination work on arrival.
-              </p>
+              <div className="promo-kicker">{dict.umrahPromo.seasonKicker}</div>
+              <h2 className="promo-title">{dict.umrahPromo.title}</h2>
+              <p className="promo-copy">{dict.umrahPromo.body}</p>
+              <div className="promo-code-row" aria-label={dict.umrahPromo.promoCodeLabel}>
+                <span className="promo-code-label">{dict.umrahPromo.promoCodeLabel}</span>
+                <code className="promo-code-value">{dict.umrahPromo.promoCode}</code>
+                <span className="promo-code-detail">{dict.umrahPromo.promoDetail}</span>
+              </div>
               <div className="promo-cta-row">
-                <Link href="/hajj-umrah" className="btn-nav promo-cta">
-                  View Hajj &amp; Umrah plans
+                <Link href={plansHref} className="btn-nav promo-cta">
+                  {dict.umrahPromo.ctaPlans}
                 </Link>
                 <Link
-                  href="/help/umrah-esim-before-you-fly"
+                  href={localizedPath("/help/umrah-esim-before-you-fly", locale)}
                   className="promo-cta-secondary"
                 >
-                  Install before you fly
+                  {dict.common.installBeforeFly}
                 </Link>
                 <Link
-                  href="/help/hajj-umrah-phone-check"
+                  href={localizedPath("/help/hajj-umrah-phone-check", locale)}
                   className="promo-cta-secondary"
                 >
-                  Free phone check
+                  {dict.home.ctaPhoneCheck}
                 </Link>
                 <Link
-                  href="/newsletter/2027-01-ramadan-special"
+                  href={localizedPath("/newsletter/2026-12-umrah-season", locale)}
                   className="promo-cta-secondary"
                 >
-                  Ramadan Insider special
+                  {dict.umrahPromo.umrahPrep}
                 </Link>
                 <Link
-                  href="/newsletter/2027-04-hajj-special"
+                  href={localizedPath("/newsletter/2027-01-ramadan-special", locale)}
                   className="promo-cta-secondary"
                 >
-                  Hajj Insider special
+                  {dict.umrahPromo.ramadanSpecial}
+                </Link>
+                <Link
+                  href={localizedPath("/newsletter/2027-04-hajj-special", locale)}
+                  className="promo-cta-secondary"
+                >
+                  {dict.umrahPromo.hajjSpecial}
                 </Link>
               </div>
-              <p className="promo-insider-note">
-                Special editions go to customers buying or searching Umrah &amp; Hajj
-                packages — Qur’an &amp; Hadith reminders, one month before the season.
-              </p>
+              <p className="promo-insider-note">{dict.umrahPromo.specialsNote}</p>
             </div>
-            <div className="promo-feature-img" role="img" aria-label="Pilgrimage travel" />
+            <div className="promo-feature-img" role="img" aria-label={dict.umrahPromo.imageAria} />
           </div>
         </div>
       </div>

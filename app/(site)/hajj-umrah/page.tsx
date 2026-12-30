@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PilgrimSelectionPage } from "@/components/pilgrimage/PilgrimSelectionPage";
-import { PILGRIMAGE_BRAND_LINE } from "@/lib/brand";
 import { getCountryImage } from "@/lib/country-image";
+import { localizedBrandLine } from "@/lib/i18n/pilgrimage";
 import { ME_REGIONAL_API_ID } from "@/lib/pilgrim-route-plans";
 import { pingPlansApi } from "@/lib/plans-diagnostics";
 import { buildPageMetadata } from "@/lib/seo";
@@ -12,9 +12,9 @@ export const revalidate = 300;
 const SAUDI_COUNTRY_ID = "saudi-arabia";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Umrah eSIM & Hajj eSIM — Makkah and Madinah Data | NoorLink",
+  title: "Umrah eSIM & Hajj eSIM — Makkah, Madinah, Ramadan Prep | NoorLink",
   description:
-    `${PILGRIMAGE_BRAND_LINE}. Buy an Umrah eSIM or Hajj eSIM for Saudi Arabia — install before you fly, stay connected in Makkah and Madinah. Free phone compatibility check. Hotspot included.`,
+    `${localizedBrandLine("en")}. Umrah season eSIM for Saudi Arabia — install before you fly, hotspot for family, Makkah and Madinah coverage. Code INSIDER-UMRAH27 for 10% off through 31 Mar 2027.`,
   path: "/hajj-umrah",
   image: getCountryImage("saudi-arabia"),
 });

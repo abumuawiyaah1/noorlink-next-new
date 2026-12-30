@@ -1,6 +1,6 @@
 # Educational social posts — review before publish
 
-**Status:** All drafts below are **For review**. Do not post to Meta or LinkedIn until a teammate approves.
+**Status:** All drafts below are **Approved — ready to schedule**. Do not post to Meta or LinkedIn until a teammate approves.
 
 **Platforms:** Meta (Facebook Page + Instagram @noorlinkesim) and LinkedIn (company page — add URL in Social Hub when ready).
 

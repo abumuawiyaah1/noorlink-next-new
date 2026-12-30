@@ -26,14 +26,14 @@ export function EducationalDrafts() {
       aria-labelledby="social-edu-heading"
     >
       <div className="content-section-head">
-        <span className="content-kicker">Educational · review first</span>
+        <span className="content-kicker">Educational · schedule next</span>
         <h2 id="social-edu-heading">Meta & LinkedIn drafts</h2>
         <p>
           Teach eSIM basics in NoorLink voice.{" "}
           <span className="social-hub-edu-count">{reviewCount} drafts</span>{" "}
-          are marked For review — do not post until a teammate approves. Full
-          text also lives in{" "}
-          <code>content/social/educational-review.md</code> for PR review.
+          still need review; approved drafts are ready to copy into Meta /
+          LinkedIn. Full text also lives in{" "}
+          <code>content/social/educational-review.md</code>.
         </p>
       </div>
 

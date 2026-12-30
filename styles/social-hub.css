@@ -4,6 +4,22 @@
   gap: 40px;
 }
 
+.social-hub-priority {
+  padding: 22px;
+  border-radius: var(--radius-card-lg);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 149, 0, 0.1) 0%,
+    rgba(243, 247, 247, 0.95) 55%
+  );
+  border: 1px solid rgba(255, 149, 0, 0.28);
+}
+
+.social-hub-card--priority {
+  border-color: rgba(15, 61, 62, 0.14);
+  background: #fff;
+}
+
 .social-hub-section {
   display: flex;
   flex-direction: column;

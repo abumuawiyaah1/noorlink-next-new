@@ -5,7 +5,12 @@ import {
   outreachEmailConfigured,
   sendOutreachBrandedEmail,
 } from "@/lib/outreach-email-send";
-import { updateOutreachContact } from "@/lib/outreach-storage";
+import { assertGiftedOutreachAllowed } from "@/lib/outreach-gift-guard";
+import {
+  getOutreachContactById,
+  getOutreachCompetitorVettingPolicy,
+  updateOutreachContact,
+} from "@/lib/outreach-storage";
 import {
   fillOutreachTemplate,
   getOutreachTemplate,
@@ -68,6 +73,18 @@ export async function POST(request: Request) {
     const ctaHref = body.ctaHref ?? template?.ctaHref;
     const ctaLabel = body.ctaLabel ?? template?.ctaLabel;
     const toEmail = (body.toEmail ?? "").trim();
+
+    if (body.contactId) {
+      const contact = await getOutreachContactById(body.contactId);
+      if (!contact) {
+        return NextResponse.json(
+          { error: "Contact not found." },
+          { status: 404 },
+        );
+      }
+      const policy = await getOutreachCompetitorVettingPolicy();
+      assertGiftedOutreachAllowed(contact, body.templateId, policy);
+    }
 
     const result = await sendOutreachBrandedEmail({
       toEmail,

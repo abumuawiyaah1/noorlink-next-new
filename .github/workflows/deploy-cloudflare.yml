@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: pSEO quality gate
+        run: npm run pseo:quality
+
       - name: Build and deploy with OpenNext
         run: npm run deploy
         env:

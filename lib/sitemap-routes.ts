@@ -1,12 +1,19 @@
 import { plansPathForCountry } from "@/lib/country-slugs";
+import { LEARN_POSTS } from "@/lib/learn-posts";
 import { COUNTRY_TEMPLATE_HINTS } from "@/lib/country-templates";
 import { INSIDER_ISSUES } from "@/lib/insider-issues";
+import { localizedPath } from "@/lib/i18n/path";
+import { COMPARE_PAGES } from "@/lib/compare/data";
+import {
+  getIndexedPseoDestinations,
+  getPseoIndexableLocales,
+} from "@/lib/pseo";
 import {
   REGIONAL_PRODUCTS,
   plansPathForRegion,
   type RegionalRouteSlug,
 } from "@/lib/regional-products";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, LOCALE_HREFLANG } from "@/lib/seo";
 
 export type SitemapEntry = {
   url: string;
@@ -20,6 +27,9 @@ export type SitemapEntry = {
     | "yearly"
     | "never";
   priority?: number;
+  alternates?: {
+    languages?: Record<string, string>;
+  };
 };
 
 const REGIONAL_ROUTE_SLUGS = new Set<RegionalRouteSlug>(
@@ -66,8 +76,20 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
     { url: absoluteUrl("/destinations"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/hajj-umrah"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/learn"), changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/faq"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/support"), changeFrequency: "monthly", priority: 0.5 },
+    {
+      url: absoluteUrl("/guides/nyc"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/guides/istanbul"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+
     {
       url: absoluteUrl("/help/before-you-fly"),
       changeFrequency: "monthly",
@@ -116,11 +138,66 @@ export function buildSitemapEntries(now = new Date()): SitemapEntry[] {
     });
   }
 
+  for (const post of LEARN_POSTS) {
+    entries.push({
+      url: absoluteUrl(`/learn/${post.slug}`),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
   for (const issue of INSIDER_ISSUES) {
     entries.push({
       url: absoluteUrl(`/newsletter/${issue.slug}`),
       changeFrequency: "monthly",
       priority: 0.5,
+    });
+  }
+
+  entries.push({
+    url: absoluteUrl("/esim"),
+    changeFrequency: "weekly",
+    priority: 0.85,
+    lastModified: now,
+  });
+
+  // pSEO hubs — only is_indexed rows (staged crawl release).
+  // Wave A slightly higher priority so Google prefers those in the queue.
+  for (const dest of getIndexedPseoDestinations()) {
+    const bare = `/esim/${dest.slug}`;
+    // Only indexable locales in hreflang (EN until translated hub notes exist).
+    const locales = getPseoIndexableLocales(dest);
+    const languages: Record<string, string> = {};
+    for (const locale of locales) {
+      languages[LOCALE_HREFLANG[locale]] = absoluteUrl(
+        localizedPath(bare, locale),
+      );
+    }
+    languages["x-default"] = absoluteUrl(localizedPath(bare, "en"));
+    const priority =
+      dest.wave === "A" ? 0.9 : dest.wave === "B" ? 0.85 : 0.8;
+    entries.push({
+      url: absoluteUrl(bare),
+      changeFrequency: "monthly",
+      priority,
+      lastModified: now,
+      alternates: { languages },
+    });
+  }
+
+  // eSIM provider comparison page + 5 head-to-head deep-dives (English).
+  entries.push({
+    url: absoluteUrl("/compare"),
+    changeFrequency: "monthly",
+    priority: 0.8,
+    lastModified: now,
+  });
+  for (const page of COMPARE_PAGES) {
+    entries.push({
+      url: absoluteUrl(`/compare/${page.slug}`),
+      changeFrequency: "monthly",
+      priority: 0.85,
+      lastModified: now,
     });
   }
 

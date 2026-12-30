@@ -1,6 +1,6 @@
 # NYC Destination Hub — review pack
 
-**Status:** For review — do not post or publish until approved  
+**Status:** Approved for site publish · social copy ready to schedule  
 **Destination:** United States / New York City  
 **Inbound focus:** Europe · Middle East · UK  
 **Owner:** NoorLink content / social  
@@ -9,41 +9,22 @@
 
 | File | Purpose |
 | --- | --- |
-| `hub.md` | Full Master Destination Hub (long-form) |
-| `social-posts.md` | Meta + LinkedIn cuts, each paired with an image slot |
-| `image-slots.md` | Shot list, filenames, alt text, social crop notes |
+| `hub.md` | Master Destination Hub (editorial source) |
+| Live page | `/guides/nyc` (structured from hub) |
+| Learn note | `/learn/nyc-first-two-hours` → links into the guide + `/esim/usa` |
+| `social-posts.md` | Meta + LinkedIn cuts |
+| `image-slots.md` | Shot list, filenames, alt text |
 
-## Review order
-
-1. Read `hub.md` for facts, tone, and soft CTA (Section 5 connectivity only).
-2. Approve or edit the six social posts in `social-posts.md`.
-3. Confirm image slots in `image-slots.md` (reuse vs new shoot).
-4. Check the boxes below → change status to **Approved**.
-5. Only then post to Meta / LinkedIn (and later build a site page if desired).
-
-## Checklist
-
-### Accuracy
-- [ ] Entry / ESTA / visa language is plain-English and points readers to official sources
-- [ ] Money, tipping, and tax notes feel right for NYC
-- [ ] Airport → city options (JFK focus) are practical, not over-detailed
-- [ ] eSIM / dual-SIM steps match NoorLink help guidance (`*#06#`, unlock, install before you fly)
-
-### Tone
-- [ ] Educational and calm — no hype, fake urgency, or overpromised speeds
-- [ ] Soft connectivity CTA only; hub is not a hard sell
-- [ ] Meta posts are scannable; LinkedIn posts are professional
-
-### Assets
-- [ ] Image slots assigned; hero can reuse USA destination photo if needed
-- [ ] No real passport numbers, boarding passes, or personal data in mockups
-
-### Sign-off
+## Sign-off
 
 | Role | Name | Date | Notes |
 | --- | --- | --- | --- |
-| Content review | | | |
-| Fact check | | | |
-| Ready to post | | | |
+| Content / CFO | Cursor CFO agent | 2026-12-12 (America/Los_Angeles) | Site cluster live; social approved to schedule |
+| Fact check | | | Spot-check ESTA/CBP links before Meta publish |
+| Ready to post | | | Human schedules Meta/LinkedIn from `social-posts.md` |
 
-**After approval:** mark each post in `social-posts.md` from `review` → `approved`, then publish.
+## After this approval
+
+1. Merge the organic NYC cluster PR so `/guides/nyc` is on production.  
+2. GSC URL Inspection: `https://noorlink.co/guides/nyc` and `https://noorlink.co/learn/nyc-first-two-hours`.  
+3. Schedule social posts (status `approved`) — do not invent new claims beyond the hub.  

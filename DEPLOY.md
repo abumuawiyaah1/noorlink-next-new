@@ -21,6 +21,10 @@ Browser calls are **same-origin** (`/api/...`) and proxied by `app/api/[[...path
 | `BACKEND_API_URL` | Worker/proxy → Railway | `https://api.noorlink.co` |
 | `NEXT_PUBLIC_TAWK_PROPERTY_ID` | Tawk.to property ID (optional live chat) | _(empty until configured)_ |
 | `NEXT_PUBLIC_TAWK_WIDGET_ID` | Tawk.to widget ID (optional live chat) | _(empty until configured)_ |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 Measurement ID (conversion events) | `G-420F82BF4J` |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Google Ads conversion ID | `AW-18632060503` |
+| `NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL` | Purchase conversion label (primary) | `Up24CPrBrMsdENfcurRF` |
+| `NEXT_PUBLIC_GOOGLE_ADS_BEGIN_CHECKOUT_LABEL` | Begin checkout label (secondary) | `d8ILCP3BrMsdENfcurRF` |
 
 Set in:
 
@@ -178,9 +182,12 @@ That Pages form has **no Deploy command** and will publish a static site → whi
 | --- | --- |
 | **Build command** | `npx opennextjs-cloudflare build` |
 | **Deploy command** | `npx opennextjs-cloudflare deploy` |
+| **Preview command** | `npx opennextjs-cloudflare upload` |
 | **Root directory** | leave empty (repo root) or `/` |
 | **Build output / output directory** | leave **empty** (never `.open-next`, never `.next`) |
-| **Node.js version** | `20` or newer |
+| **Node.js version** | `22` (Wrangler 4.104+ / this repo’s `engines`) |
+
+Non-`main` branches use the **Preview command**, not Deploy. The Cloudflare default (`npx wrangler preview`) is wrong for OpenNext — PR checks then fail with a missing `.open-next` / OpenNext config error even when Cloudflare Pages reports success. Pages is a separate (and incorrect) product for this app; ignore its green check.
 
 Wrangler reads `wrangler.jsonc` and deploys:
 

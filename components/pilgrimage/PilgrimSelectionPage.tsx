@@ -24,6 +24,8 @@ import {
   type PilgrimTierOffer,
   type UmrahUnlimitedDays,
   availableUmrahUnlimitedDays,
+  connectedDataGbOptions,
+  isLiveCheckoutPlan,
   resolveConnectedPilgrimPlan,
   resolvePilgrimPlanCopy,
   resolvePilgrimTiers,
@@ -34,9 +36,7 @@ import {
   type PilgrimRoutePackKey,
   type PilgrimRoutePackVariants,
   ME_REGIONAL_API_ID,
-  PILGRIM_ROUTE_GCC_BONUS,
   PILGRIM_ROUTE_META,
-  brandedRoutePlanName,
   getPilgrimRouteMeta,
   resolvePilgrimRoutePacks,
   resolvePilgrimRoutePlanForKey,
@@ -53,7 +53,20 @@ import {
   withAttribution,
 } from "@/lib/affiliate-link";
 import { PILGRIM_GIFT_GUIDES } from "@/lib/pilgrim-gift-guides";
-import { PILGRIMAGE_BRAND_LINE } from "@/lib/brand";
+import { type Dictionary, getDictionary, t } from "@/lib/i18n/dictionaries";
+import {
+  localizedBrandLine,
+  localizedCompareTable,
+  localizedGbPerDay,
+  localizedGccCountries,
+  localizedGccUi,
+  localizedRoutePlanName,
+  splitGccPlaceholder,
+  withLocalizedRouteMeta,
+  withLocalizedTierMeta,
+} from "@/lib/i18n/pilgrimage";
+import { renderTemplate } from "@/lib/i18n/template";
+import { useLocaleState } from "@/lib/i18n/use-locale";
 import "@/styles/hajj-umrah.css";
 import "@/styles/plans-dynamic.css";
 
@@ -71,6 +84,10 @@ type PilgrimSelectionPageProps = {
 };
 
 type PurchaseFocus = "saudi" | "route";
+
+/** Sentinels so localized fallbacks follow the locale after load. */
+const ERROR_NO_PLANS = "__no_plans__";
+const ERROR_LOAD_FAILED = "__load_failed__";
 
 function buildCheckoutHref(
   plan: EsimPlan,
@@ -97,28 +114,30 @@ function buildCheckoutHref(
   return withAttribution(`/checkout?${params.toString()}`, { promo, ref });
 }
 
-function tierBadge(tier: PilgrimTierOffer): string | null {
-  if (tier.recommended) return "Most Popular";
-  if (tier.plan?.displayBadge === "best_choice") return "Best Choice";
+function tierBadge(tier: PilgrimTierOffer): "popular" | "best" | null {
+  if (tier.recommended) return "popular";
+  if (tier.plan?.displayBadge === "best_choice") return "best";
   return null;
 }
 
-/** Hover / focus / tap on “plus GCC” shows included GCC country names + flags. */
-function GccBonusHover() {
+/** Hover / focus / tap on the `{gcc}` slot shows included GCC country names + flags. */
+function GccBonusHover({ locale }: { locale: string }) {
+  const ui = localizedGccUi(locale);
+  const countries = localizedGccCountries(locale);
   return (
     <span className="pilgrim-gcc-hint">
       <button
         type="button"
         className="pilgrim-gcc-hint__trigger"
-        aria-label="GCC countries included"
+        aria-label={ui.aria}
         onClick={(event) => event.stopPropagation()}
       >
-        plus GCC
+        {ui.plusLabel}
       </button>
       <span className="pilgrim-gcc-hint__panel" role="tooltip">
-        <span className="pilgrim-gcc-hint__panel-title">Included GCC Coverage</span>
+        <span className="pilgrim-gcc-hint__panel-title">{ui.panelTitle}</span>
         <ul className="pilgrim-gcc-hint__list">
-          {PILGRIM_ROUTE_GCC_BONUS.map((country) => (
+          {countries.map((country) => (
             <li key={country.name}>
               <span aria-hidden="true">{country.flag}</span>
               <span>{country.name}</span>
@@ -130,20 +149,27 @@ function GccBonusHover() {
   );
 }
 
-function RouteDescriptionWithGccHover({ text }: { text: string }) {
-  const marker = "plus GCC";
-  const idx = text.indexOf(marker);
-  if (idx === -1) return <>{text}</>;
+function RouteDescriptionWithGccHover({
+  text,
+  locale,
+}: {
+  text: string;
+  locale: string;
+}) {
+  const parts = splitGccPlaceholder(text);
+  if (!parts) return <>{text}</>;
   return (
     <>
-      {text.slice(0, idx)}
-      <GccBonusHover />
-      {text.slice(idx + marker.length)}
+      {parts[0]}
+      <GccBonusHover locale={locale} />
+      {parts[1]}
     </>
   );
 }
 
 function TierCard({
+  dict,
+  locale,
   tier,
   selected,
   connectedDataGb,
@@ -152,6 +178,8 @@ function TierCard({
   onConnectedDataGbChange,
   onUmrahUnlimitedDaysChange,
 }: {
+  dict: Dictionary;
+  locale: string;
   tier: PilgrimTierOffer;
   selected: boolean;
   connectedDataGb: ConnectedPilgrimDataGb;
@@ -175,13 +203,14 @@ function TierCard({
     plan,
     connectedDataGb,
     umrahUnlimitedDays,
+    locale,
   );
 
   const badge = tierBadge(tier);
 
   return (
     <article
-      className={`pilgrim-card pilgrim-card--selectable${tier.recommended ? " is-recommended" : ""}${selected ? " is-selected" : ""}${badge === "Best Choice" ? " is-best-choice" : ""}`}
+      className={`pilgrim-card pilgrim-card--selectable${tier.recommended ? " is-recommended" : ""}${selected ? " is-selected" : ""}${badge === "best" ? " is-best-choice" : ""}`}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -192,13 +221,13 @@ function TierCard({
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`Select ${tier.title}`}
+      aria-label={t(dict, "pilgrimagePage.selectAria", { title: tier.title })}
     >
       {badge && (
         <span
-          className={`pilgrim-card__badge${badge === "Best Choice" ? " pilgrim-card__badge--best" : ""}`}
+          className={`pilgrim-card__badge${badge === "best" ? " pilgrim-card__badge--best" : ""}`}
         >
-          {badge}
+          {badge === "best" ? dict.plansPage.bestChoice : dict.pilgrimagePage.mostPopular}
         </span>
       )}
 
@@ -214,14 +243,18 @@ function TierCard({
       </div>
 
       {isConnected && (
-        <div className="pilgrim-data-picker" role="group" aria-label="Data Allowance">
-          <span className="pilgrim-data-picker__label">Data Allowance</span>
-          <div className="pilgrim-data-picker__options">
-            {([10, 20] as const).map((gb) => {
+        <div className="pilgrim-data-picker" role="group" aria-label={dict.pilgrimagePage.dataAllowance}>
+          <span className="pilgrim-data-picker__label">{dict.pilgrimagePage.dataAllowance}</span>
+          <div
+            className={`pilgrim-data-picker__options${connectedDataGbOptions(tier).length > 2 ? " pilgrim-data-picker__options--triple" : ""}`}
+          >
+            {connectedDataGbOptions(tier).map((gb) => {
               const variant =
-                gb === 10
-                  ? tier.connectedVariants!.gb10
-                  : tier.connectedVariants!.gb20;
+                gb === 50
+                  ? tier.connectedVariants!.gb50 ?? tier.connectedVariants!.gb20
+                  : gb === 20
+                    ? tier.connectedVariants!.gb20
+                    : tier.connectedVariants!.gb10;
               const active = connectedDataGb === gb;
               return (
                 <button
@@ -236,7 +269,7 @@ function TierCard({
                 >
                   <span className="pilgrim-data-picker__gb">{gb} GB</span>
                   <span className="pilgrim-data-picker__meta">
-                    {variant.durationDays ?? 30} days
+                    {t(dict, "pilgrimagePage.daysShort", { n: variant.durationDays ?? 30 })}
                   </span>
                 </button>
               );
@@ -246,8 +279,8 @@ function TierCard({
       )}
 
       {isUnlimited && (
-        <div className="pilgrim-data-picker" role="group" aria-label="Trip Length">
-          <span className="pilgrim-data-picker__label">Trip Length</span>
+        <div className="pilgrim-data-picker" role="group" aria-label={dict.pilgrimagePage.tripLength}>
+          <span className="pilgrim-data-picker__label">{dict.pilgrimagePage.tripLength}</span>
           <div
             className={`pilgrim-data-picker__options${unlimitedDays.length > 2 ? " pilgrim-data-picker__options--triple" : ""}`}
           >
@@ -264,8 +297,12 @@ function TierCard({
                     onUmrahUnlimitedDaysChange(days);
                   }}
                 >
-                  <span className="pilgrim-data-picker__gb">{days} days</span>
-                  <span className="pilgrim-data-picker__meta">3GB/day</span>
+                  <span className="pilgrim-data-picker__gb">
+                    {t(dict, "pilgrimagePage.daysShort", { n: days })}
+                  </span>
+                  <span className="pilgrim-data-picker__meta">
+                    {localizedGbPerDay(locale)}
+                  </span>
                 </button>
               );
             })}
@@ -276,6 +313,7 @@ function TierCard({
       <div className="pilgrim-price-wrap">
         <PsychologicalPrice
           parts={plan.formattedPriceParts}
+          amountUsd={plan.price}
           currency={plan.currency}
         />
       </div>
@@ -288,7 +326,7 @@ function TierCard({
           onSelect();
         }}
       >
-        {selected ? "Selected" : "Select Plan"}
+        {selected ? dict.pilgrimagePage.selected : dict.pilgrimagePage.selectPlan}
       </button>
     </article>
   );
@@ -315,6 +353,9 @@ export function PilgrimSelectionPage({
   initialPromo = "",
   initialRef = "",
 }: PilgrimSelectionPageProps) {
+  const [locale] = useLocaleState();
+  const dict = getDictionary(locale);
+  const pil = dict.pilgrimagePage;
   const [promo, setPromo] = useState(() => normalizePromoCode(initialPromo));
   const [refCode, setRefCode] = useState(() => normalizeRefCode(initialRef));
   const [tiers, setTiers] = useState<PilgrimTierOffer[]>(() =>
@@ -325,8 +366,12 @@ export function PilgrimSelectionPage({
   );
   const [loading, setLoading] = useState(!initialData && !initialError);
   const [error, setError] = useState<string | null>(initialError);
-  const [purchaseFocus, setPurchaseFocus] = useState<PurchaseFocus | null>(null);
-  const [selectedTier, setSelectedTier] = useState<PilgrimTierKey | null>(null);
+  const [purchaseFocus, setPurchaseFocus] = useState<PurchaseFocus | null>(
+    "saudi",
+  );
+  const [selectedTier, setSelectedTier] = useState<PilgrimTierKey | null>(
+    "connected",
+  );
   const [connectedDataGb, setConnectedDataGb] = useState<ConnectedPilgrimDataGb>(10);
   const [umrahUnlimitedDays, setUmrahUnlimitedDays] =
     useState<UmrahUnlimitedDays>(10);
@@ -334,6 +379,15 @@ export function PilgrimSelectionPage({
     useState<PilgrimRouteKey>("saudi-morocco");
   const [routePack, setRoutePack] = useState<PilgrimRoutePackKey>("premium");
   const [compatibilityOpen, setCompatibilityOpen] = useState(false);
+  const [isPaidUmrahLanding, setIsPaidUmrahLanding] = useState(
+    () => normalizePromoCode(initialPromo) === "INSIDER-UMRAH27",
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("gclid")) setIsPaidUmrahLanding(true);
+  }, []);
 
   // Keep selected unlimited length valid when catalog only has 7/10d.
   useEffect(() => {
@@ -408,7 +462,7 @@ export function PilgrimSelectionPage({
         setRoutePacks(resolvePilgrimRoutePacks(me?.plans ?? []));
 
         if (resolved.length === 0) {
-          setError("No pilgrimage plans are available for Saudi Arabia yet.");
+          setError(ERROR_NO_PLANS);
         }
       } catch (err: unknown) {
         console.error("[PilgrimSelectionPage] Load failed:", {
@@ -419,11 +473,7 @@ export function PilgrimSelectionPage({
 
         setTiers([]);
         setRoutePacks(resolvePilgrimRoutePacks([]));
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Unable to load plans. The service may be temporarily unavailable.",
-        );
+        setError(err instanceof Error ? err.message : ERROR_LOAD_FAILED);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -436,15 +486,33 @@ export function PilgrimSelectionPage({
     };
   }, [initialData, initialMeData]);
 
+  const localizedTiers = useMemo(
+    () => tiers.map((tier) => withLocalizedTierMeta(tier, locale)),
+    [tiers, locale],
+  );
+
+  const localizedRoutes = useMemo(
+    () => PILGRIM_ROUTE_META.map((route) => withLocalizedRouteMeta(route, locale)),
+    [locale],
+  );
+
+  const compareTable = useMemo(() => localizedCompareTable(locale), [locale]);
+
   const activeTier = useMemo(() => {
     if (!selectedTier) return null;
-    return tiers.find((tier) => tier.key === selectedTier) ?? null;
-  }, [tiers, selectedTier]);
+    return localizedTiers.find((tier) => tier.key === selectedTier) ?? null;
+  }, [localizedTiers, selectedTier]);
 
   const activeRouteMeta = useMemo(
-    () => getPilgrimRouteMeta(selectedRoute),
-    [selectedRoute],
+    () => withLocalizedRouteMeta(getPilgrimRouteMeta(selectedRoute), locale),
+    [selectedRoute, locale],
   );
+
+  const routePlanNameParts = (plan: EsimPlan) => {
+    const gb = plan.dataGb ?? (plan.id.includes("premium") ? 10 : 5);
+    const days = plan.durationDays ?? (plan.id.includes("premium") ? 30 : 15);
+    return { gb, days };
+  };
 
   const activeRoutePlan = useMemo(
     () => resolvePilgrimRoutePlanForKey(routePacks, routePack, selectedRoute),
@@ -470,48 +538,58 @@ export function PilgrimSelectionPage({
     umrahUnlimitedDays,
   ]);
 
-  const activePlanLabel = useMemo(() => {
-    if (!purchaseFocus || !activePlan) return "";
+  let activePlanLabel = "";
+  if (purchaseFocus && activePlan) {
     if (purchaseFocus === "route") {
-      return brandedRoutePlanName(activeRouteMeta, activeRoutePlan);
+      const { gb, days } = routePlanNameParts(activeRoutePlan);
+      activePlanLabel = localizedRoutePlanName(
+        activeRouteMeta.title,
+        gb,
+        days,
+        locale,
+      );
+    } else if (activeTier) {
+      if (activeTier.key === "connected") {
+        activePlanLabel = `${activeTier.title} · ${connectedDataGb}GB`;
+      } else if (activeTier.key === "unlimited") {
+        activePlanLabel = `${activeTier.title} · ${t(dict, "pilgrimagePage.daysShort", { n: umrahUnlimitedDays })}`;
+      } else {
+        activePlanLabel = activeTier.title;
+      }
     }
-    if (!activeTier) return "";
-    if (activeTier.key === "connected") {
-      return `${activeTier.title} · ${connectedDataGb}GB`;
-    }
-    if (activeTier.key === "unlimited") {
-      return `${activeTier.title} · ${umrahUnlimitedDays} days`;
-    }
-    return activeTier.title;
-  }, [
-    purchaseFocus,
-    activePlan,
-    activeRouteMeta,
-    activeRoutePlan,
-    activeTier,
-    connectedDataGb,
-    umrahUnlimitedDays,
-  ]);
+  }
+
+  const checkoutReady = isLiveCheckoutPlan(activePlan);
 
   const checkoutHref = useMemo(() => {
-    if (!activePlan) return "#";
+    if (!activePlan || !isLiveCheckoutPlan(activePlan)) return "#";
     if (purchaseFocus === "route") {
+      const { gb, days } = routePlanNameParts(activePlan);
       return buildCheckoutHref(activePlan, activePlan.price, promo, refCode, {
         country: activeRouteMeta.checkoutCountry,
         flag: activeRouteMeta.flag,
-        planName: brandedRoutePlanName(activeRouteMeta, activePlan),
+        planName: localizedRoutePlanName(
+          activeRouteMeta.title,
+          gb,
+          days,
+          locale,
+        ),
         isRegional: true,
       });
     }
     return buildCheckoutHref(activePlan, activePlan.price, promo, refCode);
-  }, [activePlan, purchaseFocus, activeRouteMeta, promo, refCode]);
+  }, [activePlan, purchaseFocus, activeRouteMeta, promo, refCode, locale]);
 
   const stickyParts = activePlan?.formattedPriceParts ?? { dollars: "0", cents: "0" };
 
   const cheapest = useMemo(() => {
     const prices = tiers.flatMap((tier) => {
       if (tier.key === "connected" && tier.connectedVariants) {
-        return [tier.connectedVariants.gb10.price, tier.connectedVariants.gb20.price];
+        return [
+          tier.connectedVariants.gb10.price,
+          tier.connectedVariants.gb20.price,
+          ...(tier.connectedVariants.gb50 ? [tier.connectedVariants.gb50.price] : []),
+        ];
       }
       if (tier.key === "unlimited" && tier.unlimitedVariants) {
         const { d1, d3, d5, d7, d10, d14, d15, d30 } = tier.unlimitedVariants;
@@ -543,52 +621,61 @@ export function PilgrimSelectionPage({
     <>
       <SiteHeader />
       <main className="pilgrim-page plans-page">
-        <CountryPlansHero src={countryImage} alt="Saudi Arabia pilgrimage destination">
+        <CountryPlansHero src={countryImage} alt={pil.heroAlt}>
           <Breadcrumbs
             onDark
             items={[
-              { href: "/", label: "Home" },
-              { href: "/destinations", label: "Destinations" },
-              { label: "Hajj & Umrah" },
+              { href: "/", label: dict.common.home },
+              { href: "/destinations", label: dict.nav.destinations },
+              { label: dict.nav.hajjUmrah },
             ]}
           />
           <header className="plans-page__header">
             <div className="plans-page__brand">
-              <span className="plans-page__eyebrow">{PILGRIMAGE_BRAND_LINE}</span>
-              <p className="plans-page__tagline">
-                Umrah eSIM and Hajj eSIM for Saudi Arabia — install before you fly,
-                stay connected in Makkah and Madinah.
-              </p>
+              <span className="plans-page__eyebrow">{localizedBrandLine(locale)}</span>
+              <p className="plans-page__tagline">{pil.tagline}</p>
             </div>
-            <div className="plans-page__search-wrap">
-              <CountrySearch placeholder="Search for another country..." />
-            </div>
+            {!isPaidUmrahLanding ? (
+              <div className="plans-page__search-wrap">
+                <CountrySearch placeholder={dict.plansPage.searchOther} />
+              </div>
+            ) : null}
+            {isPaidUmrahLanding ? (
+              <p className="pilgrim-paid-season-kicker">{pil.paidSeasonKicker}</p>
+            ) : null}
             <h1 className="plans-page__destination">
               <span className="plans-page__destination-flag" aria-hidden="true">
                 🇸🇦
               </span>
               <span className="plans-page__destination-name">
-                Umrah eSIM &amp; Hajj eSIM for Makkah and Madinah
+                {pil.headline}
               </span>
             </h1>
             <p className="plans-page__regional-sub">
-              Saudi Arabia travel eSIM · Hotspot included · Free phone check · 24/7
-              WhatsApp support
+              {isPaidUmrahLanding ? pil.paidSeasonSub : pil.regionalSub}
             </p>
+            <p className="pilgrim-muslim-founded">{pil.muslimFoundedBadge}</p>
           </header>
         </CountryPlansHero>
 
         <div className="pilgrim-page__inner plans-page__inner">
           {!loading && !error && tiers.length > 0 && (
             <>
+              {isPaidUmrahLanding && promo ? (
+                <p className="pilgrim-ads-promo pilgrim-ads-promo--lead" role="status">
+                  {t(dict, "pilgrimagePage.adsPromoBanner", { code: promo })}
+                </p>
+              ) : null}
               <div className="plans-trust">
                 <div className="plans-trust__copy">
                   <p className="plans-trust__network">
-                    Umrah &amp; Hajj coverage · Makkah &amp; Madinah ready
+                    {pil.trustNetwork}
                   </p>
                   <p className="plans-trust__meta">
-                    Install before you fly
-                    {cheapest != null ? ` · From $${cheapest.toFixed(2)}` : ""}
+                    {dict.common.installBeforeFly}
+                    {cheapest != null
+                      ? ` · ${t(dict, "destinationsPage.fromPrice", { price: `$${cheapest.toFixed(2)}` })}`
+                      : ""}
                   </p>
                 </div>
                 <button
@@ -597,35 +684,49 @@ export function PilgrimSelectionPage({
                   onClick={() => setCompatibilityOpen(true)}
                 >
                   <PhoneDeviceIcon className="plans-trust__compat-phone" />
-                  Free phone check
+                  {dict.home.ctaPhoneCheck}
                 </button>
               </div>
 
-              <TrustProofBanner className="trust-proof-banner--pilgrim" />
+              {promo && !isPaidUmrahLanding ? (
+                <p className="pilgrim-ads-promo" role="status">
+                  {t(dict, "pilgrimagePage.adsPromoBanner", { code: promo })}
+                </p>
+              ) : null}
 
-              <div className="plans-reassurance">
-                <span>Ready Before You Fly</span>
-                <span>We&apos;ve Got You Covered</span>
-                <span>24/7 WhatsApp Support</span>
-              </div>
+              {isPaidUmrahLanding ? (
+                <>
+                  <h2 id="pilgrim-plans" className="plans-picker__title">
+                    {pil.pickerTitle}
+                  </h2>
+                  <p className="plans-picker__hint">{pil.pickerHint}</p>
+                </>
+              ) : null}
 
-              <PilgrimCarrierRow />
+              {!isPaidUmrahLanding ? (
+                <>
+                  <TrustProofBanner className="trust-proof-banner--pilgrim" />
 
-              <PilgrimageInspiration />
+                  <div className="plans-reassurance">
+                    <span>{pil.reassurance1}</span>
+                    <span>{pil.reassurance2}</span>
+                    <span>{pil.reassurance3}</span>
+                  </div>
 
-              <h2 className="plans-picker__title">Choose your Umrah or Hajj eSIM plan</h2>
-              <p className="plans-picker__hint">
-                Tap a plan to select it, then continue from the bar below. Fixed
-                Saudi packs or honest day-pass unlimited (3GB/day, then 1 Mbps).
-                The price you see is the price you pay — hotspot included on every
-                plan.
-              </p>
+                  <PilgrimCarrierRow />
+
+                  <PilgrimageInspiration />
+
+                  <h2 className="plans-picker__title">{pil.pickerTitle}</h2>
+                  <p className="plans-picker__hint">{pil.pickerHint}</p>
+                </>
+              ) : null}
             </>
           )}
 
           {loading && (
             <div className="pilgrim-page__loading" aria-busy="true" aria-live="polite">
-              <p className="pilgrim-page__loading-text">Loading Plans…</p>
+              <p className="pilgrim-page__loading-text">{pil.loadingPlans}</p>
               <div className="pilgrim-grid pilgrim-grid--skeleton" aria-hidden="true">
                 {Array.from({ length: 3 }).map((_, index) => (
                   <div key={index} className="pilgrim-card pilgrim-card--skeleton" />
@@ -636,20 +737,37 @@ export function PilgrimSelectionPage({
 
           {!loading && error && (
             <div className="pilgrim-page__error" role="alert">
-              <p className="pilgrim-page__error-title">Could Not Load Plans</p>
-              <p className="pilgrim-page__error-detail">{error}</p>
+              <p className="pilgrim-page__error-title">{pil.errorTitle}</p>
+              <p className="pilgrim-page__error-detail">
+                {error === ERROR_NO_PLANS
+                  ? pil.noPlans
+                  : error === ERROR_LOAD_FAILED
+                    ? dict.plansPage.loadError
+                    : error}
+              </p>
               <p className="pilgrim-page__error-hint">
-                Please try again shortly, or{" "}
-                <a href={`https://wa.me/${WHATSAPP_NUMBER}`}>message us on WhatsApp</a>.
+                {renderTemplate(pil.errorHint, {
+                  whatsapp: (
+                    <a href={`https://wa.me/${WHATSAPP_NUMBER}`}>
+                      {dict.ordersUi.messageWhatsApp}
+                    </a>
+                  ),
+                })}
               </p>
             </div>
           )}
 
-          {!loading && !error && tiers.length > 0 && (
-            <section className="pilgrim-grid" aria-label="Travel profile plans">
-              {tiers.map((tier) => (
+          {!loading && !error && localizedTiers.length > 0 && (
+            <section
+              className="pilgrim-grid"
+              aria-label={pil.gridAria}
+              id={isPaidUmrahLanding ? undefined : "pilgrim-plans"}
+            >
+              {localizedTiers.map((tier) => (
                 <TierCard
                   key={tier.key}
+                  dict={dict}
+                  locale={locale}
                   tier={tier}
                   selected={purchaseFocus === "saudi" && selectedTier === tier.key}
                   connectedDataGb={connectedDataGb}
@@ -673,20 +791,29 @@ export function PilgrimSelectionPage({
             </section>
           )}
 
-          {!loading && !error && tiers.length > 0 && (
+          {!loading && !error && localizedTiers.length > 0 && isPaidUmrahLanding ? (
+            <>
+              <div className="plans-reassurance">
+                <span>{pil.reassurance1}</span>
+                <span>{pil.reassurance2}</span>
+                <span>{pil.reassurance3}</span>
+              </div>
+              <PilgrimCarrierRow />
+              <TrustProofBanner className="trust-proof-banner--pilgrim" />
+            </>
+          ) : null}
+
+          {!loading && !error && localizedTiers.length > 0 && !isPaidUmrahLanding && (
             <section
               className="pilgrim-routes"
               aria-labelledby="pilgrim-routes-title"
             >
               <h2 id="pilgrim-routes-title" className="pilgrim-routes__title">
-                Also Stopping in Turkey, Egypt, or Morocco?
+                {pil.routesTitle}
               </h2>
-              <p className="pilgrim-routes__hint">
-                One eSIM for your travel stop and your Hajj or Umrah — GCC coverage
-                included as a bonus. Pick the route that matches your trip.
-              </p>
+              <p className="pilgrim-routes__hint">{pil.routesHint}</p>
               <div className="pilgrim-routes__grid">
-                {PILGRIM_ROUTE_META.map((route) => {
+                {localizedRoutes.map((route) => {
                   const selected =
                     purchaseFocus === "route" && selectedRoute === route.key;
                   return (
@@ -707,10 +834,10 @@ export function PilgrimSelectionPage({
                       role="button"
                       tabIndex={0}
                       aria-pressed={selected}
-                      aria-label={`Select ${route.title}`}
+                      aria-label={t(dict, "pilgrimagePage.selectAria", { title: route.title })}
                     >
                       {selected && routePack === "premium" && (
-                        <span className="pilgrim-card__badge">Best for Multi-Day</span>
+                        <span className="pilgrim-card__badge">{pil.bestMultiDay}</span>
                       )}
                       <p className="pilgrim-card__tier">{route.subtitle}</p>
                       <h3 className="pilgrim-card__title">
@@ -719,7 +846,10 @@ export function PilgrimSelectionPage({
                       </h3>
                       <div className="pilgrim-card__details">
                         <p className="pilgrim-card__desc">
-                          <RouteDescriptionWithGccHover text={route.description} />
+                          <RouteDescriptionWithGccHover
+                            text={route.description}
+                            locale={locale}
+                          />
                         </p>
                         <ul className="pilgrim-card__highlights">
                           {route.highlights.map((item) => (
@@ -730,9 +860,9 @@ export function PilgrimSelectionPage({
                       <div
                         className="pilgrim-data-picker"
                         role="group"
-                        aria-label={`${route.title} data allowance`}
+                        aria-label={`${route.title} — ${pil.dataAllowance}`}
                       >
-                        <span className="pilgrim-data-picker__label">Data Allowance</span>
+                        <span className="pilgrim-data-picker__label">{pil.dataAllowance}</span>
                         <div className="pilgrim-data-picker__options">
                           {([
                             ["plus", routePacks.plus] as const,
@@ -757,8 +887,9 @@ export function PilgrimSelectionPage({
                                   {variant.dataGb ?? (key === "plus" ? 5 : 10)} GB
                                 </span>
                                 <span className="pilgrim-data-picker__meta">
-                                  {variant.durationDays ?? (key === "plus" ? 15 : 30)}{" "}
-                                  days
+                                  {t(dict, "pilgrimagePage.daysShort", {
+                                    n: variant.durationDays ?? (key === "plus" ? 15 : 30),
+                                  })}
                                 </span>
                               </button>
                             );
@@ -766,16 +897,20 @@ export function PilgrimSelectionPage({
                         </div>
                       </div>
                       <div className="pilgrim-price-wrap">
-                        <PsychologicalPrice
-                          parts={
-                            resolvePilgrimRoutePlanForKey(
-                              routePacks,
-                              selected && routePack ? routePack : "premium",
-                              route.key,
-                            ).formattedPriceParts
-                          }
-                          currency={routePacks.premium.currency}
-                        />
+                        {(() => {
+                          const cardPlan = resolvePilgrimRoutePlanForKey(
+                            routePacks,
+                            selected && routePack ? routePack : "premium",
+                            route.key,
+                          );
+                          return (
+                            <PsychologicalPrice
+                              parts={cardPlan.formattedPriceParts}
+                              amountUsd={cardPlan.price}
+                              currency={cardPlan.currency}
+                            />
+                          );
+                        })()}
                       </div>
                       <button
                         type="button"
@@ -786,7 +921,7 @@ export function PilgrimSelectionPage({
                           setSelectedRoute(route.key);
                         }}
                       >
-                        {selected ? "Selected" : "Select Plan"}
+                        {selected ? dict.pilgrimagePage.selected : dict.pilgrimagePage.selectPlan}
                       </button>
                     </article>
                   );
@@ -798,7 +933,7 @@ export function PilgrimSelectionPage({
           {!loading && !error && tiers.length > 0 && (
             <div className="pilgrim-support-cta">
               <p className="pilgrim-support-cta__text">
-                Not sure which plan to pick? Our team helps pilgrims every day.
+                {pil.supportCtaText}
               </p>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(HAJJ_WHATSAPP_MESSAGE)}`}
@@ -806,160 +941,127 @@ export function PilgrimSelectionPage({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ask on WhatsApp
+                {pil.askWhatsApp}
               </a>
             </div>
           )}
 
           {activePlan && (
             <p className="pilgrim-install-note">
-              Install on Wi‑Fi before you fly. Your data package starts when the eSIM
-              connects in a covered country — not at checkout.
+              {pil.installNote}
             </p>
           )}
 
           {activePlan && (
             <div className="pilgrim-desktop-cta">
               <div>
-                <p className="pilgrim-desktop-cta__label">Your Selection</p>
+                <p className="pilgrim-desktop-cta__label">{pil.yourSelection}</p>
                 <p className="pilgrim-desktop-cta__plan">{activePlanLabel}</p>
               </div>
               <div className="pilgrim-desktop-cta__price">
                 <PsychologicalPrice
                   parts={stickyParts}
+        amountUsd={activePlan.price}
                   currency={activePlan.currency}
                 />
               </div>
               <a
                 href={checkoutHref}
                 className="pilgrim-desktop-cta__button"
+                aria-disabled={!checkoutReady}
               >
-                Continue to Checkout
+                {pil.continueCheckout}
               </a>
             </div>
           )}
 
+          {!isPaidUmrahLanding ? (
           <section
             className="pilgrim-gift-downloads"
             aria-labelledby="pilgrim-gift-downloads-title"
           >
             <h2 id="pilgrim-gift-downloads-title" className="pilgrim-gift-downloads__title">
-              Download Before You Fly
+              {pil.giftTitle}
             </h2>
-            <p className="pilgrim-gift-downloads__text">
-              Free al-Haramayn guides for your phone — also included with your
-              pilgrimage eSIM purchase. Not required to use your plan.
-            </p>
+            <p className="pilgrim-gift-downloads__text">{pil.giftText}</p>
             <ul className="pilgrim-gift-downloads__list">
-              {PILGRIM_GIFT_GUIDES.map((guide) => (
-                <li key={guide.id}>
-                  <a
-                    className="pilgrim-gift-downloads__link"
-                    href={guide.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="pilgrim-gift-downloads__link-title">
-                      {guide.title}
-                    </span>
-                    <span className="pilgrim-gift-downloads__link-blurb">
-                      {guide.blurb}
-                    </span>
-                  </a>
-                </li>
-              ))}
+              {PILGRIM_GIFT_GUIDES.map((guide) => {
+                const copy =
+                  dict.successPage.guides[
+                    guide.id as keyof typeof dict.successPage.guides
+                  ];
+                return (
+                  <li key={guide.id}>
+                    <a
+                      className="pilgrim-gift-downloads__link"
+                      href={guide.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="pilgrim-gift-downloads__link-title">
+                        {copy?.title ?? guide.title}
+                      </span>
+                      <span className="pilgrim-gift-downloads__link-blurb">
+                        {copy?.blurb ?? guide.blurb}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </section>
+          ) : null}
 
+          {!isPaidUmrahLanding ? (
           <section className="pilgrim-compare" aria-labelledby="pilgrim-compare-title">
             <h2 id="pilgrim-compare-title" className="pilgrim-compare__title">
-              Benefits Comparison
+              {compareTable.title}
             </h2>
-            <p className="pilgrim-compare__subtitle">
-              Compare data, hotspot, and support across our pilgrimage profiles.
-            </p>
+            <p className="pilgrim-compare__subtitle">{compareTable.subtitle}</p>
             <div className="pilgrim-compare__table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th scope="col">Benefit</th>
-                    <th scope="col">Basic</th>
-                    <th scope="col">Connected</th>
-                    <th scope="col">Umrah Unlimited</th>
-                    <th scope="col">Saudi + Turkey / Egypt / Morocco</th>
+                    <th scope="col">{compareTable.headers.benefit}</th>
+                    <th scope="col">{compareTable.headers.basic}</th>
+                    <th scope="col">{compareTable.headers.connected}</th>
+                    <th scope="col">{compareTable.headers.unlimited}</th>
+                    <th scope="col">{compareTable.headers.routes}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Coverage</td>
-                    <td>Makkah &amp; Madinah</td>
-                    <td>Makkah &amp; Madinah</td>
-                    <td>Makkah &amp; Madinah</td>
-                    <td>Saudi + Turkey, Egypt, or Morocco</td>
-                  </tr>
-                  <tr>
-                    <td>Data Allowance</td>
-                    <td>5GB · 30 days</td>
-                    <td>10GB or 20GB</td>
-                    <td>3GB/day · then 1 Mbps</td>
-                    <td>5GB / 15d or 10GB / 30d</td>
-                  </tr>
-                  <tr>
-                    <td>Trip Length</td>
-                    <td>30 days</td>
-                    <td>30 days</td>
-                    <td>7 or 10 days</td>
-                    <td>15 or 30 days</td>
-                  </tr>
-                  <tr>
-                    <td>Hotspot Sharing</td>
-                    <td>Included</td>
-                    <td>Included</td>
-                    <td>Included</td>
-                    <td>Included</td>
-                  </tr>
-                  <tr>
-                    <td>WhatsApp Support</td>
-                    <td>24/7</td>
-                    <td>24/7</td>
-                    <td>24/7</td>
-                    <td>24/7</td>
-                  </tr>
-                  <tr>
-                    <td>Video Calls &amp; Live Updates</td>
-                    <td>Light use</td>
-                    <td>Regular use</td>
-                    <td>Heavy daily use</td>
-                    <td>Regional trip use</td>
-                  </tr>
-                  <tr>
-                    <td>Best For</td>
-                    <td>Short stays</td>
-                    <td>Most first-time pilgrims</td>
-                    <td>Travelers who prefer day-pass unlimited</td>
-                    <td>Days in Turkey/Egypt/Morocco + Saudi</td>
-                  </tr>
+                  {compareTable.rows.map((row) => (
+                    <tr key={row.label}>
+                      <td>{row.label}</td>
+                      {row.cells.map((cell, index) => (
+                        <td key={index}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </section>
+          ) : null}
         </div>
 
         {activePlan && (
-          <div className="pilgrim-sticky-cta" role="region" aria-label="Purchase">
+          <div className="pilgrim-sticky-cta" role="region" aria-label={pil.purchaseAria}>
             <div className="pilgrim-sticky-cta__meta">
-              <span className="pilgrim-sticky-cta__label">Selected Plan</span>
+              <span className="pilgrim-sticky-cta__label">{pil.selectedPlan}</span>
               <span className="pilgrim-sticky-cta__plan">{activePlanLabel}</span>
               <PsychologicalPrice
                 parts={stickyParts}
+        amountUsd={activePlan.price}
                 currency={activePlan.currency}
               />
             </div>
             <a
               href={checkoutHref}
               className="pilgrim-sticky-cta__button"
+              aria-disabled={!checkoutReady}
             >
-              Continue
+              {isPaidUmrahLanding ? pil.continueCheckout : dict.common.continue}
             </a>
           </div>
         )}

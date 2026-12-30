@@ -1,3 +1,4 @@
+import { localizedPilgrimTier } from "@/lib/i18n/pilgrimage";
 import { describeEsimPlan } from "@/lib/plan-descriptions";
 import type { EsimPlan, FormattedPriceParts } from "@/lib/plans-api";
 
@@ -30,7 +31,7 @@ export const PILGRIM_TIER_META: PilgrimTierMeta[] = [
     title: "Connected Pilgrim",
     subtitle: "Best Choice",
     description:
-      "Choose 10GB or 20GB — balanced data for daily worship, family updates, and navigation.",
+      "Choose 10GB, 20GB, or 50GB — balanced data for daily worship, family updates, and navigation.",
     highlights: [
       "Congestion-resilient access",
       "Hotspot included",
@@ -54,10 +55,11 @@ export const PILGRIM_TIER_META: PilgrimTierMeta[] = [
 
 export type PilgrimTierOffer = PilgrimTierMeta & {
   plan: EsimPlan | null;
-  /** Connected Pilgrim: traveler picks 10GB or 20GB. */
+  /** Connected Pilgrim: traveler picks 10GB, 20GB, or live 50GB. */
   connectedVariants?: {
     gb10: EsimPlan;
     gb20: EsimPlan;
+    gb50?: EsimPlan;
   };
   /** Umrah Unlimited: traveler picks trip length from catalog day-pass options. */
   unlimitedVariants?: {
@@ -72,7 +74,7 @@ export type PilgrimTierOffer = PilgrimTierMeta & {
   };
 };
 
-export type ConnectedPilgrimDataGb = 10 | 20;
+export type ConnectedPilgrimDataGb = 10 | 20 | 50;
 export type UmrahUnlimitedDays = 1 | 3 | 5 | 7 | 10 | 14 | 15 | 30;
 
 const UNLIMITED_DAY_ORDER: UmrahUnlimitedDays[] = [1, 3, 5, 7, 10, 14, 15, 30];
@@ -114,55 +116,50 @@ export function resolvePilgrimPlanCopy(
   plan: EsimPlan | null,
   connectedDataGb: ConnectedPilgrimDataGb = 10,
   umrahUnlimitedDays: UmrahUnlimitedDays = 10,
+  locale: string = "en",
 ): PilgrimPlanCopy {
   const days = plan?.durationDays ?? 30;
   const gb = plan?.dataGb;
-  const speed = "3G / 4G / 5G";
+  const saudiLabel =
+    locale === "es"
+      ? "Arabia Saudita"
+      : locale === "ar"
+        ? "السعودية"
+        : "Saudi Arabia";
 
-  if (tier.key === "basic") {
-    return {
-      description: `Saudi fixed pack: ${gb ?? 5}GB for ${days} days on ${speed}. Built for maps, WhatsApp, and arrival coordination without overbuying data.`,
-      highlights: [
-        `${gb ?? 5}GB high-speed data · ${days} days`,
-        `${speed} on Saudi networks`,
-        "Best for short Umrah or light daily use",
-      ],
+  if (tier.key === "basic" || tier.key === "connected") {
+    // Reuse shared fixed-pack copy so ES/AR stay in sync with country plans.
+    const synthetic: EsimPlan = {
+      ...(plan ?? PILGRIM_FALLBACK_PLANS[tier.key]),
+      dataGb:
+        tier.key === "connected"
+          ? connectedDataGb
+          : (gb ?? plan?.dataGb ?? 5),
+      durationDays: days,
+      planCategory: "fixed",
     };
-  }
-
-  if (tier.key === "connected") {
-    if (connectedDataGb === 20) {
-      return {
-        description: `Saudi fixed pack: 20GB for ${days} days on ${speed}. Extra headroom for photos, navigation, and regular video calls during a fuller pilgrimage.`,
-        highlights: [
-          `20GB high-speed data · ${days} days`,
-          `${speed} · hotspot supported on most devices`,
-          "Best when you share updates and stream more often",
-        ],
-      };
-    }
-    return {
-      description: `Saudi fixed pack: 10GB for ${days} days on ${speed}. The balanced pick for daily worship apps, family messaging, and maps across Makkah & Madinah.`,
-      highlights: [
-        `10GB high-speed data · ${days} days`,
-        `${speed} · Saudi Arabia coverage`,
-        "Recommended for most first-time pilgrims",
-      ],
-    };
+    return describeEsimPlan(synthetic, {
+      countryLabel: saudiLabel,
+      locale,
+    });
   }
 
   if (tier.key === "unlimited" && plan) {
     const activePlan = resolveUmrahUnlimitedPlan(tier, umrahUnlimitedDays);
-    return describeEsimPlan(activePlan, { countryLabel: "Saudi Arabia" });
+    return describeEsimPlan(activePlan, {
+      countryLabel: saudiLabel,
+      locale,
+    });
   }
 
   if (plan) {
-    return describeEsimPlan(plan, { countryLabel: "Saudi Arabia" });
+    return describeEsimPlan(plan, { countryLabel: saudiLabel, locale });
   }
 
+  const localized = localizedPilgrimTier(tier.key, locale);
   return {
-    description: tier.description,
-    highlights: tier.highlights,
+    description: localized.description,
+    highlights: localized.highlights,
   };
 }
 
@@ -277,6 +274,9 @@ export function resolveConnectedPilgrimPlan(
   dataGb: ConnectedPilgrimDataGb,
 ): EsimPlan {
   if (tier.connectedVariants) {
+    if (dataGb === 50) {
+      return tier.connectedVariants.gb50 ?? tier.connectedVariants.gb20;
+    }
     return dataGb === 20 ? tier.connectedVariants.gb20 : tier.connectedVariants.gb10;
   }
   if (tier.plan && tier.plan.dataGb === dataGb) return tier.plan;
@@ -309,6 +309,21 @@ export function resolveUmrahUnlimitedPlan(
   return tier.plan ?? PILGRIM_FALLBACK_PLANS.unlimited;
 }
 
+/** True when the plan id is a live catalog SKU (not a pilgrim-* placeholder). */
+export function isLiveCheckoutPlan(plan: EsimPlan | null | undefined): boolean {
+  const id = plan?.id?.trim() ?? "";
+  if (!id || id.startsWith("pilgrim-")) return false;
+  return /^[0-9a-f-]{20,}$/i.test(id);
+}
+
+export function connectedDataGbOptions(
+  tier: PilgrimTierOffer,
+): ConnectedPilgrimDataGb[] {
+  const options: ConnectedPilgrimDataGb[] = [10, 20];
+  if (tier.connectedVariants?.gb50) options.push(50);
+  return options;
+}
+
 /** Available unlimited trip lengths from the live catalog (7/10 always offered). */
 export function availableUmrahUnlimitedDays(
   tier: PilgrimTierOffer,
@@ -329,6 +344,8 @@ export function resolvePilgrimTiers(plans: EsimPlan[]): PilgrimTierOffer[] {
     pickConnectedPlan(plans, 10) ?? fixed.find((p) => p.dataGb === 10) ?? null;
   const connectedGb20 =
     pickConnectedPlan(plans, 20) ?? fixed.find((p) => p.dataGb === 20) ?? null;
+  const connectedGb50 =
+    pickConnectedPlan(plans, 50) ?? fixed.find((p) => p.dataGb === 50) ?? null;
   const connected =
     connectedGb10 ??
     plans.find((p) => p.displayBadge === "best_choice") ??
@@ -376,6 +393,7 @@ export function resolvePilgrimTiers(plans: EsimPlan[]): PilgrimTierOffer[] {
       offer.connectedVariants = {
         gb10: connectedGb10 ?? PILGRIM_FALLBACK_PLANS.connected,
         gb20: connectedGb20 ?? CONNECTED_FALLBACK_20,
+        ...(connectedGb50 ? { gb50: connectedGb50 } : {}),
       };
       offer.plan = offer.connectedVariants.gb10;
     }

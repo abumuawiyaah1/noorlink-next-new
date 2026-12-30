@@ -40,14 +40,14 @@ export const EDUCATIONAL_REVIEW_WORKFLOW = [
 
 /**
  * First batch of educational posts.
- * All start as "review" so nothing is treated as ready to publish.
+ * CFO-approved for scheduling — human still pastes into Meta/LinkedIn.
  */
 export const EDUCATIONAL_DRAFTS: EducationalDraft[] = [
   {
     id: "esim-explained-meta",
     topic: "What is an eSIM?",
     platform: "meta",
-    status: "review",
+    status: "approved",
     hook: "An eSIM is a digital SIM — no plastic card to swap.",
     body: `An eSIM is a digital SIM built into your phone.
 
@@ -64,7 +64,7 @@ Calm tip: install before you fly — airport Wi‑Fi is slower and more stressfu
     id: "esim-explained-linkedin",
     topic: "What is an eSIM?",
     platform: "linkedin",
-    status: "review",
+    status: "approved",
     hook: "Travel connectivity does not have to mean swapping SIMs at the airport.",
     body: `An eSIM is a digital SIM profile on your phone — no physical card to buy or swap when you travel.
 
@@ -82,7 +82,7 @@ NoorLink covers 190+ destinations. The practical rule we share with customers: i
     id: "install-before-fly-meta",
     topic: "Install before you fly",
     platform: "meta",
-    status: "review",
+    status: "approved",
     hook: "Install your travel eSIM at home — not in the boarding queue.",
     body: `The easiest eSIM installs happen before you leave.
 
@@ -102,7 +102,7 @@ Picture guide → noorlink.co/help/before-you-fly`,
     id: "install-before-fly-linkedin",
     topic: "Install before you fly",
     platform: "linkedin",
-    status: "review",
+    status: "approved",
     hook: "Airport connectivity fails are usually a process problem, not a product problem.",
     body: `Most “my eSIM does not work” moments happen when someone waits until the boarding gate — or after landing — to install.
 
@@ -121,7 +121,7 @@ We walk customers through this at https://noorlink.co/help/before-you-fly`,
     id: "phone-check-meta",
     topic: "Does my phone support eSIM?",
     platform: "meta",
-    status: "review",
+    status: "approved",
     hook: "Quick check: can your phone add an eSIM?",
     body: `Most phones from iPhone XR / XS, Samsung Galaxy S20, Google Pixel 3, and newer support eSIM.
 
@@ -139,7 +139,7 @@ Questions? support@noorlink.co`,
     id: "phone-check-linkedin",
     topic: "Does my phone support eSIM?",
     platform: "linkedin",
-    status: "review",
+    status: "approved",
     hook: "Before you buy a travel eSIM for a trip or team, confirm the handset supports it.",
     body: `eSIM works on most recent flagship and mid-range phones — typically iPhone XR/XS and later, Samsung Galaxy S20+, Google Pixel 3+, and many newer Androids.
 
@@ -157,7 +157,7 @@ Compatibility questions: support@noorlink.co`,
     id: "whatsapp-number-meta",
     topic: "Keep WhatsApp on your number",
     platform: "meta",
-    status: "review",
+    status: "approved",
     hook: "Travel eSIM = data. Your WhatsApp number stays yours.",
     body: `NoorLink is data-only.
 
@@ -175,7 +175,7 @@ Install before you fly → noorlink.co/help/before-you-fly`,
     id: "whatsapp-number-linkedin",
     topic: "Keep WhatsApp on your number",
     platform: "linkedin",
-    status: "review",
+    status: "approved",
     hook: "A travel eSIM should not force a new WhatsApp identity.",
     body: `NoorLink plans are data-only. Travelers keep their primary line for WhatsApp and voice, and use the eSIM for destination data.
 

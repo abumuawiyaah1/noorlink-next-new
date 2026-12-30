@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { requireSocialHubAuthFromRequest } from "@/lib/social-hub-auth";
 import {
   createOutreachContact,
+  getOutreachCompetitorVettingPolicy,
   listOutreachContacts,
+  readOutreachManifest,
   seedOutreachContactsIfEmpty,
 } from "@/lib/outreach-storage";
 
@@ -15,12 +17,22 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   if (url.searchParams.get("seed") === "1") {
     const result = await seedOutreachContactsIfEmpty();
-    const contacts = await listOutreachContacts();
-    return NextResponse.json({ contacts, ...result });
+    const manifest = await readOutreachManifest();
+    return NextResponse.json({
+      contacts: manifest.contacts,
+      competitorVetting: manifest.competitorVetting,
+      manifestVersion: manifest.version,
+      ...result,
+    });
   }
 
   const contacts = await listOutreachContacts();
-  return NextResponse.json({ contacts });
+  const competitorVetting = await getOutreachCompetitorVettingPolicy();
+  return NextResponse.json({
+    contacts,
+    competitorVetting,
+    manifestVersion: 2,
+  });
 }
 
 export async function POST(request: Request) {

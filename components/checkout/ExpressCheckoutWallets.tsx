@@ -11,6 +11,9 @@ import { useEffect, useMemo, useState } from "react";
 import { API_BASE } from "@/lib/api-client";
 import { attributionPayloadForCheckout } from "@/lib/attribution";
 import { debug, debugError } from "@/lib/debug";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { stripeElementsLocale } from "@/lib/i18n/payment-locale";
+import { useLocaleState } from "@/lib/i18n/use-locale";
 
 type ExpressPayload = {
   email?: string;
@@ -22,6 +25,8 @@ type ExpressPayload = {
   promoCode?: string;
   affiliateRef?: string;
   wantsTopUp?: boolean;
+  language?: string;
+  currency?: string;
 };
 
 type Props = {
@@ -54,10 +59,12 @@ function ExpressCheckoutInner({
   payload,
   disabled,
   onError,
+  loadingLabel,
 }: {
   payload: ExpressPayload;
   disabled?: boolean;
   onError?: (message: string) => void;
+  loadingLabel: string;
 }) {
   const stripe = useStripe();
   const elements = useElements();
@@ -93,6 +100,8 @@ function ExpressCheckoutInner({
       if (payload.promoCode) body.promoCode = payload.promoCode;
       if (payload.affiliateRef) body.affiliateRef = payload.affiliateRef;
       if (payload.wantsTopUp) body.wantsTopUp = true;
+      if (payload.language) body.language = payload.language;
+      if (payload.currency) body.currency = payload.currency;
       const attribution = attributionPayloadForCheckout();
       if (attribution) body.attribution = attribution;
 
@@ -181,15 +190,15 @@ function ExpressCheckoutInner({
         onConfirm={onConfirm}
       />
       {!ready && (
-        <p className="checkout-express__hint">
-          Loading wallet buttons…
-        </p>
+        <p className="checkout-express__hint">{loadingLabel}</p>
       )}
     </div>
   );
 }
 
 export function ExpressCheckoutWallets(props: Props) {
+  const [locale] = useLocaleState();
+  const c = getDictionary(locale).checkout;
   const [stripe, setStripe] = useState<Awaited<ReturnType<typeof loadStripe>>>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -216,6 +225,8 @@ export function ExpressCheckoutWallets(props: Props) {
       mode: "payment" as const,
       amount: Math.max(50, props.amountCents),
       currency: (props.currency || "usd").toLowerCase(),
+      // Client-side Elements UI only; hosted Checkout locale is backend-owned.
+      locale: stripeElementsLocale(locale),
       appearance: {
         variables: {
           borderRadius: "10px",
@@ -223,7 +234,7 @@ export function ExpressCheckoutWallets(props: Props) {
         },
       },
     }),
-    [props.amountCents, props.currency],
+    [props.amountCents, props.currency, locale],
   );
 
   if (loadError) {
@@ -233,22 +244,27 @@ export function ExpressCheckoutWallets(props: Props) {
 
   if (!stripe || props.amountCents < 50) {
     return (
-      <p className="checkout-express__hint">Loading wallet buttons…</p>
+      <p className="checkout-express__hint">{c.loadingWallets}</p>
     );
   }
 
   return (
     <div className="checkout-express">
-      <p className="checkout-express__label">Express checkout</p>
-      <Elements stripe={stripe} options={options} key={props.amountCents}>
+      <p className="checkout-express__label">{c.expressCheckout}</p>
+      <Elements
+        stripe={stripe}
+        options={options}
+        key={`${props.amountCents}-${options.locale}`}
+      >
         <ExpressCheckoutInner
           payload={props.payload}
           disabled={props.disabled}
           onError={props.onError}
+          loadingLabel={c.loadingWallets}
         />
       </Elements>
       <div className="checkout-express__divider">
-        <span>or pay another way</span>
+        <span>{c.orPayAnotherWay}</span>
       </div>
     </div>
   );

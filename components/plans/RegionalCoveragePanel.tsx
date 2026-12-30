@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { flagForCountryLabel } from "@/lib/country-flags";
 import type { RegionalProduct } from "@/lib/regional-products";
+import { getDictionary, t } from "@/lib/i18n/dictionaries";
+import { useLocaleState } from "@/lib/i18n/use-locale";
+import { localizeRegionalProduct } from "@/lib/i18n/regional";
 
 type RegionalCoveragePanelProps = {
   product: RegionalProduct;
@@ -15,6 +18,8 @@ export function RegionalCoveragePanel({
   coverageCountries,
   coverageExclusions,
 }: RegionalCoveragePanelProps) {
+  const [locale] = useLocaleState();
+  const dict = getDictionary(locale);
   const [expanded, setExpanded] = useState(false);
   const countries = coverageCountries ?? [...product.countries];
   const exclusions = coverageExclusions ?? [...product.exclusions];
@@ -25,12 +30,15 @@ export function RegionalCoveragePanel({
     <section className="plans-regional-coverage" aria-labelledby="regional-coverage-heading">
       <div className="plans-regional-coverage__head">
         <h2 id="regional-coverage-heading">
-          Covers {countries.length} countries
+          {t(dict, "plansPage.coversN", { n: countries.length })}
         </h2>
-        <p>{product.heroTagline}</p>
+        <p>{localizeRegionalProduct(product, locale).heroTagline}</p>
       </div>
 
-      <ul className="plans-regional-coverage__chips" aria-label="Countries covered">
+      <ul
+        className="plans-regional-coverage__chips"
+        aria-label={dict.common.countriesCoveredAria}
+      >
         {(expanded ? countries : preview).map((country) => (
           <li key={country}>
             <span className="plans-regional-coverage__flag" aria-hidden="true">
@@ -40,7 +48,9 @@ export function RegionalCoveragePanel({
           </li>
         ))}
         {!expanded && rest > 0 && (
-          <li className="plans-regional-coverage__more">+{rest} more</li>
+          <li className="plans-regional-coverage__more">
+            {t(dict, "common.nMore", { n: rest })}
+          </li>
         )}
       </ul>
 
@@ -51,13 +61,13 @@ export function RegionalCoveragePanel({
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
         >
-          {expanded ? "Show fewer countries" : `Show all ${countries.length} countries`}
+          {expanded ? t(dict, "plansPage.showFewer") : t(dict, "plansPage.showMore")}
         </button>
       )}
 
       {exclusions.length > 0 && (
         <p className="plans-regional-coverage__exclusions">
-          Not included on this plan: {exclusions.join(", ")}.
+          {t(dict, "plansPage.notIncluded")}: {exclusions.join(", ")}.
         </p>
       )}
     </section>

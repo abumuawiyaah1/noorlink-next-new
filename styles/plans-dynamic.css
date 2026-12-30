@@ -335,6 +335,11 @@
   color: var(--text-muted);
 }
 
+.plans-trust__guide {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+}
+
 .plans-trust__compat {
   display: inline-flex;
   align-items: center;
@@ -372,6 +377,19 @@
   text-align: center;
   font-size: 0.9rem;
   color: var(--text-muted);
+}
+
+.plans-ads-promo {
+  margin: 0 auto 1.25rem;
+  max-width: 640px;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #f3f7f7;
+  border: 1px solid rgba(15, 61, 62, 0.14);
+  color: #111827;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
 }
 
 .plans-topup-pref {

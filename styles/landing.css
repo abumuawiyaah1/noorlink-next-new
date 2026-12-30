@@ -249,8 +249,9 @@
         .steps-header h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--primary); margin-bottom: 10px; }
         .steps-header p { color: var(--text-muted); max-width: 32rem; margin: 0 auto; }
 
-        /* --- HAJJ / UMRAH PROMO --- */
-        .umrah-promo-section {
+        /* --- HAJJ / UMRAH + US HOLIDAY PROMOS --- */
+        .umrah-promo-section,
+        .holiday-usa-promo-section {
             background: #fff;
             padding: 8px 0 24px;
         }
@@ -266,6 +267,8 @@
         }
         .umrah-promo-section::before,
         .umrah-promo-section::after,
+        .holiday-usa-promo-section::before,
+        .holiday-usa-promo-section::after,
         .ramadan-promo::before {
             content: none !important;
             display: none !important;
@@ -285,6 +288,14 @@
                 background-image: url('/images/ramadan-feature.webp');
             }
         }
+        .promo-feature-img--usa {
+            background-image: url('/images/destinations/usa-sm.webp');
+        }
+        @media (min-width: 900px) {
+            .promo-feature-img--usa {
+                background-image: url('/images/destinations/usa.webp');
+            }
+        }
         .promo-kicker {
             display: inline-block;
             background: var(--accent-soft);
@@ -300,6 +311,41 @@
         }
         .promo-title { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 14px; color: var(--primary); line-height: 1.15; }
         .promo-copy { font-size: 1.05rem; color: #334155; margin-bottom: 24px; line-height: 1.6; max-width: 36rem; }
+        .promo-code-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 8px 12px;
+            margin: 0 0 22px;
+            max-width: 36rem;
+            padding: 12px 14px;
+            background: #F3F7F7;
+            border: 1px solid rgba(15, 61, 62, 0.12);
+            border-radius: var(--radius-card);
+        }
+        .promo-code-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .promo-code-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.95rem;
+            font-weight: 750;
+            color: var(--primary);
+            background: #fff;
+            border: 1px dashed rgba(255, 149, 0, 0.55);
+            border-radius: 8px;
+            padding: 4px 10px;
+        }
+        .promo-code-detail {
+            flex: 1 1 100%;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.45;
+        }
         .promo-cta {
             background: var(--accent);
             color: var(--primary-dark) !important;
@@ -372,6 +418,48 @@
         }
         .popular-countries {
             padding: 40px 0 56px;
+        }
+        .home-esim-guides {
+            padding: 8px 0 48px;
+        }
+        .home-esim-guides .why-kicker {
+            display: block;
+            text-align: center;
+        }
+        .home-esim-guides h2 {
+            color: var(--primary);
+            font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+            margin: 8px 0 10px;
+            text-align: center;
+        }
+        .home-esim-guides__blurb {
+            color: var(--text-muted);
+            max-width: 36rem;
+            margin: 0 auto 1.1rem;
+            text-align: center;
+            line-height: 1.55;
+        }
+        .home-esim-guides__list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 0.9rem;
+            list-style: none;
+            margin: 0 auto 0.9rem;
+            padding: 0;
+            max-width: 920px;
+        }
+        .home-esim-guides__link {
+            color: #0F3D3E;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .home-esim-guides__all {
+            display: block;
+            text-align: center;
+            color: #0F3D3E;
+            font-weight: 700;
         }
         .popular-countries__header {
             text-align: center;

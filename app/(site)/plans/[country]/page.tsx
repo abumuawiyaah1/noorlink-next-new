@@ -87,6 +87,13 @@ export default async function CountryPlansPage({ params, searchParams }: PagePro
       "Unable to load plans. The service may be temporarily unavailable.";
   }
 
+  const livePrices =
+    initialData?.plans
+      ?.map((plan) => plan.price)
+      .filter((price): price is number => typeof price === "number" && price > 0) ??
+    [];
+  const fromPriceUsd = livePrices.length > 0 ? Math.min(...livePrices) : null;
+
   return (
     <>
       <JsonLd
@@ -96,6 +103,7 @@ export default async function CountryPlansPage({ params, searchParams }: PagePro
             description: `Travel eSIM data plans for ${formatCountryLabel(countryId)}.`,
             path: `/plans/${countryId}`,
             image: countryImage,
+            priceUsd: fromPriceUsd,
           }),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

@@ -12,6 +12,7 @@ export type MarketingAttribution = {
   utmCampaign?: string;
   utmContent?: string;
   utmTerm?: string;
+  gclid?: string;
   landingPath?: string;
   referrer?: string;
 };
@@ -52,6 +53,12 @@ export function rememberAttributionFromLocation(location?: Location): void {
     const value = (params.get(param) ?? "").trim();
     if (!value) continue;
     next[field] = value.slice(0, 120);
+    hasUtm = true;
+  }
+
+  const gclid = (params.get("gclid") ?? "").trim();
+  if (gclid) {
+    next.gclid = gclid.slice(0, 120);
     hasUtm = true;
   }
 
@@ -102,6 +109,7 @@ export function attributionPayloadForCheckout():
       utmCampaign?: string;
       utmContent?: string;
       utmTerm?: string;
+      gclid?: string;
       landingPath?: string;
       referrer?: string;
     }
@@ -114,6 +122,7 @@ export function attributionPayloadForCheckout():
     utmCampaign: data.utmCampaign,
     utmContent: data.utmContent,
     utmTerm: data.utmTerm,
+    gclid: data.gclid,
     landingPath: data.landingPath,
     referrer: data.referrer,
   };

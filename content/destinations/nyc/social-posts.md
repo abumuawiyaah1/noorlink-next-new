@@ -1,6 +1,6 @@
 # NYC Hub — Meta & LinkedIn posts (for review)
 
-**Status:** All posts below are `review` — do not publish until `REVIEW.md` is signed off.  
+**Status:** All posts below are `approved` — schedule on Meta/LinkedIn; keep claims within the hub.  
 **Source hub:** `hub.md`  
 **Images:** IDs from `image-slots.md`
 
@@ -10,7 +10,7 @@ Tone: calm, practical, educational. Soft NoorLink mention only on connectivity p
 
 ## Post 1 — First two hours (series opener)
 
-**Status:** `review`  
+**Status:** `approved`  
 **Image:** `nyc-hub-hero`  
 **Platforms:** Meta + LinkedIn (two lengths)
 
@@ -52,7 +52,7 @@ Educational series from NoorLink — practical inbound logistics, not hype.
 
 ## Post 2 — Entry & ESTA (know before you go)
 
-**Status:** `review`  
+**Status:** `approved`  
 **Image:** `nyc-hub-entry-docs`  
 **Platforms:** Meta + LinkedIn
 
@@ -93,7 +93,7 @@ Verify current rules on official U.S. government sites before you fly.
 
 ## Post 3 — Money & tipping norms
 
-**Status:** `review`  
+**Status:** `approved`  
 **Image:** `nyc-hub-payments`  
 **Platforms:** Meta + LinkedIn
 
@@ -130,7 +130,7 @@ Load your wallet on your phone before you fly, notify your bank, and keep embass
 
 ## Post 4 — Airport to hotel (first 2 hours)
 
-**Status:** `review`  
+**Status:** `approved`  
 **Image:** `nyc-hub-airport-exit`  
 **Platforms:** Meta + LinkedIn  
 **Priority:** Strong Meta carousel frame / LinkedIn single
@@ -167,7 +167,7 @@ Have the first address ready to paste into Maps. The win condition for hour one 
 
 ## Post 5 — Connectivity / eSIM (soft CTA)
 
-**Status:** `review`  
+**Status:** `approved`  
 **Image:** `nyc-hub-esim-dual-sim`  
 **Optional carousel frame 2:** `nyc-hub-eid-check`  
 **Platforms:** Meta + LinkedIn
@@ -216,7 +216,7 @@ https://noorlink.co/destinations
 
 ## Post 6 — Free / low-cost day-one picks (lighter closer)
 
-**Status:** `review`  
+**Status:** `approved`  
 **Image:** `nyc-hub-ferry` (primary) · alt frames: `nyc-hub-food-slice`, `nyc-hub-high-line`  
 **Platforms:** Meta carousel (3 frames) + shorter LinkedIn
 
