@@ -5,6 +5,9 @@
 
 import {
   INSTAGRAM_LINK_IN_BIO,
+  INSTAGRAM_NYE_UMRAH_BOOST_LINK,
+  INSTAGRAM_NYE_UMRAH_POST_LINK,
+  INSTAGRAM_NYE_UMRAH_REEL_LINK,
   INSTAGRAM_UMRAH_POST_LINK,
   instagramTrackedUrl,
 } from "@/lib/instagram-links";
@@ -111,6 +114,58 @@ Our most common pick: short-stay 3GB-style plans for Umrah — browse Hajj & Umr
     hashtags: ["#Umrah", "#eSIM", "#NoorLink"],
     imageHint: "/images/ramadan-feature.webp",
     notes: `Bio link: ${X_LINK_IN_BIO}`,
+  },
+  // ——— NYE 12h · Umrah (social only · max $10 boost) ———
+  {
+    id: "nye-umrah-spiritual-post-meta",
+    campaign: "NYE 12h · Umrah",
+    topic: "Spiritual — feed post",
+    platform: "meta",
+    status: "approved",
+    hook: "As the year turns — ease on the path to Umrah.",
+    body: `As the year turns, may those called to Umrah find ease on the path.
+
+Between home and ihram is travel: flights, family, and the quiet logistics that are gentler when they are settled before you fly.
+
+Install your NoorLink eSIM on home Wi‑Fi before departure — maps and messages ready when you land.
+
+Hajj & Umrah plans · hotspot included
+10% off · INSIDER-UMRAH27 (through 31 Mar 2027)
+Made by Muslims, for Muslims`,
+    cta: `Prepare before you fly → ${INSTAGRAM_NYE_UMRAH_POST_LINK}`,
+    hashtags: ["#Umrah", "#NoorLink"],
+    imageHint: "/images/pilgrimage/pilgrim-preparation.webp",
+    notes:
+      "Feed twin for Reel. Boost the REEL up to $10 (not this post unless Reel underperforms). Image fallback: /images/ramadan-feature.webp",
+  },
+  {
+    id: "nye-umrah-spiritual-reel-meta",
+    campaign: "NYE 12h · Umrah",
+    topic: "Spiritual — Reel (boost this)",
+    platform: "meta",
+    status: "approved",
+    hook: "Reel · journey before ihram",
+    body: `ON-SCREEN (5 cards, ~6s each — use brand images, calm instrumental or no audio):
+
+1. “Umrah on your heart this new year?” → /images/pilgrimage/pilgrim-preparation.webp
+2. “Between home and ihram is travel.” → /images/traveler.jpg
+3. “Settle small things before you fly.” → /images/sim-card.jpg
+4. “Maps ready when you land.” → /images/pilgrimage/makkah-haram.webp
+5. “Install at home on Wi‑Fi · INSIDER-UMRAH27” → /images/ramadan-feature.webp
+
+CAPTION (paste below Reel):
+As the year turns, may those called to Umrah find ease on the path.
+
+Between home and ihram is travel — settle data at home on Wi‑Fi before departure.
+
+Hajj & Umrah plans · hotspot · 10% INSIDER-UMRAH27
+Made by Muslims, for Muslims`,
+    cta: `Link in caption → ${INSTAGRAM_NYE_UMRAH_REEL_LINK}
+Boost destination URL → ${INSTAGRAM_NYE_UMRAH_BOOST_LINK}`,
+    hashtags: ["#Umrah", "#NoorLink"],
+    imageHint: "/images/pilgrimage/pilgrim-preparation.webp",
+    notes:
+      "Build in Instagram Reels (photo sequence) or CapCut. Boost max $10 · end midnight PT. Full shot list: content/social/nye-umrah-12h-launch.md",
   },
   {
     id: "ig-story-bio-meta",
