@@ -69,14 +69,36 @@ Do **not** boost feed + reel (pick **Reel**).
 
 ---
 
-## 4. Free extras (optional)
+## 4. All channels (same spiritual message)
 
-- **Story:** link sticker → bio or Umrah URL · text: “Install before you fly · link in bio”  
-- **X:** short blessing + Umrah line + link (`utm_campaign=nye_12h_2026` on X if you add manually)
+| Channel | Action |
+| --- | --- |
+| **Instagram Reel** | Upload `nye-umrah-spiritual-reel.mp4` from artifacts or build in-app · caption + reel link |
+| **Instagram feed** | Same image as Reel cover · feed caption + `INSTAGRAM_NYE_UMRAH_POST_LINK` |
+| **Facebook Page** | Mirror feed in Business Suite composer (checkbox Instagram if linked) |
+| **X @noorlinkesim** | Draft **Spiritual — X post** in Social Hub · image + `X_NYE_UMRAH_POST_LINK` |
+| **LinkedIn** | Draft **Spiritual — LinkedIn** · image + Umrah URL |
+
+Pre-built Reel (agent VM): run `bash scripts/build-nye-umrah-reel.sh` → `/opt/cursor/artifacts/nye-umrah-spiritual-reel.mp4`
+
+### X caption (paste)
+
+```
+As the year turns, may those called to Umrah find ease on the path.
+
+Between home and ihram is travel — install your NoorLink eSIM on home Wi‑Fi before you fly.
+
+Hajj & Umrah plans · hotspot · INSIDER-UMRAH27
+[paste X_NYE_UMRAH_POST_LINK from lib/x-links.ts]
+```
+
+## 5. Free extras (optional)
+
+- **Story:** link sticker → bio or Umrah URL · text: “Install before you fly · link in bio”
 
 ---
 
-## 5. After midnight
+## 6. After midnight
 
 - Turn boost off if still running.  
 - Note spend + link clicks in Meta.  

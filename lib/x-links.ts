@@ -15,7 +15,8 @@ export type XUtmCampaign =
   | "organic_post"
   | "umrah_season"
   | "reply"
-  | "educational";
+  | "educational"
+  | "nye_12h_2026";
 
 export function xTrackedUrl(
   path: string,
@@ -49,4 +50,10 @@ export const X_UMRAH_POST_LINK = xTrackedUrl("/hajj-umrah", "umrah_season", {
 
 export const X_DESTINATIONS_LINK = xTrackedUrl("/destinations", "organic_post", {
   utm_content: "destinations",
+});
+
+/** NYE 12h burst — spiritual Umrah (organic post). */
+export const X_NYE_UMRAH_POST_LINK = xTrackedUrl("/hajj-umrah", "nye_12h_2026", {
+  promo: "INSIDER-UMRAH27",
+  utm_content: "post_nye",
 });
