@@ -11,7 +11,7 @@ import {
   INSTAGRAM_UMRAH_POST_LINK,
   instagramTrackedUrl,
 } from "@/lib/instagram-links";
-import { X_LINK_IN_BIO, X_UMRAH_POST_LINK } from "@/lib/x-links";
+import { X_LINK_IN_BIO, X_NYE_UMRAH_POST_LINK, X_UMRAH_POST_LINK } from "@/lib/x-links";
 
 export type CampaignPlatform = "meta" | "linkedin" | "x";
 
@@ -166,6 +166,41 @@ Boost destination URL → ${INSTAGRAM_NYE_UMRAH_BOOST_LINK}`,
     imageHint: "/images/pilgrimage/pilgrim-preparation.webp",
     notes:
       "Build in Instagram Reels (photo sequence) or CapCut. Boost max $10 · end midnight PT. Full shot list: content/social/nye-umrah-12h-launch.md",
+  },
+  {
+    id: "nye-umrah-spiritual-x",
+    campaign: "NYE 12h · Umrah",
+    topic: "Spiritual — X post",
+    platform: "x",
+    status: "approved",
+    hook: "As the year turns — ease on the path to Umrah.",
+    body: `As the year turns, may those called to Umrah find ease on the path.
+
+Between home and ihram is travel — install your NoorLink eSIM on home Wi‑Fi before you fly.
+
+Hajj & Umrah plans · hotspot · INSIDER-UMRAH27 (10% through 31 Mar 2027)
+Made by Muslims, for Muslims`,
+    cta: X_NYE_UMRAH_POST_LINK,
+    hashtags: ["#Umrah", "#NoorLink"],
+    imageHint: "/images/pilgrimage/pilgrim-preparation.webp",
+    notes: "Attach pilgrim-preparation or ramadan-feature image. One post — same window as IG.",
+  },
+  {
+    id: "nye-umrah-spiritual-linkedin",
+    campaign: "NYE 12h · Umrah",
+    topic: "Spiritual — LinkedIn",
+    platform: "linkedin",
+    status: "approved",
+    hook: "A quieter kind of new-year travel prep.",
+    body: `As the year turns, many families are thinking about Umrah — not only the spiritual journey, but the practical one between home and ihram.
+
+Flights, coordination, and connectivity are gentler when they are settled before departure. Installing a travel eSIM on home Wi‑Fi means maps and messages are ready when you land.
+
+NoorLink Hajj & Umrah plans include hotspot for family coordination. Insider code INSIDER-UMRAH27 — 10% off through 31 Mar 2027.`,
+    cta: INSTAGRAM_NYE_UMRAH_POST_LINK,
+    hashtags: ["#Umrah", "#Travel", "#NoorLink"],
+    imageHint: "/images/pilgrimage/pilgrim-preparation.webp",
+    notes: "Same image as Meta feed. LinkedIn accepts long URLs in post body.",
   },
   {
     id: "ig-story-bio-meta",
